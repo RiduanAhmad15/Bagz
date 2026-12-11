@@ -2,7 +2,7 @@
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **weekly, every Friday at 7:00 AM SGT**.
 
-**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, weekly, public search off. Roughly $0.06 per stock, so about $4 a month for 15 stocks.
+**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, weekly, public search off. Roughly $0.06 per stock, so about $3 a month for 12 stocks.
 
 > This is an analysis opinion, not financial advice.
 
@@ -13,13 +13,13 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 | Cloudflare Worker (API + scheduler) | `src/index.js` |
 | Research prompt + Claude API call with web search | `src/prompt.js` |
 | Price history + computed technicals (SMA 20/50/200, RSI 14, 52W range, trend) | `src/market.js` |
-| Default 15-stock universe (US) | `src/stocks.js` |
+| Default 12-stock universe (US) | `src/stocks.js` |
 | Single-page app (grid, stock card, search, admin) | `public/index.html` |
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works
 1. A cron tick runs **every 10 minutes**. If a Friday 07:00 SGT slot has passed since the last cycle began, a new cycle starts.
-2. Each tick generates up to `BATCH_SIZE` (4) stocks in parallel, so 15 stocks finish in about 40 minutes and 30 in about 80. Each stock gets up to 3 attempts per cycle.
+2. Each tick generates up to `BATCH_SIZE` (4) stocks in parallel, so 12 stocks finish in about 30 minutes and 30 in about 80. Each stock gets up to 3 attempts per cycle.
 3. For each stock, the Worker pulls one year of daily prices, computes technicals and the **trend badge** (rules-based, not AI), then asks Claude (with web search, up to `MAX_SEARCHES` = 5) for a structured JSON briefing covering: thesis, key takeaways, risks with warning signs, latest financials table, guidance, balance sheet, valuation vs peers, technical support/resistance, analyst consensus, dated catalysts, three-tier entry zones, an invalidation level, bull/bear cases, dividend, data notes and sources.
 4. **Search** is **admin-only** by default (`PUBLIC_SEARCH=false`). When signed in, the admin sees the search bar and can generate any ticker on demand (cached 4 days).
 
