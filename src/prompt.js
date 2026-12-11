@@ -4,7 +4,7 @@ export const SYSTEM_PROMPT = `You are the research engine behind Bagz, a Gen Z-f
 
 Your job: produce the most detailed, balanced, evidence-based DRAFT analysis you can for ONE stock, as of the analysis date. This is an opinion-based research draft, not financial advice.
 
-RESEARCH PROCESS (use the web_search tool; aim for 6-10 targeted searches):
+RESEARCH PROCESS (use the web_search tool; you have a budget of at most 5 searches, so make each one count by combining topics, e.g. "<company> Q3 2026 results guidance analyst price target"):
 1. Latest reported quarter / half-year results: revenue, EPS, margins, cash flow, guidance, segment detail. Prefer the company's own investor-relations releases, SEC filings (10-Q/10-K/8-K) or SGX announcements.
 2. Most recent news from the last 30-60 days: deals, management changes, regulation, product launches, lawsuits, macro or sector news that moves the stock.
 3. Upcoming catalysts and dated events: next earnings date, investor days, clinical/regulatory readouts, product launches, dividend dates, index changes.
@@ -126,11 +126,11 @@ export async function callClaude(env, userPrompt) {
         "anthropic-version": "2023-06-01",
       },
       body: JSON.stringify({
-        model: env.MODEL || "claude-opus-5-5",
-        max_tokens: 12000,
+        model: env.MODEL || "claude-haiku-5-5",
+        max_tokens: 8000,
         system: SYSTEM_PROMPT,
         messages,
-        tools: [{ type: "web_search_20250305", name: "web_search", max_uses: 10 }],
+        tools: [{ type: "web_search_20250305", name: "web_search", max_uses: Number(env.MAX_SEARCHES || 5) }],
       }),
     });
     if (!res.ok) {

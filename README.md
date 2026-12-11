@@ -1,6 +1,8 @@
 # Bagz v1.5.0
 
-Gen Z-friendly stock research for **US and Singapore** markets. Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated every **Tuesday and Friday at 7:00 AM SGT**.
+Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **weekly, every Friday at 7:00 AM SGT**.
+
+**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, weekly, public search off. Roughly $0.06 per stock, so about $4 a month for 15 stocks.
 
 > This is an analysis opinion, not financial advice.
 
@@ -11,15 +13,15 @@ Gen Z-friendly stock research for **US and Singapore** markets. Bagz turns a cur
 | Cloudflare Worker (API + scheduler) | `src/index.js` |
 | Research prompt + Claude API call with web search | `src/prompt.js` |
 | Price history + computed technicals (SMA 20/50/200, RSI 14, 52W range, trend) | `src/market.js` |
-| Default 20-stock universe (15 US + 5 SG) | `src/stocks.js` |
+| Default 15-stock universe (US) | `src/stocks.js` |
 | Single-page app (grid, stock card, search, admin) | `public/index.html` |
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works
-1. A cron tick runs **every 10 minutes**. If a Tue/Fri 07:00 SGT slot has passed since the last cycle began, a new cycle starts.
-2. Each tick generates up to `BATCH_SIZE` (4) stocks in parallel, so 20 stocks finish in about 50 minutes and 30 in about 80. Each stock gets up to 3 attempts per cycle.
-3. For each stock, the Worker pulls one year of daily prices, computes technicals and the **trend badge** (rules-based, not AI), then asks Claude (with web search, up to 10 searches) for a structured JSON briefing covering: thesis, key takeaways, risks with warning signs, latest financials table, guidance, balance sheet, valuation vs peers, technical support/resistance, analyst consensus, dated catalysts, three-tier entry zones, an invalidation level, bull/bear cases, dividend, data notes and sources.
-4. **Search**: any ticker or company name resolves to candidates. Picking one generates a fresh card on demand (cached 4 days). The limits are 5 new analyses per IP per day and 40 a day overall, configurable through `PUBLIC_SEARCH_DAILY_LIMIT`.
+1. A cron tick runs **every 10 minutes**. If a Friday 07:00 SGT slot has passed since the last cycle began, a new cycle starts.
+2. Each tick generates up to `BATCH_SIZE` (4) stocks in parallel, so 15 stocks finish in about 40 minutes and 30 in about 80. Each stock gets up to 3 attempts per cycle.
+3. For each stock, the Worker pulls one year of daily prices, computes technicals and the **trend badge** (rules-based, not AI), then asks Claude (with web search, up to `MAX_SEARCHES` = 5) for a structured JSON briefing covering: thesis, key takeaways, risks with warning signs, latest financials table, guidance, balance sheet, valuation vs peers, technical support/resistance, analyst consensus, dated catalysts, three-tier entry zones, an invalidation level, bull/bear cases, dividend, data notes and sources.
+4. **Search** is **admin-only** by default (`PUBLIC_SEARCH=false`). When signed in, the admin sees the search bar and can generate any ticker on demand (cached 4 days).
 
 ### Admin (beta) — `/#/admin`
 - Sign in as `rid.learn@gmail.com` with the `ADMIN_PASSWORD` secret. After 5 failed attempts the IP is locked out for 15 minutes.
@@ -54,14 +56,17 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 ## Config (`wrangler.jsonc` → `vars`)
 | Var | Default | Notes |
 |---|---|---|
-| `MODEL` | `claude-opus-5-5` | Most detailed. Switch to `claude-sonnet-5-5` to cut cost. |
+| `MODEL` | `claude-haiku-5-5` | Cheapest. `claude-sonnet-5-5` or `claude-opus-5-5` give more depth at higher cost. |
+| `MAX_SEARCHES` | `5` | Web searches per stock ($0.01 each) |
+| `PAUSED` | `false` | `true` stops all AI generation |
+| `PUBLIC_SEARCH` | `false` | `true` lets visitors search (rate-limited) |
 | `MAX_STOCKS` | `30` | Watchlist cap |
 | `BATCH_SIZE` | `4` | Stocks per 10-minute tick |
-| `PUBLIC_SEARCH_DAILY_LIMIT` | `40` | Global on-demand generations per day |
+| `PUBLIC_SEARCH_DAILY_LIMIT` | `5` | Global visitor generations per day (only if public search is on) |
 
 ## Notes
 - `PSQL` in the original list doesn't match a ticker we could confirm. It's flagged "(verify ticker)", so fix it in Admin.
-- SGX symbols use Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
+- SG stocks were removed from the default list to save cost. To add them back, use Admin with Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
 - Price data comes from Yahoo Finance's public chart endpoint. If it fails, the model looks up the close via web search and flags this in the data notes.
 
 Built by MohdR · v1.5.0

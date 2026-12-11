@@ -4,7 +4,7 @@ import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 
 const SGT = 8 * 3600 * 1000;
-const CYCLE_DAYS = [2, 5]; // Tue, Fri
+const CYCLE_DAYS = [5]; // Friday only (weekly, to save API cost)
 const CYCLE_HOUR_SGT = 7;
 const SEARCH_CACHE_MS = 4 * 24 * 3600 * 1000;
 const SYMBOL_RE = /^[A-Z0-9][A-Z0-9.\-]{0,14}$/;
@@ -182,6 +182,7 @@ async function handleApi(req, env, url) {
       version: env.APP_VERSION,
       stocks: list,
       maxStocks: Number(env.MAX_STOCKS || 30),
+      publicSearch: env.PUBLIC_SEARCH === "true",
       cycle: { id: meta.cycleId || null, startedAt: meta.cycleStartedAt || null, done: !!meta.done },
       lastUpdated,
     });
@@ -233,6 +234,7 @@ async function handleApi(req, env, url) {
     if (cached && (inList || Date.now() - Date.parse(cached.generatedAt) < SEARCH_CACHE_MS)) return json(cached);
 
     const admin = await isAdmin(req, env);
+    if (!admin && env.PUBLIC_SEARCH !== "true") return err("Search is turned off. Only the admin can request new analyses.", 403);
     if (!admin) {
       const day = sgtDate();
       const ipKey = `rl:ip:${ipOf(req)}:${day}`;

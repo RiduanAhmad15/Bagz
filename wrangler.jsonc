@@ -17,16 +17,18 @@
     { "binding": "BAGZ", "id": "710b9bcb5d6549eb87679c6771f38cd8" }
   ],
   // One tick every 10 minutes. The worker itself works out whether a new
-  // Tue/Fri 07:00 SGT cycle is due, then generates up to 4 stocks per tick.
+  // Friday 07:00 SGT cycle is due, then generates up to 4 stocks per tick.
   "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
     "APP_VERSION": "1.5.0",
-    "PAUSED": "true",
+    "PAUSED": "false",
     "ADMIN_EMAIL": "rid.learn@gmail.com",
-    "MODEL": "claude-opus-5-5",
+    "MODEL": "claude-haiku-5-5",
     "MAX_STOCKS": "30",
     "BATCH_SIZE": "4",
-    "PUBLIC_SEARCH_DAILY_LIMIT": "40"
+    "MAX_SEARCHES": "5",
+    "PUBLIC_SEARCH": "false",
+    "PUBLIC_SEARCH_DAILY_LIMIT": "5"
   },
   // Secrets (set in Cloudflare dashboard → Worker → Settings → Variables & Secrets):
   //   ANTHROPIC_API_KEY   – Claude API key used for analysis generation

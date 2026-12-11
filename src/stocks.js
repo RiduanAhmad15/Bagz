@@ -1,4 +1,4 @@
-// Initial 20-stock universe (15 US + 5 SG). Admin can edit and extend to 30.
+// Default universe: 15 US stocks (SG removed to save API cost). Admin can edit and extend to 30.
 // `symbol` is the Yahoo Finance symbol used for price data; SGX names use the .SI suffix.
 export const DEFAULT_STOCKS = [
   { symbol: "RBLX", name: "Roblox", market: "US", exchange: "NYSE", currency: "USD" },
@@ -16,9 +16,4 @@ export const DEFAULT_STOCKS = [
   { symbol: "SE", name: "Sea Limited", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "BA", name: "Boeing", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "NVA", name: "Nova Minerals", market: "US", exchange: "NASDAQ", currency: "USD" },
-  { symbol: "C6L.SI", name: "Singapore Airlines", market: "SG", exchange: "SGX", currency: "SGD" },
-  { symbol: "C52.SI", name: "ComfortDelGro", market: "SG", exchange: "SGX", currency: "SGD" },
-  { symbol: "C09.SI", name: "City Developments", market: "SG", exchange: "SGX", currency: "SGD" },
-  { symbol: "VC2.SI", name: "Olam Group", market: "SG", exchange: "SGX", currency: "SGD" },
-  { symbol: "OV8.SI", name: "Sheng Siong Group", market: "SG", exchange: "SGX", currency: "SGD" },
 ];

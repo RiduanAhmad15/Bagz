@@ -167,13 +167,13 @@ input.in:focus,select.in:focus{border-color:var(--lime)}
   <header class="top">
     <a class="brand" href="#/">
       <div class="logo">B</div>
-      <div><h1>Bagz</h1><small>US + SG · DRAFT RESEARCH</small></div>
+      <div><h1>Bagz</h1><small>US STOCKS · DRAFT RESEARCH</small></div>
     </a>
     <div class="updated" id="updated">Loading…</div>
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">1.5.0</span> · built by MohdR · fresh analysis every Tue &amp; Fri, 7:00 AM SGT<br/>
+    Bagz v<span id="ver">1.5.0</span> · built by MohdR · fresh analysis every Friday, 7:00 AM SGT<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -234,8 +234,7 @@ function tile(s){
   </button>`;
 }
 async function renderHome(){
-  app.innerHTML = searchBox() + `<div class="empty"><div class="spin"></div>Loading watchlist…</div>`;
-  bindSearch();
+  app.innerHTML = `<div class="empty"><div class="spin"></div>Loading watchlist…</div>`;
   let d;
   try { d = await loadStocks(true); } catch(e){ app.querySelector(".empty").textContent = "Couldn't load the watchlist. Pull to refresh."; return; }
   const groups = [["US","US stocks"],["SG","Singapore stocks"],["OTHER","Other markets"]];
@@ -245,8 +244,9 @@ async function renderHome(){
     if(!list.length) continue;
     html += `<div class="sec-h"><h2>${label}</h2><span>${list.length}</span></div><div class="grid">${list.map(tile).join("")}</div>`;
   }
-  app.innerHTML = searchBox() + html;
-  bindSearch();
+  const canSearch = d.publicSearch || !!store.get("bagz_tok");
+  app.innerHTML = (canSearch ? searchBox() : "") + html;
+  if (canSearch) bindSearch();
   app.querySelectorAll(".tile").forEach(b => b.onclick = () => location.hash = "#/s/" + encodeURIComponent(b.dataset.sym));
 }
 
@@ -384,6 +384,7 @@ async function renderStock(sym){
     if(e.status !== 404){ app.innerHTML += `<div class="empty">Couldn't load this stock.</div>`; return; }
     const d = await loadStocks().catch(() => null);
     const inList = (d?.stocks||[]).some(s => s.symbol === sym);
+    if(!inList && !d?.publicSearch && !store.get("bagz_tok")){ app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty">No analysis for <b>${esc(sym)}</b>. Search is admin-only.</div>`; return; }
     if(inList){ app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty">The analysis for <b>${esc(sym)}</b> is queued for the next generation run. Check back soon.</div>`; return; }
     generateSearch(sym);
   }
