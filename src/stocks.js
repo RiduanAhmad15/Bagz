@@ -12,5 +12,5 @@ export const DEFAULT_STOCKS = [
   { symbol: "UBER", name: "Uber Technologies", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "SE", name: "Sea Limited", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "BA", name: "Boeing", market: "US", exchange: "NYSE", currency: "USD" },
-  { symbol: "NVA", name: "Nova Minerals", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "NVA", name: "Nova Minerals", market: "US", exchange: "NYSE American", currency: "USD" },
 ];

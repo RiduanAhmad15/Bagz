@@ -1,7 +1,9 @@
-// Bagz v1.6.0 – Cloudflare Worker: API + scheduled twice-weekly generation.
+// Bagz v2.0.1 – Cloudflare Worker. Serves pre-generated base analyses (src/seed.js) enriched with
+// live price data (free Yahoo chart feed). AI generation is optional and OFF by default (PAUSED=true).
 import { DEFAULT_STOCKS } from "./stocks.js";
 import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
+import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
 
 const SGT = 8 * 3600 * 1000;
 const CYCLE_HOUR_SGT = 7;
@@ -85,6 +87,83 @@ export async function generateOne(env, stock, cycleId) {
   if (!rec.company) rec.company = stock.name;
   await env.BAGZ.put(`a:${stock.symbol}`, JSON.stringify(rec));
   return rec;
+}
+
+// ---------- base analyses + live price enrichment (no AI) ----------
+async function techCached(symbol) {
+  const cache = caches.default;
+  const key = new Request(`https://bagz-cache/tech/${encodeURIComponent(symbol)}`);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  const t = await getTechnicals(symbol);
+  await cache.put(key, new Response(JSON.stringify(t), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } }));
+  return t;
+}
+
+const fmtPx = (x) => (x == null ? "?" : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2));
+
+export function liveEntryZones(t) {
+  if (!t || t.close == null) return null;
+  const c = t.close;
+  const named = [
+    ["20-day average", t.sma20], ["50-day average", t.sma50], ["200-day average", t.sma200],
+    ["20-day low", t.recentLow20d], ["60-day low", t.recentLow60d], ["52-week low", t.low52w],
+  ].filter(([, v]) => v != null && v < c * 0.99).sort((a, b) => b[1] - a[1]);
+  const s1 = named[0] || ["level 8% below the close", c * 0.92];
+  let s2 = named.find(([, v]) => v < s1[1] * 0.96) || ["level 15% below the close", Math.min(c * 0.85, s1[1] * 0.92)];
+  const z = (lo, hi) => `${fmtPx(lo)}–${fmtPx(hi)}`;
+  const floor = t.low52w != null && t.low52w < s2[1] ? t.low52w : s2[1] * 0.93;
+  return {
+    aggressive: { zone: z(c * 0.97, c), rationale: `Within 3% of the latest close (${fmtPx(c)}). For buyers happy to start small now and average in.` },
+    balanced: { zone: z(s1[1] * 0.98, s1[1] * 1.01), rationale: `Around the nearest support below price: the ${s1[0]} (${fmtPx(s1[1])}).` },
+    conservative: { zone: z(s2[1] * 0.97, s2[1] * 1.01), rationale: `A deeper pullback to the ${s2[0]} (${fmtPx(s2[1])}), which gives more margin of safety.` },
+    invalidation: `A sustained close below ${fmtPx(floor)} would break the recent price structure. Reassess the call if that happens.`,
+    method: "Zones are calculated automatically from live moving averages and recent lows, not by AI. They are suggestions, not guaranteed levels.",
+  };
+}
+
+function liveTechSummary(t) {
+  if (!t || t.close == null) return null;
+  const pos = (v, n) => (v == null ? "" : t.close >= v ? `above its ${n}` : `below its ${n}`);
+  const parts = [pos(t.sma50, "50-day average"), pos(t.sma200, "200-day average")].filter(Boolean).join(" and ");
+  const rsi = t.rsi14 == null ? "" : t.rsi14 >= 70 ? ` RSI ${t.rsi14} is overbought (above 70), so it may be stretched.` : t.rsi14 <= 30 ? ` RSI ${t.rsi14} is oversold (below 30), so selling may be overdone.` : ` RSI ${t.rsi14} is neutral.`;
+  const range = t.high52w && t.low52w ? ` It sits ${Math.round(((t.close - t.low52w) / (t.high52w - t.low52w || 1)) * 100)}% of the way up its 52-week range (${fmtPx(t.low52w)}–${fmtPx(t.high52w)}).` : "";
+  return `Price is ${parts || "trading with limited history"}.${rsi}${range}`;
+}
+
+function fromSeed(stock) {
+  const s = SEED[stock.symbol];
+  if (!s) return null;
+  return {
+    ...s, symbol: stock.symbol, name: stock.name, market: stock.market,
+    exchange: stock.exchange || "", currency: stock.currency || "USD",
+    generatedAt: SEED_DATE, model: SEED_AUTHOR, cycleId: "base-v2", base: true,
+    disclaimer: "This is an analysis opinion, not financial advice.",
+  };
+}
+
+async function bestRecord(env, stock) {
+  const kv = await env.BAGZ.get(`a:${stock.symbol}`, "json");
+  const seed = fromSeed(stock);
+  if (kv && (!seed || kv.generatedAt > SEED_DATE)) return kv; // newer AI refresh wins
+  return seed || kv || null;
+}
+
+async function enrich(rec, symbol) {
+  let t = null;
+  try { t = await techCached(symbol); } catch (e) { /* live data optional */ }
+  const out = { ...rec };
+  if (t && t.close != null) {
+    out.lastClose = t.close; out.closeDate = t.closeDate; out.trend = t.trend || out.trend; out.technicalData = t;
+    if (out.base || !out.entryPoints) out.entryPoints = liveEntryZones(t);
+    out.technicals = { ...(out.technicals || {}), summary: liveTechSummary(t) || out.technicals?.summary };
+    out.live = true;
+  } else {
+    out.trend = out.trend || null;
+    if (out.base) out.entryPoints = { method: "Live price levels are unavailable right now, so entry zones can't be calculated. Try again later." };
+    out.live = false;
+  }
+  return out;
 }
 
 async function withLock(env, symbol, fn) {
@@ -173,7 +252,13 @@ async function handleApi(req, env, url) {
 
   if (p === "/api/stocks" && m === "GET") {
     const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
-    const recs = await Promise.all(stocks.map((s) => env.BAGZ.get(`a:${s.symbol}`, "json")));
+    const recs = await Promise.all(stocks.map(async (s) => {
+      const r = await bestRecord(env, s);
+      if (!r) return null;
+      let t = null;
+      try { t = await techCached(s.symbol); } catch (e) {}
+      return { ...r, trend: t?.trend || r.trend || null, lastClose: t?.close ?? r.lastClose ?? null };
+    }));
     let lastUpdated = null;
     const list = stocks.map((s, i) => {
       const a = recs[i];
@@ -184,14 +269,15 @@ async function handleApi(req, env, url) {
         trend: a?.trend || null,
         lastClose: a?.lastClose ?? null,
         generatedAt: a?.generatedAt || null,
-        fresh: !!a && a.cycleId === meta.cycleId,
+        fresh: !!a && (a.base || a.cycleId === meta.cycleId),
       };
     });
     return json({
       version: env.APP_VERSION,
       stocks: list,
       maxStocks: Number(env.MAX_STOCKS || 30),
-      publicSearch: env.PUBLIC_SEARCH === "true",
+      publicSearch: env.PUBLIC_SEARCH === "true" && env.PAUSED !== "true",
+      aiEnabled: env.PAUSED !== "true",
       cycle: { id: meta.cycleId || null, startedAt: meta.cycleStartedAt || null, done: !!meta.done },
       lastUpdated,
     });
@@ -200,9 +286,11 @@ async function handleApi(req, env, url) {
   let mm;
   if ((mm = p.match(/^\/api\/stock\/([^/]+)$/)) && m === "GET") {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
-    const a = await env.BAGZ.get(`a:${sym}`, "json");
+    const stocks = await getStocks(env);
+    const stock = stocks.find((s) => s.symbol === sym) || { symbol: sym, name: sym, market: sym.endsWith(".SI") ? "SG" : "US", currency: sym.endsWith(".SI") ? "SGD" : "USD" };
+    const a = await bestRecord(env, stock);
     if (!a) return json({ status: "pending", symbol: sym }, 404);
-    return json(a);
+    return json(await enrich(a, sym));
   }
 
   if ((mm = p.match(/^\/api\/quote\/([^/]+)$/)) && m === "GET") {

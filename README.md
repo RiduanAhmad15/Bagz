@@ -1,8 +1,15 @@
-# Bagz v1.6.0
+# Bagz v2.0.1
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
-**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, admin-only manual runs, public search off. Roughly $0.06 per stock, so about $0.70 per full refresh of 12 stocks. You pay only when you refresh.
+**v2.0.1 – zero-AI-cost mode (current):** the 12 analyses are **pre-generated** in `src/seed.js` (researched 11 Dec 2026 from Q3-2026 company results) and ship with the build. No Claude API calls are made (`PAUSED=true`). Each card is enriched live, for free, from daily price data:
+- latest close, 60-day sparkline, 1M/3M/1Y change, RSI, 50/200-day averages, 52-week range
+- **trend badge** (rules-based)
+- **entry zones** (aggressive/balanced/conservative), calculated from moving averages and recent lows
+
+To refresh the research, edit `src/seed.js` and push. Or set `PAUSED=false`, add `ANTHROPIC_API_KEY`, and use Admin → Refresh: a newer AI analysis automatically overrides the base version for that stock.
+
+Design: dark maroon with gold type and running neon-light borders (respects reduced-motion settings).
 
 > This is an analysis opinion, not financial advice.
 
@@ -15,6 +22,7 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 | Price history + computed technicals (SMA 20/50/200, RSI 14, 52W range, trend) | `src/market.js` |
 | Default 12-stock universe (US) | `src/stocks.js` |
 | Single-page app (grid, stock card, search, admin) | `public/index.html` |
+| Pre-generated base analyses (12 stocks) | `src/seed.js` |
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works
@@ -58,7 +66,7 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 |---|---|---|
 | `MODEL` | `claude-haiku-5-5` | Cheapest. `claude-sonnet-5-5` or `claude-opus-5-5` give more depth at higher cost. |
 | `MAX_SEARCHES` | `5` | Web searches per stock ($0.01 each) |
-| `PAUSED` | `false` | `true` stops all AI generation |
+| `PAUSED` | `true` | `true` = no AI calls; serves pre-generated base research |
 | `PUBLIC_SEARCH` | `false` | `true` lets visitors search (rate-limited) |
 | `MAX_STOCKS` | `30` | Watchlist cap |
 | `BATCH_SIZE` | `4` | Stocks per 10-minute tick |
@@ -69,4 +77,4 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 - SG stocks were removed from the default list to save cost. To add them back, use Admin with Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
 - Price data comes from Yahoo Finance's public chart endpoint. If it fails, the model looks up the close via web search and flags this in the data notes.
 
-Built by MohdR · v1.6.0
+Built by MohdR · v2.0.1
