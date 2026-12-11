@@ -1,0 +1,14 @@
+{
+  "name": "bagz",
+  "version": "1.5.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "check": "node --check src/index.js && node --check src/prompt.js && node --check src/market.js && node --check src/stocks.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

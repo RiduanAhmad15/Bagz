@@ -1,0 +1,34 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bagz",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "bagz.listedin.org", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [
+    { "binding": "BAGZ", "id": "710b9bcb5d6549eb87679c6771f38cd8" }
+  ],
+  // One tick every 10 minutes. The worker itself works out whether a new
+  // Tue/Fri 07:00 SGT cycle is due, then generates up to 4 stocks per tick.
+  "triggers": { "crons": ["*/10 * * * *"] },
+  "vars": {
+    "APP_VERSION": "1.5.0",
+    "ADMIN_EMAIL": "rid.learn@gmail.com",
+    "MODEL": "claude-opus-5-5",
+    "MAX_STOCKS": "30",
+    "BATCH_SIZE": "4",
+    "PUBLIC_SEARCH_DAILY_LIMIT": "40"
+  },
+  // Secrets (set in Cloudflare dashboard → Worker → Settings → Variables & Secrets):
+  //   ANTHROPIC_API_KEY   – Claude API key used for analysis generation
+  //   ADMIN_PASSWORD      – admin login password for rid.learn@gmail.com
+  "observability": { "enabled": true }
+}
