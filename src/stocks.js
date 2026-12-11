@@ -8,7 +8,7 @@ export const DEFAULT_STOCKS = [
   { symbol: "NKE", name: "Nike", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "CAT", name: "Caterpillar", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "UNH", name: "UnitedHealth Group", market: "US", exchange: "NYSE", currency: "USD" },
-  { symbol: "PSQL", name: "PSQL (verify ticker)", market: "US", exchange: "", currency: "USD" },
+  { symbol: "PSQL", name: "Pasqal Holding", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "UBER", name: "Uber Technologies", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "SE", name: "Sea Limited", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "BA", name: "Boeing", market: "US", exchange: "NYSE", currency: "USD" },

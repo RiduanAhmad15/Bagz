@@ -65,7 +65,7 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 | `PUBLIC_SEARCH_DAILY_LIMIT` | `5` | Global visitor generations per day (only if public search is on) |
 
 ## Notes
-- `PSQL` in the original list doesn't match a ticker we could confirm. It's flagged "(verify ticker)", so fix it in Admin.
+- `PSQL` is Pasqal Holding SA (neutral-atom quantum computing), listed on Nasdaq since 28 Aug 2026. With little history as a listed company, its 200-day average and some financials may be unavailable.
 - SG stocks were removed from the default list to save cost. To add them back, use Admin with Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
 - Price data comes from Yahoo Finance's public chart endpoint. If it fails, the model looks up the close via web search and flags this in the data notes.
 
