@@ -173,7 +173,7 @@ input.in:focus,select.in:focus{border-color:var(--lime)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">1.5.0</span> · built by MohdR · fresh analysis every Friday, 7:00 AM SGT<br/>
+    Bagz v<span id="ver">1.6.0</span> · built by MohdR · fresh analysis every second Friday, 7:00 AM SGT<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -219,7 +219,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "1.5.0";
+  $("#ver").textContent = state.data.version || "1.6.0";
   $("#updated").innerHTML = `Last updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
@@ -501,6 +501,7 @@ async function loadStatus(){
     const mt = s.meta || {};
     $("#st").innerHTML = `Cycle <b>${esc(mt.cycleId||"none yet")}</b> (${esc(mt.source||"—")}) · started ${esc(mt.cycleStartedAt?fmtUpdated(new Date(mt.cycleStartedAt).toISOString()):"—")}<br/>
       ${s.total - s.pending.length}/${s.total} done${mt.done?" ✓":""} · pending: ${s.pending.length?esc(s.pending.join(", ")):"none"}<br/>
+      Next scheduled run: <b>${s.nextRun?esc(fmtUpdated(s.nextRun)):"off (not scheduled yet)"}</b> · every ${esc(s.everyDays)} days${s.paused?' · <span class="neg">PAUSED</span>':""}<br/>
       Model: ${esc(s.model)} · API key: ${s.hasKey?'<span class="pos">set</span>':'<span class="neg">MISSING</span>'}
       ${mt.lastError?`<br/><span class="neg">Last error: ${esc(mt.lastError)}</span>`:""}`;
   }catch(e){ $("#st").textContent = e.message; }

@@ -16,12 +16,15 @@
   "kv_namespaces": [
     { "binding": "BAGZ", "id": "710b9bcb5d6549eb87679c6771f38cd8" }
   ],
-  // One tick every 10 minutes. The worker itself works out whether a new
-  // Friday 07:00 SGT cycle is due, then generates up to 4 stocks per tick.
-  "triggers": { "crons": ["*/10 * * * *"] },
+  // Ticks only on Friday mornings, 07:00-08:50 SGT (Thu 23:00-23:50 + Fri 00:00-00:50 UTC).
+  // A run happens only on scheduled Fridays: SCHEDULE_ANCHOR + every SCHEDULE_EVERY_DAYS days.
+  "triggers": { "crons": ["*/10 23 * * 4", "*/10 0 * * 5"] },
   "vars": {
-    "APP_VERSION": "1.5.0",
+    "APP_VERSION": "1.6.0",
     "PAUSED": "false",
+    // First scheduled Friday (YYYY-MM-DD, SGT). Empty = scheduled runs OFF until confirmed.
+    "SCHEDULE_ANCHOR": "",
+    "SCHEDULE_EVERY_DAYS": "14",
     "ADMIN_EMAIL": "rid.learn@gmail.com",
     "MODEL": "claude-haiku-5-5",
     "MAX_STOCKS": "30",

@@ -1,11 +1,11 @@
-// Bagz v1.5.0 – Cloudflare Worker: API + scheduled twice-weekly generation.
+// Bagz v1.6.0 – Cloudflare Worker: API + scheduled twice-weekly generation.
 import { DEFAULT_STOCKS } from "./stocks.js";
 import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 
 const SGT = 8 * 3600 * 1000;
-const CYCLE_DAYS = [5]; // Friday only (weekly, to save API cost)
 const CYCLE_HOUR_SGT = 7;
+const DAY_MS = 86400000;
 const SEARCH_CACHE_MS = 4 * 24 * 3600 * 1000;
 const SYMBOL_RE = /^[A-Z0-9][A-Z0-9.\-]{0,14}$/;
 
@@ -18,17 +18,25 @@ const json = (data, status = 200, extra = {}) =>
 const err = (msg, status = 400) => json({ error: msg }, status);
 const sgtDate = (ms = Date.now()) => new Date(ms + SGT).toISOString().slice(0, 10);
 
-function currentSlot(now = Date.now()) {
-  // Most recent Tue/Fri 07:00 SGT that is <= now.
-  const sg = new Date(now + SGT);
-  for (let k = 0; k < 8; k++) {
-    const d = new Date(Date.UTC(sg.getUTCFullYear(), sg.getUTCMonth(), sg.getUTCDate() - k, CYCLE_HOUR_SGT));
-    const slotUtc = d.getTime() - SGT;
-    if (CYCLE_DAYS.includes(d.getUTCDay()) && slotUtc <= now) {
-      return { id: d.toISOString().slice(0, 10), time: slotUtc };
-    }
-  }
-  return { id: sgtDate(now), time: now };
+// Scheduled runs: SCHEDULE_ANCHOR (YYYY-MM-DD, SGT) at 07:00 SGT, then every SCHEDULE_EVERY_DAYS days.
+function anchorMs(env) {
+  const a = String(env.SCHEDULE_ANCHOR || "").trim();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a)) return null;
+  return Date.parse(`${a}T00:00:00Z`) + CYCLE_HOUR_SGT * 3600000 - SGT;
+}
+function currentSlot(env, now = Date.now()) {
+  const a = anchorMs(env);
+  if (a == null || now < a) return null;
+  const every = Math.max(1, Number(env.SCHEDULE_EVERY_DAYS || 14)) * DAY_MS;
+  const time = a + Math.floor((now - a) / every) * every;
+  return { id: sgtDate(time), time };
+}
+function nextSlot(env, now = Date.now()) {
+  const a = anchorMs(env);
+  if (a == null) return null;
+  if (now < a) return a;
+  const every = Math.max(1, Number(env.SCHEDULE_EVERY_DAYS || 14)) * DAY_MS;
+  return a + (Math.floor((now - a) / every) + 1) * every;
 }
 
 async function getStocks(env) {
@@ -101,7 +109,8 @@ async function tick(env) {
   if (!env.ANTHROPIC_API_KEY) return; // nothing to do until the secret is set
   if (env.PAUSED === "true") return; // generation paused by config
   let meta = await getMeta(env);
-  const slot = currentSlot();
+  const slot = currentSlot(env);
+  if (!slot) return; // scheduled runs are off (no anchor yet) or first run not reached
   if (!meta.cycleId || (meta.cycleStartedAt || 0) < slot.time) {
     meta = { cycleId: slot.id, cycleStartedAt: Date.now(), source: "schedule", done: false, fails: {} };
     await putMeta(env, meta);
@@ -325,7 +334,9 @@ async function handleApi(req, env, url) {
     if (p === "/api/admin/status" && m === "GET") {
       const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
       const pending = meta.cycleId ? await pendingFor(env, stocks, meta) : stocks;
-      return json({ meta, pending: pending.map((s) => s.symbol), total: stocks.length, model: env.MODEL, hasKey: !!env.ANTHROPIC_API_KEY });
+      const nxt = nextSlot(env);
+      return json({ meta, pending: pending.map((s) => s.symbol), total: stocks.length, model: env.MODEL, hasKey: !!env.ANTHROPIC_API_KEY,
+        paused: env.PAUSED === "true", nextRun: nxt ? new Date(nxt).toISOString() : null, everyDays: Number(env.SCHEDULE_EVERY_DAYS || 14) });
     }
 
     if (p === "/api/admin/new-cycle" && m === "POST") {
@@ -372,4 +383,4 @@ export default {
   },
 };
 
-export { currentSlot };
+export { currentSlot, nextSlot };
