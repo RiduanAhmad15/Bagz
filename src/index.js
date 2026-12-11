@@ -1,4 +1,4 @@
-// Bagz v1.6.1 – Cloudflare Worker: API + admin-run generation.
+// Bagz v1.6.2 – Cloudflare Worker: API + admin-run generation.
 // Every deploy ships a snapshot of saved analyses (seed.json) and fills live price/trend from
 // free market data, so the watchlist is populated without spending API credits. Claude is
 // only called when the admin runs generation (or search, if PUBLIC_SEARCH is on).
@@ -231,6 +231,10 @@ async function handleApi(req, env, url) {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
     const a = await getRecord(env, sym);
     if (!a) return json({ status: "pending", symbol: sym }, 404);
+    // Research-session records ship without price history: attach the free live technicals.
+    if (!a.technicalData && SYMBOL_RE.test(sym)) {
+      try { a.technicalData = await quoteCached(sym); a.liveTechnicals = true; } catch { /* stay without */ }
+    }
     return json(a);
   }
 

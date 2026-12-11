@@ -136,6 +136,15 @@ table.t td.y{font:500 12.5px var(--mono);white-space:nowrap}
 .bottom{background:linear-gradient(135deg,rgba(200,255,61,.12),rgba(200,255,61,.02));border-color:rgba(200,255,61,.35)}
 .src a{display:block;color:var(--muted);font-size:13px;padding:5px 0;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .src a:hover{color:var(--lime)}
+.research .rg{margin-top:12px}
+.research .rgh{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
+.research .rl{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.research .rl a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;text-decoration:none;color:var(--text);font-size:14px}
+.research .rl a span{color:var(--muted);font-size:12px}
+.research .rl a:hover{border-color:var(--lime)}
+.research .howto{margin-top:14px;color:#d6dae2;font-size:14px}
+.research .howto summary{cursor:pointer;color:var(--lime);font-weight:600}
+.research .howto li{margin:6px 0;line-height:1.5}
 .disc{margin-top:16px;padding:14px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted);font-size:13px;text-align:center}
 .empty{padding:40px 16px;text-align:center;color:var(--muted)}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--lime);animation:sp 0.8s linear infinite;margin:0 auto 12px}
@@ -177,7 +186,7 @@ input.in:focus,select.in:focus{border-color:var(--lime)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">1.6.1</span> · built by MohdR · analysis refreshed by admin<br/>
+    Bagz v<span id="ver">1.6.2</span> · built by MohdR · analysis refreshed by admin<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -223,7 +232,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "1.6.1";
+  $("#ver").textContent = state.data.version || "1.6.2";
   $("#updated").innerHTML = `Last updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
@@ -286,6 +295,53 @@ function bindSearch(){
   document.addEventListener("click", (e) => { if(!e.target.closest(".search")) res.hidden = true; }, { once:true });
 }
 
+
+/* ---------- research & insights links (free, no API) ---------- */
+const IR = {
+  RBLX:"https://ir.roblox.com/", KOPN:"https://www.kopin.com/", VKTX:"https://ir.vikingtherapeutics.com/",
+  PATH:"https://ir.uipath.com/", NKE:"https://investors.nike.com/", CAT:"https://www.caterpillar.com/en/investors.html",
+  UNH:"https://www.unitedhealthgroup.com/investors.html", PSQL:"https://investors.pasqal.com/", UBER:"https://investor.uber.com/",
+  SE:"https://www.sea.com/investor/home", BA:"https://investors.boeing.com/", NVA:"https://www.novaminerals.com.au/"
+};
+function tvExchange(ex){ ex=(ex||"").toUpperCase(); if(ex.includes("AMERICAN")||ex==="AMEX") return "AMEX"; if(ex.includes("NASDAQ")) return "NASDAQ"; if(ex.includes("NYSE")) return "NYSE"; if(ex.includes("SGX")) return "SGX"; return ""; }
+function researchHtml(sym, exchange, name){
+  const s = encodeURIComponent(sym), q = encodeURIComponent(`${name||sym} ${sym} stock`);
+  const tv = tvExchange(exchange), mb = tv==="AMEX" ? "NYSEAMERICAN" : (tv||"NYSE");
+  const groups = [
+    ["Official & filings", [
+      IR[sym] && ["Investor relations", IR[sym], "Results, slides, webcasts"],
+      ["SEC filings (EDGAR)", `https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${s}&type=&dateb=&owner=include&count=40`, "10-Q/10-K, 8-K, 6-K/20-F"],
+      ["Earnings call transcripts", `https://stockanalysis.com/stocks/${sym.toLowerCase()}/transcripts/`, "What management said"],
+    ]],
+    ["Analysts & numbers", [
+      ["Analyst ratings & targets", `https://www.marketbeat.com/stocks/${mb}/${s}/forecast/`, "Consensus, upgrades, downgrades"],
+      ["Financials & statistics", `https://stockanalysis.com/stocks/${sym.toLowerCase()}/statistics/`, "Valuation, margins, cash"],
+      ["Yahoo Finance", `https://finance.yahoo.com/quote/${s}`, "Quote, news, holders"],
+      ["Finviz snapshot", `https://finviz.com/quote.ashx?t=${s}`, "Ratios, insider trades"],
+      ["TradingView chart", `https://www.tradingview.com/symbols/${tv?tv+"-":""}${s}/`, "Interactive chart, ideas"],
+    ]],
+    ["News & discussion", [
+      ["Google News", `https://news.google.com/search?q=${q}&hl=en-US&gl=US&ceid=US:en`, "Latest headlines"],
+      ["Reddit discussion", `https://www.reddit.com/search/?q=${encodeURIComponent("$"+sym+" OR "+(name||sym)+" stock")}&sort=new`, "Retail sentiment"],
+      ["StockTwits", `https://stocktwits.com/symbol/${s}`, "Live trader chatter"],
+    ]],
+  ];
+  return `<div class="block research"><h3><span class="n alt">🔎</span>Research &amp; insights</h3>
+    <p class="note">Go deeper on ${esc(sym)}: primary filings first, then analysts, then news and sentiment. These links open outside Bagz and cost nothing.</p>
+    ${groups.map(([g,items]) => `<div class="rg"><div class="rgh">${esc(g)}</div><div class="rl">${items.filter(Boolean).map(([t,u,d]) =>
+      `<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener noreferrer"><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join("")}</div></div>`).join("")}
+    <details class="howto"><summary>How to use this research</summary>
+      <ol>
+        <li><b>Start with the call and "Why this call"</b> — the thesis in plain words.</li>
+        <li><b>Check it against the filings.</b> Open the latest 10-Q / 6-K or results release and confirm the numbers in "Recent financial performance".</li>
+        <li><b>Read "What could go wrong"</b> and note each warning sign; those are what to watch in the news.</li>
+        <li><b>Compare with the Street</b> using the analyst-ratings link: is Bagz more bullish or bearish, and why?</li>
+        <li><b>Use the entry zones as a plan, not a promise.</b> Check the live chart before acting and size positions so the "Thesis breaks if" scenario won't hurt you.</li>
+      </ol>
+    </details>
+  </div>`;
+}
+
 /* ---------- stock card ---------- */
 function sparkSvg(pts){
   pts = arr(pts).filter(x => x != null);
@@ -311,7 +367,7 @@ function renderCard(a){
     <div class="upd">Updated ${esc(fmtUpdated(a.generatedAt))}</div>
     <div class="id">
       <div><h2>${esc(a.symbol)}</h2><div class="co">${esc(a.company||a.name)} · ${esc(a.exchange||"")}${a.sector?` · ${esc(a.sector)}`:""}</div></div>
-      <div class="price"><div><span class="v">${money(a.lastClose)}</span><span class="c">${esc(cur)}</span></div><div class="d" id="closeNote">Close ${esc(a.closeDate||"")}</div></div>
+      <div class="price"><div><span class="v">${money(a.lastClose ?? t.close)}</span><span class="c">${esc(cur)}</span></div><div class="d" id="closeNote">Close ${esc(a.closeDate||t.closeDate||"")}${a.liveTechnicals?` · <span class="note">chart &amp; stats live</span>`:""}</div></div>
     </div>
     <div class="badges">
       <span class="badge ${esc(a.call)}">${esc(a.call)}</span>
@@ -366,6 +422,8 @@ function renderCard(a){
 
   ${a.bottomLine?`<div class="block bottom"><h3><span class="n">✓</span>Bottom line</h3><p>${esc(a.bottomLine)}</p></div>`:""}
 
+  ${researchHtml(a.symbol, a.exchange, a.company||a.name)}
+
   ${arr(a.dataNotes).length?`<div class="block"><h3><span class="n alt">i</span>Data notes</h3><ul class="kp">${arr(a.dataNotes).map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
   ${arr(a.sources).length?`<div class="block src"><h3><span class="n alt">↗</span>Sources</h3>${arr(a.sources).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title||s.url)}</a>`).join("")}</div>`:""}
 
@@ -417,6 +475,7 @@ async function renderLive(st){
   </section>
   <div class="block livebox"><h3><span class="n alt">i</span>AI briefing not generated yet</h3>
     <p class="note">The full Bagz briefing (call, risks, entry zones, catalysts) is created only when the admin runs generation, so it doesn't spend API credits automatically. The trend badge above is rules-based from price data, not AI.</p></div>
+  ${researchHtml(st.symbol, st.exchange||t.exchange, st.name)}
   <div class="disc">This is market data, not financial advice.</div>`;
   window.scrollTo(0,0);
 }

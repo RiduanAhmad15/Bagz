@@ -1,4 +1,4 @@
-# Bagz v1.6.1
+# Bagz v1.6.2
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
@@ -29,6 +29,11 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 - **Live market data:** every watchlist tile shows the latest close, 1-month change and the rules-based trend badge from free Yahoo price data (cached 30 min). Stocks without an AI briefing open a free "live snapshot" card.
 - **API credits are spent only by the admin**: *Refresh all now* or *Generate pending only* (which now also retries stocks that hit the 3-failure limit), plus search when signed in.
 - **Updating the snapshot:** after an admin run, tap **Download snapshot** and commit the file as `src/seed.json`. The next deploy bundles it.
+
+### All 12 briefed + Research & insights (v1.6.2)
+- The 8 stocks that were pending (NKE, CAT, UNH, PSQL, UBER, SE, BA, NVA) now ship with briefings in `src/seed.json`, written in a Claude research session from cited web sources (model shown as "Claude research session (web search)"). They have no stored price history, so the Worker attaches live technicals (`liveTechnicals: true`) when the card is opened.
+- Every stock page (AI briefing or live card) has a **Research & insights** block: investor relations, SEC EDGAR filings, earnings-call transcripts, analyst ratings, financial statistics, Yahoo Finance, Finviz, TradingView, Google News, Reddit and StockTwits, plus a short "How to use this research" guide.
+- NVA's exchange is now NYSE American (Nova Minerals redomiciled to the US in June 2026).
 
 ### Admin (beta) — `/#/admin`
 - Sign in as `rid.learn@gmail.com` with the `ADMIN_PASSWORD` secret. After 5 failed attempts the IP is locked out for 15 minutes.
@@ -76,4 +81,4 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 - SG stocks were removed from the default list to save cost. To add them back, use Admin with Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
 - Price data comes from Yahoo Finance's public chart endpoint. If it fails, the model looks up the close via web search and flags this in the data notes.
 
-Built by MohdR · v1.6.1
+Built by MohdR · v1.6.2
