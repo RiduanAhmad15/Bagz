@@ -1,8 +1,8 @@
 # Bagz v1.6.0
 
-Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **fortnightly, every second Friday at 7:00 AM SGT**.
+Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
-**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, fortnightly, public search off. Roughly $0.06 per stock, so about $0.70 per run and about $1.50 a month for 12 stocks.
+**Low-cost mode (current):** Claude Haiku 5.5, max 5 web searches per stock, admin-only manual runs, public search off. Roughly $0.06 per stock, so about $0.70 per full refresh of 12 stocks. You pay only when you refresh.
 
 > This is an analysis opinion, not financial advice.
 
@@ -18,7 +18,7 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works
-1. Cron ticks run **only on Friday mornings, 07:00–08:50 SGT** (every 10 minutes). A cycle starts only on scheduled Fridays: `SCHEDULE_ANCHOR` (first Friday, YYYY-MM-DD) plus every `SCHEDULE_EVERY_DAYS` (14) days. With `SCHEDULE_ANCHOR` empty, scheduled runs are **off**, but admin manual refresh still works.
+1. **Admin-only mode (current):** no cron triggers are configured, so nothing runs automatically. To restore a schedule, add crons back in `wrangler.jsonc`; then ticks run on Friday mornings, 07:00–08:50 SGT, every 10 minutes. A cycle starts only on scheduled Fridays: `SCHEDULE_ANCHOR` (first Friday, YYYY-MM-DD) plus every `SCHEDULE_EVERY_DAYS` (14) days. With `SCHEDULE_ANCHOR` empty, scheduled runs are **off**, but admin manual refresh still works.
 2. Each tick generates up to `BATCH_SIZE` (4) stocks in parallel, so 12 stocks finish in about 30 minutes and 30 in about 80. Each stock gets up to 3 attempts per cycle.
 3. For each stock, the Worker pulls one year of daily prices, computes technicals and the **trend badge** (rules-based, not AI), then asks Claude (with web search, up to `MAX_SEARCHES` = 5) for a structured JSON briefing covering: thesis, key takeaways, risks with warning signs, latest financials table, guidance, balance sheet, valuation vs peers, technical support/resistance, analyst consensus, dated catalysts, three-tier entry zones, an invalidation level, bull/bear cases, dividend, data notes and sources.
 4. **Search** is **admin-only** by default (`PUBLIC_SEARCH=false`). When signed in, the admin sees the search bar and can generate any ticker on demand (cached 4 days).
