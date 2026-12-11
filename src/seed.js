@@ -1,4 +1,4 @@
-// Bagz v2.0.1 – pre-generated base analyses (no API calls).
+// Bagz v2.1.0 – pre-generated base analyses (no API calls). 23 stocks: 12 original + 11 added in v2.1.0.
 // Researched 11 Dec 2026 from company releases and financial press (latest quarter: Q3 CY2026).
 // Price, trend and entry zones are NOT stored here: the Worker computes them live from
 // free daily price data, so they stay current without any AI cost.
@@ -634,6 +634,581 @@ export const SEED = {
       { title: "Nova – 216,000 tpa processing capacity", url: "https://finviz.com/news/419792/nova-minerals-confirms-216000-tpa-processing-capacity-advancing-alaskas-critical-minerals-hub" },
       { title: "Proactive – Nova joins Russell 2000", url: "https://proactiveinvestors.com/companies/news/1103191" },
       { title: "Panabee – Nova annual report (going concern)", url: "https://www.panabee.com/news/nova-minerals-earnings-2026-annual" }
+    ]
+  },
+  // ---------------------------------------------------------------- added in v2.1.0 (researched 11 Dec 2026)
+
+  NVO: {
+    company: "Novo Nordisk A/S", sector: "Health Care · Pharmaceuticals (diabetes & obesity)",
+    call: "BUY", conviction: "Medium",
+    oneLiner: "Danish drugmaker behind Ozempic and Wegovy, the GLP-1 medicines for diabetes and obesity.",
+    headline: "The Wegovy pill is reviving growth, and the 2026 outlook just went up",
+    whyThisCall: [
+      "Q3 2026 showed the turnaround starting: sales rose 4% at constant exchange rates (CER) to DKK 79.2B, with both the US and international businesses growing again. Obesity sales jumped 22% at CER, led by the Wegovy pill, which launched in the US on 5 January and has passed 8M prescriptions. Management calls it the strongest-ever GLP-1 volume launch in the US. Adjusted operating profit rose 27% at CER, and the full-year outlook was raised to −2% to +2% growth (from −6% to 0%), with free cash flow now guided at DKK 60–70B.",
+      "The problems are real. Diabetes sales are still falling (−5% at CER), US prices are under pressure from the most-favoured-nation (MFN) pricing deal and competition, and the heart drug ziltivekimab failed in Phase 3 (DKK 4.6B write-down). But at about $40 per ADR the shares are down ~19% over a year and well below the 52-week high, while the business is growing again, generating heavy cash and buying back stock. BUY: the pill plus CagriSema (US launch planned early 2027) give a credible path back to growth."
+    ],
+    keyPoints: [
+      "Q3 sales DKK 79.2B, +4% at CER; obesity +22% at CER",
+      "Wegovy pill: >8M US prescriptions since January launch",
+      "2026 outlook raised to −2% to +2% (sales and adjusted operating profit, CER)",
+      "DKK 8.7B non-cash impairments in Q3 (ziltivekimab, factory right-sizing)"
+    ],
+    catalysts: [
+      { event: "CagriSema US launch", timing: "Early 2027 (subject to approval)", impact: "Positive", detail: "Next-generation obesity drug; 21% weight loss at week 68 in REDEFINE 9." },
+      { event: "Wegovy pill expands", timing: "2027", impact: "Positive", detail: "Now in 8 markets; more than 20 expected in 2027." },
+      { event: "Ozempic pill 25 mg FDA decision", timing: "Q4 2026", impact: "Mixed", detail: "An oral option for diabetes, where sales are still shrinking." },
+      { event: "FY2026 results & 2027 outlook", timing: "Early Feb 2027 (est.)", impact: "Mixed", detail: "First look at 2027 growth after MFN price cuts." }
+    ],
+    risks: [
+      { risk: "US price erosion", scenario: "MFN pricing, insurer pressure and reduced Medicaid obesity coverage cut realised prices faster than volume grows.", warningSign: "US sales fall again at CER despite rising prescriptions.", severity: "High" },
+      { risk: "Competition", scenario: "Eli Lilly and newer oral GLP-1s take share in obesity and diabetes.", warningSign: "Wegovy pill new-to-brand share falls well below ~80%.", severity: "High" },
+      { risk: "Pipeline setbacks", scenario: "More late-stage failures like ziltivekimab lead to further write-downs.", warningSign: "Delays or weak data for CagriSema or zenagamtide.", severity: "Medium" },
+      { risk: "Shrinking diabetes franchise", scenario: "Ozempic and insulin declines offset obesity gains.", warningSign: "Diabetes sales decline steepens beyond −5% at CER.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 4 Nov 2026",
+      summary: "Sales grew at CER in both operating units, driven by obesity. Reported profit fell because of DKK 8.7B of non-cash impairments, but adjusted profit and free cash flow were strong.",
+      metrics: [
+        { label: "Sales", value: "DKK 79.2B", yoy: "+4% CER", note: "+6% in DKK" },
+        { label: "Obesity care sales", value: "DKK 26.1B", yoy: "+22% CER", note: "" },
+        { label: "Diabetes care sales", value: "DKK 47.5B", yoy: "−5% CER", note: "" },
+        { label: "Wegovy pill sales", value: "DKK 5.4B", yoy: "new", note: "Launched Jan 2026" },
+        { label: "Adjusted operating profit", value: "DKK 31.7B", yoy: "+27% CER", note: "Reported DKK 23.0B (−9% CER)" },
+        { label: "Net profit", value: "DKK 16.7B", yoy: "−16%", note: "Diluted EPS DKK 3.79" },
+        { label: "9M free cash flow", value: "DKK 83.8B", yoy: "+18%", note: "" }
+      ],
+      guidance: "2026 (raised 4 Nov): adjusted sales and adjusted operating profit growth of −2% to +2% at CER (was −6% to 0%); free cash flow DKK 60–70B (was 45–55B); capex around DKK 50B.",
+      balanceSheet: "Returned DKK 61.9B to shareholders in the first nine months (DKK 51.9B dividends, DKK 10.0B buybacks) under a buyback programme of up to DKK 15B."
+    },
+    valuation: { summary: "Trades well below its 52-week high after two years of downgrades. If the raised outlook holds and the pill keeps ramping, today's price assumes little growth.", metrics: [], peers: ["Eli Lilly", "AstraZeneca", "Roche"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "Pays an interim and a final dividend each year (DKK 51.9B paid in the first nine months of 2026).",
+    bottomLine: "The Wegovy pill has restarted growth and the 2026 outlook was raised, but US pricing and a shrinking diabetes business are real headwinds. BUY with medium conviction.",
+    dataNotes: ["NVO is the NYSE-listed ADR (1 ADR = 1 B share).", "Adjusted figures exclude a DKK 26.8B Q1 2026 340B rebate provision reversal (no cash impact)."],
+    sources: [
+      { title: "Novo Nordisk Q3 2026 company announcement (SEC 6-K)", url: "https://www.sec.gov/Archives/edgar/data/0000353278/000162828026069805/caq32026.htm" },
+      { title: "Investing.com – Novo Nordisk Q3 2026 slides", url: "https://www.investing.com/news/company-news/novo-nordisk-q3-2026-slides-sales-recover-outlook-raised-on-glp1-growth-93CH-4999416" },
+      { title: "Motley Fool – Q3 2026 earnings call transcript", url: "https://www.fool.com/earnings/call-transcripts/2026/11/04/novo-nordisk-nvo-q3-2026-earnings-call-transcript/" }
+    ]
+  },
+
+  LI: {
+    company: "Li Auto Inc.", sector: "Consumer Discretionary · Electric vehicles (China)",
+    call: "HOLD", conviction: "Medium",
+    oneLiner: "Chinese maker of premium extended-range (EREV) and battery-electric family SUVs.",
+    headline: "Margins bounced back and cash flow turned positive, but Q4 guidance disappointed",
+    whyThisCall: [
+      "Q3 2026 was a clear recovery from a rough Q2: deliveries rose 7.2% to 99,964, revenue grew 5.4% to RMB28.8B, and gross margin jumped to 16.7% from 11.0% in Q2. The net loss shrank to RMB310M (from RMB1.7B in Q2), and free cash flow swung to a positive RMB2.0B. New models (the new Li MEGA, Li i9 and 2026 Li i6) started deliveries in September–October, and Europe deliveries begin in Q1 2027.",
+      "The worry is growth. Q4 guidance of 110,000–115,000 deliveries is only 0.7%–5.3% higher than a year ago, and reports say it fell short of what the market expected. China's EV price war is still squeezing everyone. The balance sheet is the safety net: a RMB88.2B (~US$13.2B) cash position and US$694M of buybacks so far. HOLD: cheap and cash-rich, but we want to see a profitable Q4 and the new models selling before buying."
+    ],
+    keyPoints: [
+      "Q3 deliveries 99,964 (+7.2%); revenue RMB28.8B (+5.4%)",
+      "Gross margin 16.7% (Q2: 11.0%); free cash flow +RMB2.0B",
+      "Q4 guide: 110–115k deliveries (+0.7% to +5.3% YoY)",
+      "Cash position RMB88.2B; ~US$694M of shares bought back"
+    ],
+    catalysts: [
+      { event: "Monthly deliveries", timing: "Early each month", impact: "Mixed", detail: "Shows whether the new MEGA, i9 and i6 are selling." },
+      { event: "Q4 2026 results", timing: "Mar 2027 (est.)", impact: "Mixed", detail: "Will show if Li Auto returned to profit in Q4." },
+      { event: "Europe launch (Li 6)", timing: "Q1 2027", impact: "Positive", detail: "Deliveries start in the Netherlands and Norway." }
+    ],
+    risks: [
+      { risk: "China price war", scenario: "Discounting by rivals forces price cuts and margins slip back toward Q2 levels.", warningSign: "Vehicle margin falls back below 12%.", severity: "High" },
+      { risk: "Weak demand", scenario: "Q4 deliveries land at the bottom of guidance and 2027 volumes stall.", warningSign: "Monthly deliveries below ~35k in Nov–Dec.", severity: "High" },
+      { risk: "BEV transition", scenario: "Battery-electric models fail to match the success of the EREV range.", warningSign: "Slow i-series sales after launch.", severity: "Medium" },
+      { risk: "China/US listing risk", scenario: "Geopolitics or audit rules hit US-listed Chinese stocks.", warningSign: "New US delisting or investment restrictions.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 25 Nov 2026",
+      summary: "Revenue and deliveries grew modestly while margins recovered sharply from Q2. Still a small net loss, but operating cash flow was RMB3.2B.",
+      metrics: [
+        { label: "Deliveries", value: "99,964", yoy: "+7.2%", note: "" },
+        { label: "Total revenue", value: "RMB28.8B (US$4.3B)", yoy: "+5.4%", note: "+12.3% QoQ" },
+        { label: "Vehicle margin", value: "15.3%", yoy: "vs 15.5%", note: "Q2 2026: 9.4%" },
+        { label: "Gross margin", value: "16.7%", yoy: "vs 16.3%", note: "Q2 2026: 11.0%" },
+        { label: "Net loss", value: "RMB310M (US$46M)", yoy: "narrowed 50%", note: "Non-GAAP loss RMB113M" },
+        { label: "Free cash flow", value: "+RMB2.0B", yoy: "vs −RMB8.9B", note: "" }
+      ],
+      guidance: "Q4 2026: deliveries 110,000–115,000 (+0.7% to +5.3% YoY); revenue RMB31.7–33.1B (+10.1% to +15.1% YoY).",
+      balanceSheet: "Cash position of RMB88.2B (~US$13.2B) at 30 Sep 2026 against about RMB10.3B of borrowings. ~US$694M repurchased under a US$1B buyback programme."
+    },
+    valuation: { summary: "Near its 52-week low with a large net cash pile, so the market is pricing in little growth. A return to profit would likely re-rate the shares.", metrics: [], peers: ["BYD", "NIO", "XPeng", "AITO (Seres)"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "Margins and cash flow are recovering and the balance sheet is very strong, but growth guidance is soft in a brutal price war. HOLD until Q4 proves the profit turn.",
+    dataNotes: ["LI is the Nasdaq-listed ADS (1 ADS = 2 Class A shares); also listed in Hong Kong (HKEX: 2015).", "Reports of a Q4 profitability target come from earnings-call coverage, not the press release."],
+    sources: [
+      { title: "Li Auto Q3 2026 results (SEC 6-K)", url: "https://www.sec.gov/Archives/edgar/data/0001791706/000110465926131768/tm2630657d1_ex99-1.htm" },
+      { title: "The EV Report – Li Auto Q3 2026", url: "https://theevreport.com/li-auto-q3-2026-results-revenue-deliveries-margin" },
+      { title: "BigGo Finance – Q4 guidance misses expectations", url: "https://finance.biggo.com/news/2a2f2cc5-210a-474d-aba1-ce6b538cfb26" }
+    ]
+  },
+
+  GFS: {
+    company: "GlobalFoundries Inc.", sector: "Information Technology · Semiconductor foundry",
+    call: "HOLD", conviction: "Medium",
+    oneLiner: "Contract chipmaker for specialty chips (RF, auto, silicon photonics), with fabs in the US, Europe and Singapore.",
+    headline: "Record margins and AI-optics demand, but dilution and a big capex bill weigh on the stock",
+    whyThisCall: [
+      "Operationally Q3 2026 was strong: revenue rose 13% to $1.899B (top half of guidance), non-IFRS gross margin hit a record 31.4%, and non-IFRS EPS was $0.53. Management highlighted record growth in Communications Infrastructure & Data Center, helped by silicon photonics and optical transceivers for AI data centres. Q4 is guided to about $2.0B, and new deals (a $2B TSMC interposer agreement, a Marvell expansion, a US–Japan fab initiative) support the long-term story.",
+      "But shareholders are paying for it. GF issued 9.9M shares to the US government, causing a $441M non-cash charge and an IFRS net loss of $270M, and more issuances are expected. Operating cash flow fell to $341M from $595M, and reports say 2027 capex will rise sharply. The stock has crashed from about $90 to $36, close to its 52-week low. HOLD: the business is improving, but we'd wait for clarity on dilution and 2027 cash flow."
+    ],
+    keyPoints: [
+      "Revenue $1.899B (+13% YoY, +6% QoQ); record 31.4% non-IFRS gross margin",
+      "$441M non-cash charge from issuing 9.9M shares to the US government",
+      "Q4 guide: revenue $2.0B ± $25M, non-IFRS EPS $0.59 ± $0.05",
+      "New $0.12 quarterly dividend, payable 14 Jan 2027"
+    ],
+    catalysts: [
+      { event: "Q4 2026 results & 2027 capex plan", timing: "Feb 2027 (est.)", impact: "Mixed", detail: "The size of 2027 capex and further share issuance will drive the stock." },
+      { event: "Silicon photonics ramp", timing: "2027", impact: "Positive", detail: "AI data-centre optics is the fastest-growing part of the business." },
+      { event: "TSMC interposer volume", timing: "H1 2028", impact: "Positive", detail: "$2B multi-year US-made silicon interposer deal for CoWoS." }
+    ],
+    risks: [
+      { risk: "Ongoing dilution", scenario: "More shares are issued to the US government, adding charges and diluting EPS.", warningSign: "New share issuance announcements.", severity: "High" },
+      { risk: "Capex and cash flow", scenario: "A big 2027 capex step-up pushes free cash flow negative.", warningSign: "2027 capex guide well above 2026.", severity: "Medium" },
+      { risk: "Cyclical end-markets", scenario: "Smartphone, auto or industrial demand weakens.", warningSign: "Q1 2027 guide below seasonal norms.", severity: "Medium" },
+      { risk: "Customer concentration", scenario: "A few large customers (e.g. Qualcomm, Marvell) cut orders.", warningSign: "Lower wafer shipments or utilisation.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 4 Nov 2026",
+      summary: "Revenue and margins at the high end of guidance; an IFRS loss came only from a non-cash charge tied to shares issued to the US government. Cash flow weakened.",
+      metrics: [
+        { label: "Revenue", value: "$1.899B", yoy: "+13%", note: "+6% QoQ" },
+        { label: "Non-IFRS gross margin", value: "31.4%", yoy: "vs 26.0%", note: "Record; IFRS 30.1%" },
+        { label: "IFRS net loss", value: "$(270)M", yoy: "vs $249M profit", note: "$441M non-cash charge" },
+        { label: "Non-IFRS EPS", value: "$0.53", yoy: "vs $0.41", note: "" },
+        { label: "Operating cash flow", value: "$341M", yoy: "vs $595M", note: "" },
+        { label: "Adjusted free cash flow", value: "$136M", yoy: "n/a", note: "7.2% margin" }
+      ],
+      guidance: "Q4 2026: revenue $2,000M ± $25M; non-IFRS gross margin 31.5% ± 1pt; non-IFRS EPS $0.59 ± $0.05. Excludes further non-cash charges from share issuances to the US government.",
+      balanceSheet: "$3.2B of cash and marketable securities against about $1.1B of debt at 30 Sep 2026."
+    },
+    valuation: { summary: "Roughly 15–16x an annualised Q4 non-IFRS EPS run rate, cheap for a business growing low double digits, but dilution and rising capex explain the discount.", metrics: [], peers: ["TSMC", "UMC", "Tower Semiconductor"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "$0.12 per share quarterly (payable 14 Jan 2027, record date 22 Dec 2026).",
+    bottomLine: "Better margins and an AI-optics tailwind, offset by dilution to the US government and a heavy capex cycle. HOLD until 2027 cash flow is clearer.",
+    dataNotes: ["End-market revenue figures were not disclosed in the release; growth comments are from management.", "Reports of a sharp 2027 capex increase come from post-earnings coverage."],
+    sources: [
+      { title: "GlobalFoundries Q3 2026 results (SEC 6-K)", url: "https://www.sec.gov/Archives/edgar/data/0001709048/000170904826000259/globalfoundries3q2026earni.htm" },
+      { title: "Yahoo Finance – GF Q3 earnings call highlights", url: "https://finance.yahoo.com/technology/articles/globalfoundries-q3-earnings-call-highlights-171439902.html" },
+      { title: "Finviz – capex bill and dilution", url: "https://finviz.com/news/415654/globalfoundries-misses-the-whisper-by-a-penny-but-accelerating-ai-growth-arrives-with-a-4-billion-capex-bill-and-more-dilution" }
+    ]
+  },
+
+  HQ: {
+    company: "Horizon Quantum Holdings Ltd.", sector: "Information Technology · Quantum computing software",
+    call: "HOLD", conviction: "Low",
+    oneLiner: "Singapore company building software tools (the Triple Alpha IDE) that let developers write programs for any quantum computer.",
+    headline: "Well funded and pre-revenue: a pure bet on quantum software",
+    whyThisCall: [
+      "Horizon Quantum listed on Nasdaq in March 2026 through a SPAC deal with dMY Squared, raising about $120M. It sells no products yet: Q3 2026 revenue was zero. The headline net profit of $33.4M is an accounting effect (a $43.1M gain because its warrants lost value as the share price fell). Underneath, operating costs rose to about $10.5M and the adjusted EBITDA loss widened to $6.3M.",
+      "The positives are a solid cash pile of $102.8M (about 2.5 years of runway at the current ~$10M a quarter), hardware testbeds including an IonQ system, and a plan to buy Entropica Labs for about $27M in shares. But the shares have fallen from a high near $38 to about $9, and commercial traction is unproven. HOLD with low conviction: only a small, speculative position makes sense until revenue appears."
+    ],
+    keyPoints: [
+      "No revenue yet; adjusted EBITDA loss $6.3M in Q3",
+      "Q3 'profit' of $33.4M came from a $43.1M non-cash warrant gain",
+      "Cash $102.8M at 30 Sep 2026 (down $10.5M in the quarter)",
+      "Non-binding plan to acquire Entropica Labs for ~$27M in shares"
+    ],
+    catalysts: [
+      { event: "Entropica Labs deal", timing: "2027 (if signed)", impact: "Mixed", detail: "Adds quantum algorithm talent but issues more shares." },
+      { event: "First commercial contracts", timing: "TBA", impact: "Positive", detail: "Any paid Triple Alpha deals would validate the model." },
+      { event: "Quantum sector sentiment", timing: "Ongoing", impact: "Mixed", detail: "Quantum stocks move together and swing hard on news." }
+    ],
+    risks: [
+      { risk: "No revenue", scenario: "Customers keep experimenting for free and paid adoption takes years.", warningSign: "Still zero revenue through 2027.", severity: "High" },
+      { risk: "Dilution", scenario: "All-stock deals and future raises dilute existing holders.", warningSign: "New share issuance or ATM programme.", severity: "Medium" },
+      { risk: "Volatility", scenario: "Speculative quantum names fall sharply in risk-off markets.", warningSign: "Broad tech sell-off.", severity: "High" },
+      { risk: "Competition", scenario: "Big tech (IBM, Google, Microsoft) give away rival software tools.", warningSign: "Major free SDK releases aimed at the same users.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 10 Nov 2026",
+      summary: "Pre-revenue. Spending is rising as the company hires and builds hardware testbeds; the reported profit is a non-cash warrant gain.",
+      metrics: [
+        { label: "Revenue", value: "$0", yoy: "n/a", note: "" },
+        { label: "Operating loss", value: "~$10.5M", yoy: "vs ~$4.9M opex", note: "" },
+        { label: "R&D expense", value: "$4.5M", yoy: "vs $2.0M", note: "" },
+        { label: "Net income", value: "$33.4M", yoy: "n/a", note: "Includes $43.1M warrant gain" },
+        { label: "Adjusted EBITDA", value: "$(6.3)M", yoy: "vs $(3.0)M", note: "" },
+        { label: "Cash", value: "$102.8M", yoy: "n/a", note: "$113.3M at 30 Jun" }
+      ],
+      guidance: "No financial guidance given.",
+      balanceSheet: "$102.8M of cash at 30 Sep 2026 and no reported debt. Warrants (HQWWW) remain outstanding and create non-cash swings in profit."
+    },
+    valuation: { summary: "Valued on the long-term promise of quantum computing, not on sales. Market value is a few times its cash balance.", metrics: [], peers: ["IonQ", "Rigetti", "D-Wave", "Quantum Computing Inc."] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "Funded for a couple of years but with no revenue yet, Horizon Quantum is a high-risk option on quantum software. HOLD with low conviction and keep any position small.",
+    dataNotes: ["Listed on Nasdaq since 20 Mar 2026 after merging with dMY Squared Technology Group."],
+    sources: [
+      { title: "Horizon Quantum Q3 2026 results (SEC 6-K)", url: "https://www.sec.gov/Archives/edgar/data/0002088256/000121390026117746/ea031142601ex99-1.htm" },
+      { title: "The Quantum Insider – Horizon Quantum Q3 2026", url: "https://thequantuminsider.com/2026/11/10/horizon-quantum-third-quarter-2026-financial-results/" },
+      { title: "Quantum Computing Report – Q3 2026 and Entropica LOI", url: "https://quantumcomputingreport.com/horizon-quantum-announces-q3-2026-financial-results-advances-triple-alpha-pulse-integration-with-oqc-and-announces-intent-to-acquire-entropica-labs/" }
+    ]
+  },
+
+  INO: {
+    company: "Inovio Pharmaceuticals, Inc.", sector: "Health Care · Biotechnology (DNA medicines)",
+    call: "HOLD", conviction: "Low",
+    oneLiner: "Develops DNA medicines delivered by its CELLECTRA device; first product VOCERYQ treats a rare airway disease.",
+    headline: "First FDA approval is in hand; now it has to sell",
+    whyThisCall: [
+      "On 30 October 2026 the FDA granted accelerated approval to VOCERYQ (formerly INO-3107) to reduce surgeries in adults with recurrent respiratory papillomatosis (RRP), a rare disease caused by HPV. It's Inovio's first approved product after decades of trials. Orders are expected to start about 60 days after approval, with full field deployment in Q1 2027. A confirmatory study is required to keep the approval.",
+      "Money is the other story. The Q3 net loss was $49.2M (including a $26.9M non-cash warrant loss), and cash was only $48.4M before a November offering raised ~$80.5M net plus $10.9M from warrants. That extends the runway into late Q4 2027, but at the cost of heavy dilution, and it's a small market where a rival therapy is already sold. HOLD with low conviction: the launch is the test, so watch early sales and reimbursement."
+    ],
+    keyPoints: [
+      "VOCERYQ FDA accelerated approval on 30 Oct 2026 (adult RRP)",
+      "Full commercial launch expected Q1 2027; EU filing planned by end-2026",
+      "Cash $48.4M at 30 Sep + ~$80.5M offering + $10.9M warrants",
+      "Runway into late Q4 2027; Q4 2026 cash burn ~$21M"
+    ],
+    catalysts: [
+      { event: "VOCERYQ commercial launch", timing: "Q1 2027", impact: "Positive", detail: "First product revenue; reimbursement for most patients expected within ~9 months." },
+      { event: "Confirmatory study protocol", timing: "Draft by end-2026; final mid-2027", impact: "Mixed", detail: "Needed to keep the accelerated approval." },
+      { event: "EU conditional approval filing", timing: "End-2026", impact: "Positive", detail: "Would open a second market." }
+    ],
+    risks: [
+      { risk: "Slow launch", scenario: "Few patients start treatment and insurers are slow to pay.", warningSign: "Weak first-quarter sales in 2027.", severity: "High" },
+      { risk: "Competition", scenario: "Precigen's PAPZIMEOS, already approved for RRP, keeps most of the small market.", warningSign: "Low share of new RRP patients.", severity: "High" },
+      { risk: "Dilution", scenario: "More equity raises are needed before sales cover costs.", warningSign: "New offering in 2027.", severity: "High" },
+      { risk: "Regulatory", scenario: "The confirmatory study fails or is delayed and the approval is at risk.", warningSign: "FDA disagreement on the protocol.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 10 Nov 2026",
+      summary: "Pre-commercial. R&D spending fell while sales and admin costs rose ahead of launch; the net loss was inflated by a non-cash warrant loss.",
+      metrics: [
+        { label: "Revenue", value: "~$0.3M", yoy: "n/a", note: "Collaborative revenue" },
+        { label: "Total operating expenses", value: "$19.8M", yoy: "vs $21.2M", note: "" },
+        { label: "Net loss", value: "$49.2M", yoy: "vs $45.5M", note: "$(0.50) per share" },
+        { label: "Warrant fair-value loss", value: "$26.9M", yoy: "non-cash", note: "" },
+        { label: "Cash & short-term investments", value: "$48.4M", yoy: "n/a", note: "Before ~$80.5M Nov raise" }
+      ],
+      guidance: "Cash runway into late Q4 2027 (excluding VOCERYQ revenue and any new financing). Q4 2026 operational cash burn about $21M.",
+      balanceSheet: "Pro forma cash of roughly $140M after the November offering and warrant exercises."
+    },
+    valuation: { summary: "A small-cap biotech valued on one rare-disease launch. Revenue visibility is very low until 2027 sales data arrive.", metrics: [], peers: ["Precigen", "Vaxart", "Ocugen"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "A real approval and a funded launch, but in a small market with competition and ongoing dilution. HOLD with low conviction until early sales show demand.",
+    dataNotes: ["Some figures come from summaries of the 10 Nov 2026 release; the November offering's share price was not available."],
+    sources: [
+      { title: "StockTitan – Inovio Q3 2026 results and VOCERYQ approval", url: "https://www.stocktitan.net/news/INO/inovio-reports-third-quarter-2026-financial-results-and-recent-qlafwhltbdl7.html" },
+      { title: "Yahoo Finance – Inovio Q3 2026 call highlights", url: "https://finance.yahoo.com/healthcare/articles/inovio-pharmaceuticals-inc-ino-q3-110351023.html" },
+      { title: "Motley Fool – Inovio Q3 2026 call transcript", url: "https://www.fool.com/earnings/call-transcripts/2026/11/10/inovio-ino-q3-2026-earnings-call-transcript/" }
+    ]
+  },
+
+  AKAM: {
+    company: "Akamai Technologies, Inc.", sector: "Information Technology · Cloud security & edge computing",
+    call: "BUY", conviction: "Medium",
+    oneLiner: "Runs one of the world's largest edge networks, selling security, content delivery and cloud computing.",
+    headline: "From slow CDN to AI-cloud growth story, with $14B of signed commitments",
+    whyThisCall: [
+      "Q3 2026 revenue rose 6% to $1.122B and beat estimates (non-GAAP EPS $1.77 vs ~$1.67 expected). Security grew 9% to $622M and Cloud Infrastructure Services (CIS) grew 34% to $109M, while old-style content delivery shrank 3%. The big news is the pipeline: CEO Tom Leighton says Akamai has signed more than $14B of multi-year commitments this year, and the company guides 2027 CIS revenue of $1.1–1.3B and total revenue growth of 17–22%, with 2028 revenue above $7B.",
+      "The cost is margins and cash: GAAP operating income fell 35%, capex was 41% of revenue, no shares were bought back in Q3, and there's ~$7.6B of convertible debt. Still, at about $108 and roughly 16x this year's EPS guide, the stock prices in far less than the 2027–28 targets imply. BUY with medium conviction: the plan is ambitious, so watch whether CIS ramps on time."
+    ],
+    keyPoints: [
+      "Revenue $1.122B (+6%); non-GAAP EPS $1.77 beat",
+      "CIS +34% to $109M; Security +9% to $622M; Delivery −3%",
+      ">$14B of multi-year commitments signed in 2026",
+      "2027 guide: CIS $1.1–1.3B, revenue growth 17–22% (FX-adjusted)"
+    ],
+    catalysts: [
+      { event: "Q4 2026 results", timing: "Feb 2027 (est.)", impact: "Mixed", detail: "Confirms the 2027 plan and capex needs." },
+      { event: "CIS / AI inference ramp", timing: "2027", impact: "Positive", detail: "Akamai Inference and Agent Sandbox launched; commitments start converting to revenue." },
+      { event: "Buybacks resume", timing: "TBA", impact: "Positive", detail: "No repurchases in Q3 after $616M in the first half." }
+    ],
+    risks: [
+      { risk: "Execution on CIS", scenario: "Data-centre build-outs or customer ramps slip, missing the 2027 target.", warningSign: "CIS growth slows below ~30%.", severity: "High" },
+      { risk: "Margin squeeze", scenario: "Heavy capex and depreciation keep cutting profit.", warningSign: "Non-GAAP operating margin falls below 24%.", severity: "Medium" },
+      { risk: "Delivery decline", scenario: "Legacy content delivery shrinks faster.", warningSign: "Delivery revenue falling more than 5% YoY.", severity: "Medium" },
+      { risk: "Customer concentration", scenario: "A few large AI customers account for most commitments.", warningSign: "Contract delays or cancellations.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 5 Nov 2026",
+      summary: "Modest overall growth with fast growth in cloud infrastructure and security. Profits fell on investment spending, but cash generation stayed solid.",
+      metrics: [
+        { label: "Revenue", value: "$1.122B", yoy: "+6%", note: "+7% FX-adjusted" },
+        { label: "Security revenue", value: "$622M", yoy: "+9%", note: "" },
+        { label: "Cloud Infrastructure Services", value: "$109M", yoy: "+34%", note: "" },
+        { label: "Delivery & other", value: "$391M", yoy: "−3%", note: "" },
+        { label: "Non-GAAP EPS", value: "$1.77", yoy: "−5%", note: "GAAP $0.77" },
+        { label: "Operating cash flow", value: "$433M", yoy: "n/a", note: "39% of revenue" },
+        { label: "Capex", value: "$464M", yoy: "n/a", note: "41% of revenue" }
+      ],
+      guidance: "Q4 2026: revenue $1.145–1.170B, non-GAAP EPS $1.50–1.70. FY2026: revenue $4.440–4.465B, non-GAAP EPS $6.47–6.68. 2027: CIS $1.1–1.3B and 17–22% total growth; 2028 revenue above $7.0B.",
+      balanceSheet: "$4.24B of cash and marketable securities vs ~$7.6B of convertible notes at 30 Sep 2026. No buybacks in Q3 (5M shares for $616M earlier in 2026)."
+    },
+    valuation: { summary: "About 16x the midpoint of 2026 non-GAAP EPS guidance. If the 2027–28 growth targets are hit, that multiple looks low; if not, it's fair for a slow grower.", metrics: [], peers: ["Cloudflare", "Fastly", "Zscaler", "CoreWeave"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "Akamai is spending heavily to become an AI-cloud company and has the signed commitments to back it up. BUY with medium conviction, while tracking CIS growth each quarter.",
+    dataNotes: ["2027 and 2028 targets are company guidance, not analyst estimates."],
+    sources: [
+      { title: "Akamai Q3 2026 results (SEC 8-K Ex. 99.1)", url: "https://www.sec.gov/Archives/edgar/data/0001086222/000108622226000097/exhibit991-q32026.htm" },
+      { title: "Akamai IR – Q3 2026 release", url: "https://www.ir.akamai.com/news-releases/news-release-details/akamai-reports-third-quarter-2026-financial-results" },
+      { title: "Yahoo Finance – Akamai Q3 beats estimates", url: "https://finance.yahoo.com/markets/stocks/articles/akamai-q3-earnings-beat-estimates-151200534.html" }
+    ]
+  },
+
+  NEXN: {
+    company: "Nexxen International Ltd.", sector: "Communication Services · Ad tech (CTV & video)",
+    call: "BUY", conviction: "Medium",
+    oneLiner: "Ad-tech platform helping advertisers buy video and connected-TV (CTV) ads, with a data deal with TV-maker V (formerly VIDAA).",
+    headline: "Record quarter, booming CTV and a debt-free balance sheet at a modest valuation",
+    whyThisCall: [
+      "Q3 2026 was a record: revenue rose 9% to $102.9M, contribution ex-TAC (revenue after paying publishers) rose 8% to $100.3M, and CTV revenue jumped 39% to $34.1M, now 35% of programmatic revenue. Adjusted EBITDA rose 22% to $34.5M (34% margin) and diluted EPS more than doubled to $0.18. Management reaffirmed 2026 guidance after three raises this year, expects a record Q4 and called October its best month ever.",
+      "The balance sheet is clean: $152.9M of cash, no long-term debt, and buybacks set to resume in Q4 under a $40M authorisation. The stock is up ~46% this year and close to its 52-week high, so some good news is priced in, but on 2026 EBITDA guidance of $122–132M it is still cheap for a profitable CTV grower. BUY with medium conviction."
+    ],
+    keyPoints: [
+      "Contribution ex-TAC $100.3M (+8%); CTV revenue $34.1M (+39%)",
+      "Adjusted EBITDA $34.5M (+22%), 34% margin",
+      "FY2026 guide reaffirmed: ex-TAC $388–402M, adj. EBITDA $122–132M",
+      "$152.9M cash, no long-term debt; buybacks resuming in Q4"
+    ],
+    catalysts: [
+      { event: "Record Q4 / FY2026 results", timing: "Mar 2027 (est.)", impact: "Positive", detail: "Management expects all-time record Q4 ex-TAC and CTV revenue." },
+      { event: "Buyback restart", timing: "Second half of Q4 2026", impact: "Positive", detail: "Up to $40M authorised." },
+      { event: "V (formerly VIDAA) data deal", timing: "Ongoing", impact: "Positive", detail: "$60M invested for ~6% ownership; exclusive TV data and inventory." }
+    ],
+    risks: [
+      { risk: "Ad market slowdown", scenario: "A weaker economy or tariffs cut ad budgets in 2027.", warningSign: "Q1 2027 guide below seasonal norms.", severity: "Medium" },
+      { risk: "Political ad comparison", scenario: "2026 election spending inflates the base, making 2027 growth look weaker.", warningSign: "Slower growth in early 2027.", severity: "Medium" },
+      { risk: "Competition", scenario: "The Trade Desk, Amazon and Google squeeze independent platforms.", warningSign: "Falling take rates or customer losses.", severity: "Medium" },
+      { risk: "Geopolitical exposure", scenario: "Israel-based operations face disruption from regional conflict.", warningSign: "Operational warnings tied to the Israel–Iran conflict.", severity: "Low" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 12 Nov 2026",
+      summary: "Record third quarter with faster CTV growth and expanding margins. Nine-month EBITDA is slightly down because of earlier investment.",
+      metrics: [
+        { label: "Revenue", value: "$102.9M", yoy: "+9%", note: "" },
+        { label: "Contribution ex-TAC", value: "$100.3M", yoy: "+8%", note: "Record Q3" },
+        { label: "CTV revenue", value: "$34.1M", yoy: "+39%", note: "35% of programmatic" },
+        { label: "Adjusted EBITDA", value: "$34.5M", yoy: "+22%", note: "34% margin" },
+        { label: "Diluted EPS", value: "$0.18", yoy: "vs $0.07", note: "Non-IFRS $0.32" }
+      ],
+      guidance: "FY2026 (reaffirmed): contribution ex-TAC $388–402M, programmatic revenue $380–393M, adjusted EBITDA $122–132M.",
+      balanceSheet: "$152.9M cash, no long-term debt and an undrawn $50M credit facility at 30 Sep 2026. ~31M shares repurchased since 2022."
+    },
+    valuation: { summary: "A low multiple of EBITDA for a profitable, debt-free company with fast CTV growth, though the shares have already rerated this year.", metrics: [], peers: ["The Trade Desk", "Magnite", "PubMatic", "Viant"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend (returns cash via buybacks).",
+    bottomLine: "Record results, strong CTV momentum and a clean balance sheet at a reasonable price. BUY with medium conviction, watching 2027 growth once political ads fade.",
+    dataNotes: ["Contribution ex-TAC and adjusted EBITDA are non-IFRS measures defined by the company."],
+    sources: [
+      { title: "Nexxen IR – Q3 2026 results", url: "https://investors.nexxen.com/news-releases/news-release-details/nexxen-reports-record-third-quarter-2026-financial-results" },
+      { title: "StockTitan – Nexxen Q3 2026 release", url: "https://www.stocktitan.net/news/NEXN/nexxen-reports-record-third-quarter-2026-financial-h7devi5e2cdl.html" },
+      { title: "Investing.com – Nexxen Q3 2026 slides", url: "https://www.investing.com/news/company-news/nexxen-q3-2026-slides-ctv-revenue-surges-39-ai-agents-take-center-stage-93CH-5022550" }
+    ]
+  },
+
+  LAES: {
+    company: "SEALSQ Corp", sector: "Information Technology · Secure chips & post-quantum cryptography",
+    call: "HOLD", conviction: "Low",
+    oneLiner: "Swiss-based maker of secure microchips, now launching post-quantum chips (QS7001, QVault TPM).",
+    headline: "New 2027 outlook and a Texas Instruments deal, but post-quantum revenue is still early",
+    whyThisCall: [
+      "On 10 December SEALSQ updated guidance: 2026 revenue of at least $28.5M (+56%, with ~$12M in Q4) and a first 2027 outlook of $45–55M (+58% to +93%). A day earlier it signed long-term licence and development agreements with Texas Instruments. Nine-month revenue was $16.3M (+65%). Note that the new 2026 floor sits at the low end of the earlier $27–36M range.",
+      "The company is very cash-rich (about $463M at 30 Sep) thanks to past share sales, but it lost $27.8M in H1 and its share count rose ~17% in H1 2026 alone. Post-quantum chips are still in sampling and certification (Common Criteria and TCG targets in 2027), so 'big' revenue is a 2027+ story. HOLD with low conviction: a funded, speculative play on post-quantum security."
+    ],
+    keyPoints: [
+      "2026 revenue guide: at least $28.5M (+56%); 2027: $45–55M",
+      "9M 2026 revenue $16.3M (+65%)",
+      "Texas Instruments licence & development agreements (9 Dec 2026)",
+      "~$463M cash at 30 Sep 2026; H1 net loss $27.8M"
+    ],
+    catalysts: [
+      { event: "QS7001 certification", timing: "Jan 2027 report; EAL5+ in 2027", impact: "Positive", detail: "Needed before large-volume post-quantum orders." },
+      { event: "QuintessenceLabs acquisition", timing: "TBA", impact: "Mixed", detail: "In exclusive talks; not included in 2027 guidance." },
+      { event: "FY2026 results", timing: "Mar 2027 (est.)", impact: "Mixed", detail: "Shows whether Q4 hit ~$12M." }
+    ],
+    risks: [
+      { risk: "Dilution", scenario: "Further share sales fund acquisitions and investments.", warningSign: "New offerings or ATM usage.", severity: "High" },
+      { risk: "Slow post-quantum adoption", scenario: "Customers delay switching to post-quantum chips.", warningSign: "Few design wins turning into volume orders.", severity: "High" },
+      { risk: "Guidance credibility", scenario: "Revenue lands at the low end again, as in 2026.", warningSign: "2027 guide narrowed downward.", severity: "Medium" },
+      { risk: "Related-party complexity", scenario: "Deals with parent WISeKey and sister companies blur value.", warningSign: "More cash committed to related entities.", severity: "Medium" }
+    ],
+    financials: {
+      period: "9 months to 30 Sep 2026 (preliminary, reported 15 Oct 2026); guidance updated 10 Dec 2026",
+      summary: "Revenue is growing fast from a small base, helped by acquisitions (IC'Alps) and the Quantix Edge project in Spain. Losses remain large relative to sales.",
+      metrics: [
+        { label: "9M revenue", value: "$16.3M", yoy: "+65%", note: "Preliminary, unaudited" },
+        { label: "H1 revenue", value: "$11.2M", yoy: "+131%", note: "" },
+        { label: "H1 net loss", value: "$27.8M", yoy: "vs $20.0M", note: "" },
+        { label: "Cash & restricted cash", value: "~$463M", yoy: "n/a", note: "At 30 Sep 2026" },
+        { label: "Pipeline", value: ">$200M", yoy: "n/a", note: "Through 2029; >$100M post-quantum" }
+      ],
+      guidance: "FY2026 revenue of at least $28.5M (potentially $30M), Q4 ~$12M; FY2027 revenue $45–55M (target $50M), excluding QuintessenceLabs.",
+      balanceSheet: "About $463M of cash and restricted cash at 30 Sep 2026. Share count rose from 191.5M to 223.4M during H1 2026."
+    },
+    valuation: { summary: "Market value is well above its cash pile, so investors are paying for post-quantum growth that hasn't shown up in revenue yet.", metrics: [], peers: ["Infineon", "NXP", "Arqit", "BTQ Technologies"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "A cash-rich post-quantum pioneer with a fresh TI deal and 2027 growth guidance, but revenue is small and dilution has been heavy. HOLD with low conviction.",
+    dataNotes: ["SEALSQ is majority-owned by WISeKey.", "The 9M revenue figure is preliminary and unaudited."],
+    sources: [
+      { title: "StockTitan – SEALSQ expects FY2026 revenue of at least $28.5M (10 Dec 2026)", url: "https://www.stocktitan.net/news/LAES/sealsq-expects-fy2026-revenue-of-at-least-28-5-million-increasing-by-le9e2hs3mrbn.html" },
+      { title: "StockTitan – SEALSQ & Texas Instruments agreements (9 Dec 2026)", url: "https://www.stocktitan.net/news/LAES/sealsq-signs-long-term-purchase-license-and-development-agreements-qergwitr668q.html" },
+      { title: "StockTitan – 9M 2026 preliminary revenue", url: "https://www.stocktitan.net/news/LAES/sealsq-corp-announces-9m-2026-preliminary-revenue-of-16-3-million-up-bk78pdl8trv0.html" },
+      { title: "StockTitan – H1 2026 results", url: "https://www.stocktitan.net/news/LAES/sealsq-reports-h1-2026-financial-and-operational-results-revenue-f7q2x8qkjueh.html" }
+    ]
+  },
+
+  NVDA: {
+    company: "NVIDIA Corporation", sector: "Information Technology · Semiconductors (AI accelerators)",
+    call: "BUY", conviction: "Medium",
+    oneLiner: "Designs the GPUs and systems that power most of the world's AI data centres.",
+    headline: "Business is booming; the stock crashed on a CEO and governance scandal",
+    whyThisCall: [
+      "The numbers are extraordinary: Q3 FY2027 revenue more than doubled to $115.8B (+103%), data centre revenue hit $107.6B (+110%), gross margin was ~75% and non-GAAP EPS was $2.68. Q4 is guided to $130B ± 3% with no China data-centre sales assumed. Vera Rubin NVL72 has started shipping, and $227B of buyback authorisation remains.",
+      "Yet the stock has fallen ~45% this quarter to about $126, its lowest level of 2026. CEO Jensen Huang resigned in November after reports of an affair with a woman US officials suspect of ties to Chinese intelligence, then was reinstated 11 days later. Since then: three congressional hearings, a late 10-Q with material weaknesses in internal controls, SEC/DOJ/Commerce investigations with possibly material export-rule fines, and a shareholder lawsuit. At roughly 11–12x annualised earnings the business is very cheap, but the governance risk is serious. BUY with medium conviction, sized for headline volatility."
+    ],
+    keyPoints: [
+      "Q3 FY27 revenue $115.8B (+103%); data centre $107.6B (+110%)",
+      "Q4 guide $130B ± 3%, excluding China data-centre compute",
+      "10-Q filed late (9 Dec) with material weaknesses; SEC, DOJ and Commerce probes",
+      "Stock ~$126, down ~45% in Q4 and at its 2026 low"
+    ],
+    catalysts: [
+      { event: "Board investigation outcome", timing: "TBA", impact: "Mixed", detail: "Outside law firm's review of Huang's conduct is ongoing." },
+      { event: "Regulator probes / fines", timing: "2027", impact: "Negative", detail: "Export-rule fines could be material, per the 10-Q." },
+      { event: "Q4 FY2027 results", timing: "Late Feb 2027 (est.)", impact: "Positive", detail: "Vera Rubin ramp and $130B guide." }
+    ],
+    risks: [
+      { risk: "Leadership & governance", scenario: "Huang leaves again or the board faces forced changes.", warningSign: "Findings from the internal investigation or lawsuit.", severity: "High" },
+      { risk: "Legal & regulatory", scenario: "Large export-control fines or sales restrictions.", warningSign: "DOJ or Commerce enforcement action.", severity: "High" },
+      { risk: "AI capex slowdown", scenario: "Customers struggle to fund data centres and cut orders.", warningSign: "More projects paused for financing, like Nscale's West Virginia site.", severity: "Medium" },
+      { risk: "China", scenario: "China sales stay at zero and rivals fill the gap.", warningSign: "New export restrictions.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 FY2027 (quarter ended 25 Oct 2026), reported 17 Nov 2026",
+      summary: "Record revenue and profit, $7.8B above the midpoint of the company's own outlook, driven by hyperscale and AI-cloud demand.",
+      metrics: [
+        { label: "Revenue", value: "$115.8B", yoy: "+103%", note: "+20% QoQ" },
+        { label: "Data centre revenue", value: "$107.6B", yoy: "+110%", note: "Hyperscale $60.1B" },
+        { label: "Gross margin (non-GAAP)", value: "74.9%", yoy: "n/a", note: "GAAP 74.8%" },
+        { label: "EPS (non-GAAP)", value: "$2.68", yoy: "n/a", note: "GAAP $2.70" },
+        { label: "China Hopper shipments", value: "$2.4B", yoy: "n/a", note: "No longer shipping" }
+      ],
+      guidance: "Q4 FY2027: revenue $130.0B ± 3%, no China data-centre compute assumed; operating expenses ~$11.0B GAAP / $10.7B non-GAAP.",
+      balanceSheet: "Board added $150B to the buyback in September; about $227.3B remained authorised at quarter end."
+    },
+    valuation: { summary: "Roughly 11–12x annualised non-GAAP earnings at ~$126, very cheap for this growth, reflecting a large governance and legal discount.", metrics: [], peers: ["AMD", "Broadcom", "Intel", "Google TPU"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "Token quarterly dividend ($0.01 per share).",
+    bottomLine: "The AI business has never been stronger, but leadership, controls and regulators are now the main risk. BUY with medium conviction and expect sharp swings on news.",
+    dataNotes: ["Valuation multiple is an estimate from annualised Q3–Q4 earnings at the 10 Dec 2026 close of $125.57.", "Governance timeline is from news reports (CNBC, TechCrunch, Decrypt/Bloomberg)."],
+    sources: [
+      { title: "NVIDIA Q3 FY2027 results (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000088/q3fy27pr.htm" },
+      { title: "CNBC – Nvidia erases gains from Huang's return (10 Dec 2026)", url: "https://www.cnbc.com/2026/12/10/nvidia-stock-sinks-below-where-it-stood-before-huangs-surprise-comeback.html" },
+      { title: "TechCrunch – Nvidia gives back its Huang bump", url: "https://techcrunch.com/2026/12/10/nvidias-stock-gives-back-its-huang-bump-entirely/" },
+      { title: "Yahoo Finance – secret China deal and board lawsuit", url: "https://finance.yahoo.com/markets/stocks/articles/nvidia-shares-plunge-secret-china-190209269.html" }
+    ]
+  },
+
+  AAPL: {
+    company: "Apple Inc.", sector: "Information Technology · Consumer hardware & services",
+    call: "HOLD", conviction: "Medium",
+    oneLiner: "Makes the iPhone, Mac, iPad and wearables, and earns fast-growing fees from the App Store, iCloud and other services.",
+    headline: "Record year and a strong iPhone cycle, but margins are about to dip and the stock is priced for it",
+    whyThisCall: [
+      "Fiscal Q4 2026 (to 26 Sep) revenue rose 12% to $114.5B, with iPhone up ~17% to $57.6B and Mac up ~24%. Services grew ~10% to $31.6B and EPS rose 14% to $2.10. Full-year revenue was a record $479B. Apple expects its biggest quarter ever in December, with revenue up 7–10% despite supply shortages.",
+      "The catch: December-quarter gross margin is guided down to 45–46% from 47.9% because of higher memory costs and the cost of running Siri AI, and services growth is slowing to 8–9%. At ~$341 the shares trade near their high at roughly 38x last year's EPS. HOLD: a top-quality business, but the price already reflects the good news, so better entry points may come."
+    ],
+    keyPoints: [
+      "Q4 FY26 revenue $114.5B (+12%); EPS $2.10 (+14%)",
+      "iPhone $57.6B (~+17%); Services $31.6B (~+10%)",
+      "Dec-quarter guide: revenue +7–10%, gross margin 45–46%",
+      "FY2026 revenue record $479B; $28B returned to shareholders in Q4"
+    ],
+    catalysts: [
+      { event: "Q1 FY2027 results", timing: "Late Jan 2027 (est.)", impact: "Mixed", detail: "Record revenue expected; margin dip is the watch point." },
+      { event: "Siri AI adoption", timing: "2027", impact: "Positive", detail: "Could drive upgrades, but adds cloud inference costs." },
+      { event: "Supply catch-up", timing: "H1 2027", impact: "Positive", detail: "iPhone, Mac and iPad were supply-constrained." }
+    ],
+    risks: [
+      { risk: "Margin pressure", scenario: "Memory prices and AI costs keep gross margin below 46%.", warningSign: "Next guide below 45%.", severity: "Medium" },
+      { risk: "Valuation", scenario: "A premium multiple compresses if growth slows after the iPhone cycle.", warningSign: "Revenue growth back to low single digits.", severity: "Medium" },
+      { risk: "Services regulation", scenario: "App Store and search-deal rulings cut high-margin income.", warningSign: "Adverse court or EU decisions.", severity: "Medium" },
+      { risk: "Tariffs & China", scenario: "New tariffs or China weakness hit sales and costs.", warningSign: "Tariff changes; falling Greater China sales.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Fiscal Q4 2026 (quarter ended 26 Sep 2026), reported 2 Nov 2026",
+      summary: "Double-digit growth led by iPhone and Mac, a record Services quarter and strong cash generation.",
+      metrics: [
+        { label: "Revenue", value: "$114.5B", yoy: "+12%", note: "" },
+        { label: "iPhone", value: "$57.6B", yoy: "+17%", note: "" },
+        { label: "Services", value: "$31.6B", yoy: "+10%", note: "All-time record" },
+        { label: "Mac", value: "$10.8B", yoy: "+24%", note: "" },
+        { label: "Gross margin", value: "47.9%", yoy: "vs 47.2%", note: "Incl. ~1pt from tariff refunds" },
+        { label: "Diluted EPS", value: "$2.10", yoy: "+14%", note: "" }
+      ],
+      guidance: "December quarter (Q1 FY27): revenue +7–10% YoY, services +8–9%, gross margin 45–46%, operating expenses $20.4–20.8B.",
+      balanceSheet: "About $137B of cash and marketable securities vs ~$80B of debt at 26 Sep 2026. FY2026 buybacks $86.4B."
+    },
+    valuation: { summary: "About 38x fiscal 2026 EPS of $8.98 at ~$341, a premium multiple near the top of its range.", metrics: [], peers: ["Microsoft", "Alphabet", "Samsung"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "$0.27 per share quarterly.",
+    bottomLine: "Apple is executing well with a strong iPhone and Mac cycle, but margins dip next quarter and the stock is near its high. HOLD.",
+    dataNotes: ["Segment growth rates are calculated from the prior-year figures in Apple's release.", "Guidance is from the earnings call (Apple's release contains no outlook)."],
+    sources: [
+      { title: "Apple Q4 FY2026 results (SEC 8-K Ex. 99.1)", url: "https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000024/a8-kex991q4202609262026.htm" },
+      { title: "Apple Newsroom – fourth quarter results", url: "https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/" },
+      { title: "9to5Mac – Apple forecasts biggest quarter ever", url: "https://9to5mac.com/2026/11/02/apple-forecasts-its-biggest-revenue-quarter-ever-despite-supply-constraints/" }
+    ]
+  },
+
+  TSLA: {
+    company: "Tesla, Inc.", sector: "Consumer Discretionary · EVs, energy storage & autonomy",
+    call: "HOLD", conviction: "Low",
+    oneLiner: "Makes electric vehicles and Megapack batteries, and is betting its future on robotaxis and Optimus robots.",
+    headline: "Flat sales and falling profit; the price rests on robotaxis and robots",
+    whyThisCall: [
+      "Q3 2026 revenue was flat at $28.05B and net income fell 43% to $787M ($0.22 per share). Automotive revenue slipped 3% and energy storage revenue fell 16%, while services and other jumped 33%. Gross margin improved to 19.6%, but R&D spending rose 69% as Tesla pours money into AI, and operating income more than halved to $718M. Capex doubled to $13.0B over nine months.",
+      "The bull case is autonomy: Cybercab robotaxi rides started in Austin in September and the service has logged close to two million unsupervised miles, but reports say wider unsupervised FSD has slipped to 2027. At ~$348 the stock trades at several hundred times earnings, so it depends almost entirely on robotaxi and Optimus succeeding. HOLD with low conviction: the potential is huge, but today's numbers don't support the price."
+    ],
+    keyPoints: [
+      "Q3 revenue $28.05B (flat); net income $787M (−43%)",
+      "Gross margin 19.6% (vs 18.0%); R&D +69% to $2.76B",
+      "Cybercab robotaxi rides live in Austin since September",
+      "$45.4B of cash & investments; 9M capex $13.0B"
+    ],
+    catalysts: [
+      { event: "Robotaxi expansion", timing: "2027", impact: "Positive", detail: "More cities and unsupervised miles would support the autonomy story." },
+      { event: "Q4 2026 deliveries & results", timing: "Early Jan / late Jan 2027", impact: "Mixed", detail: "Shows whether car sales and margins hold." },
+      { event: "Optimus production", timing: "2027", impact: "Mixed", detail: "Fremont lines are being installed; timelines often slip." }
+    ],
+    risks: [
+      { risk: "Valuation", scenario: "Autonomy timelines slip again and the premium multiple shrinks.", warningSign: "Further delays to unsupervised FSD.", severity: "High" },
+      { risk: "Shrinking core profits", scenario: "Car prices, falling regulatory credits and heavy AI spend keep profits falling.", warningSign: "Another quarter of falling operating income.", severity: "High" },
+      { risk: "Cash burn", scenario: "Capex keeps rising faster than operating cash flow.", warningSign: "Negative free cash flow in 2027.", severity: "Medium" },
+      { risk: "Key-person & regulatory", scenario: "Safety incidents or regulators slow robotaxi rollout.", warningSign: "NHTSA investigations or permit setbacks.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), 10-Q filed Oct 2026",
+      summary: "Revenue flat and profit sharply lower as AI and robotaxi spending surged, partly offset by better gross margins and fast-growing services.",
+      metrics: [
+        { label: "Total revenue", value: "$28.05B", yoy: "flat", note: "" },
+        { label: "Automotive revenue", value: "$20.56B", yoy: "−3%", note: "Regulatory credits $113M" },
+        { label: "Energy revenue", value: "$2.88B", yoy: "−16%", note: "" },
+        { label: "Services & other", value: "$4.61B", yoy: "+33%", note: "" },
+        { label: "Gross margin", value: "19.6%", yoy: "vs 18.0%", note: "" },
+        { label: "Operating income", value: "$718M", yoy: "−56%", note: "" },
+        { label: "Net income", value: "$787M", yoy: "−43%", note: "Diluted EPS $0.22" }
+      ],
+      guidance: "No numeric guidance. Tesla says it is focused on maximum factory utilisation, with Semi and Megapack 3 production in 2026.",
+      balanceSheet: "$45.4B of cash, cash equivalents and short-term investments at 30 Sep 2026. Nine-month operating cash flow $14.9B vs capex $13.0B."
+    },
+    valuation: { summary: "Several hundred times earnings (9M EPS $0.67). The valuation is a bet on autonomy and robotics, not the car business.", metrics: [], peers: ["BYD", "Waymo (Alphabet)", "Rivian", "Xiaomi"] },
+    analystView: "Not compiled for this edition.",
+    dividend: "No dividend.",
+    bottomLine: "Tesla's profits are falling while it spends heavily on autonomy. The robotaxi progress is real but early. HOLD with low conviction.",
+    dataNotes: ["Deliveries (486,532 per reports) and robotaxi mileage come from news coverage of the Q3 update, not the 10-Q.", "Q3 regulatory credits were reduced by a $475M reversal for returned credits."],
+    sources: [
+      { title: "Tesla Q3 2026 Form 10-Q (SEC)", url: "https://www.sec.gov/Archives/edgar/data/0001318605/000162828026066775/tsla-20260930.htm" },
+      { title: "Vested Finance – Tesla Q3 2026: profit, FSD and robotaxi", url: "https://vestedfinance.com/blog/us-stocks/tesla-q3-earnings-2026/" },
+      { title: "Technology.org – profit falls, unsupervised FSD to 2027", url: "https://www.technology.org/2026/10/22/tesla-q3-2026-earnings-profit-falls-unsupervised-fsd-2027/" }
     ]
   },
 };

@@ -1,4 +1,4 @@
-// Default universe: 12 US stocks (SG removed to save API cost). Admin can edit and extend to 30.
+// Default universe: 23 US-listed stocks (12 original + 11 added in v2.1.0). Admin can edit and extend to 30.
 // `symbol` is the Yahoo Finance symbol used for price data; SGX names use the .SI suffix.
 export const DEFAULT_STOCKS = [
   { symbol: "RBLX", name: "Roblox", market: "US", exchange: "NYSE", currency: "USD" },
@@ -13,4 +13,15 @@ export const DEFAULT_STOCKS = [
   { symbol: "SE", name: "Sea Limited", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "BA", name: "Boeing", market: "US", exchange: "NYSE", currency: "USD" },
   { symbol: "NVA", name: "Nova Minerals", market: "US", exchange: "NYSE American", currency: "USD" },
+  { symbol: "NVO", name: "Novo Nordisk", market: "US", exchange: "NYSE", currency: "USD" },
+  { symbol: "LI", name: "Li Auto", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "GFS", name: "GlobalFoundries", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "HQ", name: "Horizon Quantum", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "INO", name: "Inovio Pharmaceuticals", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "AKAM", name: "Akamai Technologies", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "NEXN", name: "Nexxen International", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "LAES", name: "SEALSQ", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "NVDA", name: "NVIDIA", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "AAPL", name: "Apple", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "TSLA", name: "Tesla", market: "US", exchange: "NASDAQ", currency: "USD" },
 ];

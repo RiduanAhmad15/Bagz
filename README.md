@@ -1,15 +1,17 @@
-# Bagz v2.0.1
+# Bagz v2.1.0
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
-**v2.0.1 – zero-AI-cost mode (current):** the 12 analyses are **pre-generated** in `src/seed.js` (researched 11 Dec 2026 from Q3-2026 company results) and ship with the build. No Claude API calls are made (`PAUSED=true`). Each card is enriched live, for free, from daily price data:
+**v2.1.0 – zero-AI-cost mode (current):** the 23 analyses are **pre-generated** in `src/seed.js` (researched 11 Dec 2026 from the latest quarterly results) and ship with the build. No Claude API calls are made (`PAUSED=true`). Each card is enriched live, for free, from daily price data:
 - latest close, 60-day sparkline, 1M/3M/1Y change, RSI, 50/200-day averages, 52-week range
 - **trend badge** (rules-based)
 - **entry zones** (aggressive/balanced/conservative), calculated from moving averages and recent lows
 
 To refresh the research, edit `src/seed.js` and push. Or set `PAUSED=false`, add `ANTHROPIC_API_KEY`, and use Admin → Refresh: a newer AI analysis automatically overrides the base version for that stock.
 
-Design: dark maroon with gold type and running neon-light borders (respects reduced-motion settings).
+Design: dark maroon with gold type, running neon-light borders and drifting fireflies in the background (all respect reduced-motion settings).
+
+**v2.1.0 adds 11 stocks:** Novo Nordisk (NVO), Li Auto (LI), GlobalFoundries (GFS), Horizon Quantum (HQ), Inovio (INO), Akamai (AKAM), Nexxen (NEXN), SEALSQ (LAES), NVIDIA (NVDA), Apple (AAPL) and Tesla (TSLA).
 
 > This is an analysis opinion, not financial advice.
 
@@ -20,9 +22,9 @@ Design: dark maroon with gold type and running neon-light borders (respects redu
 | Cloudflare Worker (API + scheduler) | `src/index.js` |
 | Research prompt + Claude API call with web search | `src/prompt.js` |
 | Price history + computed technicals (SMA 20/50/200, RSI 14, 52W range, trend) | `src/market.js` |
-| Default 12-stock universe (US) | `src/stocks.js` |
+| Default 23-stock universe (US-listed) | `src/stocks.js` |
 | Single-page app (grid, stock card, search, admin) | `public/index.html` |
-| Pre-generated base analyses (12 stocks) | `src/seed.js` |
+| Pre-generated base analyses (23 stocks) | `src/seed.js` |
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works

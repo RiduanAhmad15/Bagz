@@ -22,7 +22,7 @@
   //   "triggers": { "crons": ["*/10 23 * * 4", "*/10 0 * * 5"] }  and set SCHEDULE_ANCHOR.
   "triggers": { "crons": [] },
   "vars": {
-    "APP_VERSION": "2.0.1",
+    "APP_VERSION": "2.1.0",
     "PAUSED": "true",
     // First scheduled Friday (YYYY-MM-DD, SGT). Empty = scheduled runs OFF until confirmed.
     "SCHEDULE_ANCHOR": "",

@@ -1,4 +1,4 @@
-// Bagz v2.0.1 – Cloudflare Worker. Serves pre-generated base analyses (src/seed.js) enriched with
+// Bagz v2.1.0 – Cloudflare Worker. Serves pre-generated base analyses (src/seed.js) enriched with
 // live price data (free Yahoo chart feed). AI generation is optional and OFF by default (PAUSED=true).
 import { DEFAULT_STOCKS } from "./stocks.js";
 import { getTechnicals, resolveSymbol } from "./market.js";
