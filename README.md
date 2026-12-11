@@ -1,4 +1,4 @@
-# Bagz v1.6.0
+# Bagz v1.6.1
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
@@ -15,6 +15,7 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 | Price history + computed technicals (SMA 20/50/200, RSI 14, 52W range, trend) | `src/market.js` |
 | Default 12-stock universe (US) | `src/stocks.js` |
 | Single-page app (grid, stock card, search, admin) | `public/index.html` |
+| Bundled snapshot of saved analyses | `src/seed.json` |
 | Storage | Cloudflare KV namespace `bagz-kv` (binding `BAGZ`) |
 
 ### How generation works
@@ -23,10 +24,16 @@ Gen Z-friendly stock research for **US** stocks (SG names can be added by admin)
 3. For each stock, the Worker pulls one year of daily prices, computes technicals and the **trend badge** (rules-based, not AI), then asks Claude (with web search, up to `MAX_SEARCHES` = 5) for a structured JSON briefing covering: thesis, key takeaways, risks with warning signs, latest financials table, guidance, balance sheet, valuation vs peers, technical support/resistance, analyst consensus, dated catalysts, three-tier entry zones, an invalidation level, bull/bear cases, dividend, data notes and sources.
 4. **Search** is **admin-only** by default (`PUBLIC_SEARCH=false`). When signed in, the admin sees the search bar and can generate any ticker on demand (cached 4 days).
 
+### Always populated, no API cost (v1.6.1)
+- **Bundled snapshot:** `src/seed.json` holds the latest saved analyses and ships with every deploy. When storage has no record for a stock, the snapshot is shown, so a fresh deploy (or a reset KV) is never empty. Building and deploying never calls Claude.
+- **Live market data:** every watchlist tile shows the latest close, 1-month change and the rules-based trend badge from free Yahoo price data (cached 30 min). Stocks without an AI briefing open a free "live snapshot" card.
+- **API credits are spent only by the admin**: *Refresh all now* or *Generate pending only* (which now also retries stocks that hit the 3-failure limit), plus search when signed in.
+- **Updating the snapshot:** after an admin run, tap **Download snapshot** and commit the file as `src/seed.json`. The next deploy bundles it.
+
 ### Admin (beta) — `/#/admin`
 - Sign in as `rid.learn@gmail.com` with the `ADMIN_PASSWORD` secret. After 5 failed attempts the IP is locked out for 15 minutes.
 - Edit, reorder, add (with ticker lookup) or remove stocks, **up to 30** (`MAX_STOCKS`).
-- **Refresh all now** starts a manual cycle and generates in the browser 3 at a time, with a live log. **Generate pending only** fills in newly added names.
+- **Refresh all now** starts a manual cycle and generates in the browser 3 at a time, with a live log. **Generate pending only** fills in newly added names. **Download snapshot** saves current analyses as `seed.json`.
 
 ## Deploy
 
@@ -69,4 +76,4 @@ curl "http://localhost:8787/cdn-cgi/handler/scheduled?cron=*/10+*+*+*+*"
 - SG stocks were removed from the default list to save cost. To add them back, use Admin with Yahoo's `.SI` suffix (C6L.SI SIA, C52.SI ComfortDelGro, C09.SI CityDev, VC2.SI Olam, OV8.SI Sheng Siong).
 - Price data comes from Yahoo Finance's public chart endpoint. If it fails, the model looks up the close via web search and flags this in the data notes.
 
-Built by MohdR · v1.6.0
+Built by MohdR · v1.6.1

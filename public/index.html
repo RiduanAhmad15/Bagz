@@ -115,6 +115,10 @@ table.t td.v{font-weight:600;white-space:nowrap}
 table.t td.y{font:500 12.5px var(--mono);white-space:nowrap}
 .pos{color:var(--up)} .neg{color:var(--down)}
 .note{color:var(--muted);font-size:13px}
+.tile .px{font:600 13px var(--mono);margin:6px 0 2px}
+.tile .px .pos,.tile .px .neg{font-size:11.5px;margin-left:4px}
+.mini.na{opacity:.75}
+.livebox{margin-top:12px}
 .kv{margin-top:8px;font-size:14px;line-height:1.55;color:#d6dae2}
 .kv b{color:var(--text)}
 .tiers{display:grid;gap:10px}
@@ -173,7 +177,7 @@ input.in:focus,select.in:focus{border-color:var(--lime)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">1.6.0</span> · built by MohdR · analysis refreshed by admin<br/>
+    Bagz v<span id="ver">1.6.1</span> · built by MohdR · analysis refreshed by admin<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -219,7 +223,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "1.6.0";
+  $("#ver").textContent = state.data.version || "1.6.1";
   $("#updated").innerHTML = `Last updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
@@ -230,7 +234,8 @@ function tile(s){
   return `<button class="tile" data-sym="${esc(s.symbol)}">
     ${s.generatedAt && !s.fresh ? '<span class="stale" title="Refresh pending"></span>' : ""}
     <div><div class="tk">${esc(s.symbol.replace(/\.SI$/,""))}</div><div class="nm">${esc(s.name)}</div></div>
-    <div class="row"><span class="tri ${esc(t)}">${trendIcon(s.trend)} ${esc(s.trend || "Pending")}</span>${s.call?`<span class="mini ${esc(s.call)}">${esc(s.call)}</span>`:""}</div>
+    ${s.lastClose!=null?`<div class="px">${money(s.lastClose)} <span class="${(s.chg1m??0)>=0?"pos":"neg"}">${s.chg1m!=null?`${s.chg1m>=0?"+":""}${Number(s.chg1m).toFixed(1)}% 1M`:""}</span></div>`:""}
+    <div class="row"><span class="tri ${esc(t)}">${trendIcon(s.trend)} ${esc(s.trend || "No data")}</span>${s.call?`<span class="mini ${esc(s.call)}">${esc(s.call)}</span>`:`<span class="mini na" title="AI briefing not generated yet">Live</span>`}</div>
   </button>`;
 }
 async function renderHome(){
@@ -385,9 +390,35 @@ async function renderStock(sym){
     const d = await loadStocks().catch(() => null);
     const inList = (d?.stocks||[]).some(s => s.symbol === sym);
     if(!inList && !d?.publicSearch && !store.get("bagz_tok")){ app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty">No analysis for <b>${esc(sym)}</b>. Search is admin-only.</div>`; return; }
-    if(inList){ app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty">The analysis for <b>${esc(sym)}</b> is queued for the next generation run. Check back soon.</div>`; return; }
+    if(inList){ const st = d.stocks.find(s => s.symbol === sym); return renderLive(st); }
     generateSearch(sym);
   }
+}
+
+// Free view for a watchlist stock with no AI briefing yet: live price + rules-based technicals.
+async function renderLive(st){
+  const back = `<button class="chip back" onclick="location.hash='#/'">← Back</button>`;
+  let t;
+  try { t = await api("/api/quote/" + encodeURIComponent(st.symbol)); }
+  catch { app.innerHTML = back + `<div class="empty">Live data for <b>${esc(st.symbol)}</b> is unavailable right now. Try again shortly.</div>`; return; }
+  app.innerHTML = back + `
+  <section class="hero">
+    <div class="upd">Live market data · free · refreshed every 30 min</div>
+    <div class="id">
+      <div><h2>${esc(st.symbol)}</h2><div class="co">${esc(st.name)} · ${esc(st.exchange||t.exchange||"")}</div></div>
+      <div class="price"><div><span class="v">${money(t.close)}</span><span class="c">${esc(st.currency||t.currency||"")}</span></div><div class="d">Close ${esc(t.closeDate||"")}</div></div>
+    </div>
+    <div class="badges"><span class="badge t ${esc(t.trend)}">${trendIcon(t.trend)} ${esc(t.trend)}</span></div>
+    ${sparkSvg(t.spark)}
+    <div class="stats">
+      ${stat("1W", pctFmt(t.chg1w))}${stat("1M", pctFmt(t.chg1m))}${stat("3M", pctFmt(t.chg3m))}${stat("1Y", pctFmt(t.chg1y))}
+      ${stat("RSI 14", t.rsi14??"—")}${stat("50-day avg", money(t.sma50))}${stat("52W low", money(t.low52w))}${stat("52W high", money(t.high52w))}
+    </div>
+  </section>
+  <div class="block livebox"><h3><span class="n alt">i</span>AI briefing not generated yet</h3>
+    <p class="note">The full Bagz briefing (call, risks, entry zones, catalysts) is created only when the admin runs generation, so it doesn't spend API credits automatically. The trend badge above is rules-based from price data, not AI.</p></div>
+  <div class="disc">This is market data, not financial advice.</div>`;
+  window.scrollTo(0,0);
 }
 
 async function generateSearch(sym){
@@ -432,27 +463,35 @@ async function renderAdminPanel(){
     <div class="btns" style="margin-top:12px">
       <button class="btn" id="runAll">Refresh all now</button>
       <button class="btn ghost" id="runPending">Generate pending only</button>
+      <button class="btn ghost" id="snap" title="Download saved analyses so they can be bundled into the next deploy">Download snapshot</button>
       <button class="btn ghost" id="lo">Sign out</button>
     </div>
     <div class="log" id="log" hidden></div>
   </div>
   <div class="panel"><h3>Watchlist <span class="note" id="cnt"></span></h3>
-    <div class="note" style="margin-bottom:10px">Use Yahoo-style tickers. Singapore stocks end in <b>.SI</b> (e.g. D05.SI for DBS). New names are picked up by the next 10-minute generation tick.</div>
+    <div class="note" style="margin-bottom:10px">Use Yahoo-style tickers. Singapore stocks end in <b>.SI</b> (e.g. D05.SI for DBS). New names show live prices straight away; use <b>Generate pending only</b> to create their AI briefings.</div>
     <div id="rows"></div>
     <div class="btns" style="margin-top:12px">
       <input class="in" id="addq" placeholder="Add: ticker or company" style="flex:1;min-width:180px"/>
       <button class="btn ghost" id="add">Look up &amp; add</button>
     </div>
-    <div class="btns" style="margin-top:12px"><button class="btn" id="save">Save watchlist</button><button class="btn danger" id="reset">Reset to default 20</button></div>
+    <div class="btns" style="margin-top:12px"><button class="btn" id="save">Save watchlist</button><button class="btn danger" id="reset">Reset to default list</button></div>
     <div class="msg" id="sm"></div>
   </div>`;
   drawRows(); loadStatus();
   $("#lo").onclick = async () => { try{ await api("/api/admin/logout",{method:"POST"}); }catch{} store.del("bagz_tok"); location.hash = "#/"; };
   $("#add").onclick = addStock; $("#addq").onkeydown = e => { if(e.key==="Enter") addStock(); };
   $("#save").onclick = saveList;
-  $("#reset").onclick = async () => { if(!confirm("Reset the watchlist to the original 20 stocks?")) return; await api("/api/admin/reset-stocks",{method:"POST"}); renderAdminPanel(); };
+  $("#reset").onclick = async () => { if(!confirm("Reset the watchlist to the default list?")) return; await api("/api/admin/reset-stocks",{method:"POST"}); renderAdminPanel(); };
   $("#runAll").onclick = async () => { if(!confirm("Start a new cycle and regenerate every stock now? This uses API credits.")) return; const r = await api("/api/admin/new-cycle",{method:"POST"}); runQueue(r.pending); };
-  $("#runPending").onclick = async () => { const s = await api("/api/admin/status"); runQueue(s.pending); };
+  $("#runPending").onclick = async () => { const s = await api("/api/admin/status"); if(s.pending.length && !confirm(`Generate ${s.pending.length} stock(s): ${s.pending.join(", ")}? This uses API credits.`)) return; runQueue(s.pending); };
+  $("#snap").onclick = async () => {
+    try{
+      const data = await api("/api/admin/snapshot");
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data,null,1)], {type:"application/json"}));
+      const a = document.createElement("a"); a.href = url; a.download = "seed.json"; a.click(); URL.revokeObjectURL(url);
+    }catch(e){ alert(e.message); }
+  };
 }
 function drawRows(){
   const max = state.data?.maxStocks || 30;
@@ -492,7 +531,7 @@ async function addStock(){
 }
 async function saveList(){
   const m = $("#sm");
-  try{ await api("/api/admin/stocks",{method:"PUT",body:JSON.stringify({stocks:edit})}); m.className="msg ok"; m.textContent="Saved. New names will be generated on the next tick (or use Generate pending only)."; state.data=null; loadStatus(); }
+  try{ await api("/api/admin/stocks",{method:"PUT",body:JSON.stringify({stocks:edit})}); m.className="msg ok"; m.textContent="Saved. Use Generate pending only to create AI briefings for new names."; state.data=null; loadStatus(); }
   catch(e){ m.className="msg e"; m.textContent = e.message; }
 }
 async function loadStatus(){

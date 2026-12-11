@@ -1,5 +1,9 @@
-// Bagz v1.6.0 – Cloudflare Worker: API + scheduled twice-weekly generation.
+// Bagz v1.6.1 – Cloudflare Worker: API + admin-run generation.
+// Every deploy ships a snapshot of saved analyses (seed.json) and fills live price/trend from
+// free market data, so the watchlist is populated without spending API credits. Claude is
+// only called when the admin runs generation (or search, if PUBLIC_SEARCH is on).
 import { DEFAULT_STOCKS } from "./stocks.js";
+import SEED from "./seed.json";
 import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 
@@ -42,6 +46,24 @@ function nextSlot(env, now = Date.now()) {
 async function getStocks(env) {
   return (await env.BAGZ.get("cfg:stocks", "json")) || DEFAULT_STOCKS;
 }
+// Saved analysis for a symbol: the live KV record, else the snapshot bundled with this deploy.
+async function getRecord(env, sym) {
+  const rec = await env.BAGZ.get(`a:${sym}`, "json");
+  if (rec) return rec;
+  return SEED[sym] ? { ...SEED[sym], snapshot: true } : null;
+}
+
+// Free price data + rules-based trend (no Claude call), cached at the edge for 30 minutes.
+async function quoteCached(sym) {
+  const cache = caches.default;
+  const ck = new Request(`https://bagz-cache/tech/${encodeURIComponent(sym)}`);
+  const hit = await cache.match(ck);
+  if (hit) return hit.json();
+  const t = await getTechnicals(sym);
+  await cache.put(ck, new Response(JSON.stringify(t), { headers: { "cache-control": "public, max-age=1800", "content-type": "application/json" } }));
+  return t;
+}
+
 async function getMeta(env) {
   return (await env.BAGZ.get("meta", "json")) || {};
 }
@@ -99,10 +121,11 @@ async function withLock(env, symbol, fn) {
 }
 
 // ---------- scheduled cycle ----------
-async function pendingFor(env, stocks, meta) {
-  const recs = await Promise.all(stocks.map((s) => env.BAGZ.get(`a:${s.symbol}`, "json")));
+// ignoreFails: the admin's manual runs retry stocks that hit the 3-failure cap.
+async function pendingFor(env, stocks, meta, ignoreFails = false) {
+  const recs = await Promise.all(stocks.map((s) => getRecord(env, s.symbol)));
   const fails = meta.fails || {};
-  return stocks.filter((s, i) => (!recs[i] || recs[i].cycleId !== meta.cycleId) && (fails[s.symbol] || 0) < 3);
+  return stocks.filter((s, i) => (!recs[i] || recs[i].cycleId !== meta.cycleId) && (ignoreFails || (fails[s.symbol] || 0) < 3));
 }
 
 async function tick(env) {
@@ -173,17 +196,23 @@ async function handleApi(req, env, url) {
 
   if (p === "/api/stocks" && m === "GET") {
     const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
-    const recs = await Promise.all(stocks.map((s) => env.BAGZ.get(`a:${s.symbol}`, "json")));
+    const [recs, live] = await Promise.all([
+      Promise.all(stocks.map((s) => getRecord(env, s.symbol))),
+      Promise.all(stocks.map((s) => quoteCached(s.symbol).catch(() => null))),
+    ]);
     let lastUpdated = null;
     const list = stocks.map((s, i) => {
-      const a = recs[i];
+      const a = recs[i], q = live[i];
       if (a?.generatedAt && (!lastUpdated || a.generatedAt > lastUpdated)) lastUpdated = a.generatedAt;
       return {
         ...s,
         call: a?.call || null,
-        trend: a?.trend || null,
-        lastClose: a?.lastClose ?? null,
+        trend: q?.trend || a?.trend || null,
+        lastClose: q?.close ?? a?.lastClose ?? null,
+        closeDate: q?.closeDate || a?.closeDate || null,
+        chg1m: q?.chg1m ?? null,
         generatedAt: a?.generatedAt || null,
+        aiReady: !!a,
         fresh: !!a && a.cycleId === meta.cycleId,
       };
     });
@@ -200,7 +229,7 @@ async function handleApi(req, env, url) {
   let mm;
   if ((mm = p.match(/^\/api\/stock\/([^/]+)$/)) && m === "GET") {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
-    const a = await env.BAGZ.get(`a:${sym}`, "json");
+    const a = await getRecord(env, sym);
     if (!a) return json({ status: "pending", symbol: sym }, 404);
     return json(a);
   }
@@ -208,16 +237,11 @@ async function handleApi(req, env, url) {
   if ((mm = p.match(/^\/api\/quote\/([^/]+)$/)) && m === "GET") {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
     if (!SYMBOL_RE.test(sym)) return err("bad symbol");
-    const cache = caches.default;
-    const ck = new Request(`https://bagz-cache/quote/${sym}`);
-    const hit = await cache.match(ck);
-    if (hit) return hit;
     try {
-      const t = await getTechnicals(sym);
-      const res = json({ symbol: sym, close: t.close, closeDate: t.closeDate, trend: t.trend, currency: t.currency, spark: t.spark,
-        high52w: t.high52w, low52w: t.low52w, chg1m: t.chg1m }, 200, { "cache-control": "public, max-age=1800" });
-      await cache.put(ck, res.clone());
-      return res;
+      const t = await quoteCached(sym);
+      return json({ symbol: sym, close: t.close, closeDate: t.closeDate, trend: t.trend, currency: t.currency, exchange: t.exchange,
+        spark: t.spark, high52w: t.high52w, low52w: t.low52w, chg1w: t.chg1w, chg1m: t.chg1m, chg3m: t.chg3m, chg1y: t.chg1y,
+        rsi14: t.rsi14, sma50: t.sma50, sma200: t.sma200 }, 200, { "cache-control": "public, max-age=1800" });
     } catch (e) {
       return err("quote unavailable", 502);
     }
@@ -239,7 +263,7 @@ async function handleApi(req, env, url) {
     if (!SYMBOL_RE.test(sym)) return err("pick a valid ticker");
     const stocks = await getStocks(env);
     const inList = stocks.find((s) => s.symbol === sym);
-    const cached = await env.BAGZ.get(`a:${sym}`, "json");
+    const cached = await getRecord(env, sym);
     if (cached && (inList || Date.now() - Date.parse(cached.generatedAt) < SEARCH_CACHE_MS)) return json(cached);
 
     const admin = await isAdmin(req, env);
@@ -333,10 +357,23 @@ async function handleApi(req, env, url) {
 
     if (p === "/api/admin/status" && m === "GET") {
       const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
-      const pending = meta.cycleId ? await pendingFor(env, stocks, meta) : stocks;
+      const pending = meta.cycleId ? await pendingFor(env, stocks, meta, true) : stocks;
       const nxt = nextSlot(env);
       return json({ meta, pending: pending.map((s) => s.symbol), total: stocks.length, model: env.MODEL, hasKey: !!env.ANTHROPIC_API_KEY,
         paused: env.PAUSED === "true", nextRun: nxt ? new Date(nxt).toISOString() : null, everyDays: Number(env.SCHEDULE_EVERY_DAYS || 14) });
+    }
+
+    // Download every saved analysis as seed.json, to bundle into the next deploy.
+    if (p === "/api/admin/snapshot" && m === "GET") {
+      const stocks = await getStocks(env);
+      const recs = await Promise.all(stocks.map((s) => getRecord(env, s.symbol)));
+      const out = {};
+      recs.forEach((r, i) => {
+        if (!r) return;
+        const { usage, snapshot, ...rest } = r;
+        out[stocks[i].symbol] = rest;
+      });
+      return json(out, 200, { "content-disposition": 'attachment; filename="seed.json"' });
     }
 
     if (p === "/api/admin/new-cycle" && m === "POST") {
