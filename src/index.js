@@ -64,6 +64,7 @@ function normaliseAnalysis(raw, stock, tech, meta) {
 }
 
 export async function generateOne(env, stock, cycleId) {
+  if (env.PAUSED === "true") throw new Error("Generation is paused by the admin");
   let tech = null;
   try {
     tech = await getTechnicals(stock.symbol);
@@ -98,6 +99,7 @@ async function pendingFor(env, stocks, meta) {
 
 async function tick(env) {
   if (!env.ANTHROPIC_API_KEY) return; // nothing to do until the secret is set
+  if (env.PAUSED === "true") return; // generation paused by config
   let meta = await getMeta(env);
   const slot = currentSlot();
   if (!meta.cycleId || (meta.cycleStartedAt || 0) < slot.time) {
