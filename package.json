@@ -1,12 +1,12 @@
 {
   "name": "bagz",
-  "version": "1.6.2",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "check": "node --check src/index.js && node --check src/prompt.js && node --check src/market.js && node --check src/stocks.js"
+    "check": "node --check src/seed.js && node --check src/index.js && node --check src/prompt.js && node --check src/market.js && node --check src/stocks.js"
   },
   "devDependencies": {
     "wrangler": "^4.50.0"

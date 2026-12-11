@@ -1,11 +1,9 @@
-// Bagz v1.6.2 – Cloudflare Worker: API + admin-run generation.
-// Every deploy ships a snapshot of saved analyses (seed.json) and fills live price/trend from
-// free market data, so the watchlist is populated without spending API credits. Claude is
-// only called when the admin runs generation (or search, if PUBLIC_SEARCH is on).
+// Bagz v2.0.1 – Cloudflare Worker. Serves pre-generated base analyses (src/seed.js) enriched with
+// live price data (free Yahoo chart feed). AI generation is optional and OFF by default (PAUSED=true).
 import { DEFAULT_STOCKS } from "./stocks.js";
-import SEED from "./seed.json";
 import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
+import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
 
 const SGT = 8 * 3600 * 1000;
 const CYCLE_HOUR_SGT = 7;
@@ -46,24 +44,6 @@ function nextSlot(env, now = Date.now()) {
 async function getStocks(env) {
   return (await env.BAGZ.get("cfg:stocks", "json")) || DEFAULT_STOCKS;
 }
-// Saved analysis for a symbol: the live KV record, else the snapshot bundled with this deploy.
-async function getRecord(env, sym) {
-  const rec = await env.BAGZ.get(`a:${sym}`, "json");
-  if (rec) return rec;
-  return SEED[sym] ? { ...SEED[sym], snapshot: true } : null;
-}
-
-// Free price data + rules-based trend (no Claude call), cached at the edge for 30 minutes.
-async function quoteCached(sym) {
-  const cache = caches.default;
-  const ck = new Request(`https://bagz-cache/tech/${encodeURIComponent(sym)}`);
-  const hit = await cache.match(ck);
-  if (hit) return hit.json();
-  const t = await getTechnicals(sym);
-  await cache.put(ck, new Response(JSON.stringify(t), { headers: { "cache-control": "public, max-age=1800", "content-type": "application/json" } }));
-  return t;
-}
-
 async function getMeta(env) {
   return (await env.BAGZ.get("meta", "json")) || {};
 }
@@ -109,6 +89,83 @@ export async function generateOne(env, stock, cycleId) {
   return rec;
 }
 
+// ---------- base analyses + live price enrichment (no AI) ----------
+async function techCached(symbol) {
+  const cache = caches.default;
+  const key = new Request(`https://bagz-cache/tech/${encodeURIComponent(symbol)}`);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  const t = await getTechnicals(symbol);
+  await cache.put(key, new Response(JSON.stringify(t), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } }));
+  return t;
+}
+
+const fmtPx = (x) => (x == null ? "?" : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2));
+
+export function liveEntryZones(t) {
+  if (!t || t.close == null) return null;
+  const c = t.close;
+  const named = [
+    ["20-day average", t.sma20], ["50-day average", t.sma50], ["200-day average", t.sma200],
+    ["20-day low", t.recentLow20d], ["60-day low", t.recentLow60d], ["52-week low", t.low52w],
+  ].filter(([, v]) => v != null && v < c * 0.99).sort((a, b) => b[1] - a[1]);
+  const s1 = named[0] || ["level 8% below the close", c * 0.92];
+  let s2 = named.find(([, v]) => v < s1[1] * 0.96) || ["level 15% below the close", Math.min(c * 0.85, s1[1] * 0.92)];
+  const z = (lo, hi) => `${fmtPx(lo)}–${fmtPx(hi)}`;
+  const floor = t.low52w != null && t.low52w < s2[1] ? t.low52w : s2[1] * 0.93;
+  return {
+    aggressive: { zone: z(c * 0.97, c), rationale: `Within 3% of the latest close (${fmtPx(c)}). For buyers happy to start small now and average in.` },
+    balanced: { zone: z(s1[1] * 0.98, s1[1] * 1.01), rationale: `Around the nearest support below price: the ${s1[0]} (${fmtPx(s1[1])}).` },
+    conservative: { zone: z(s2[1] * 0.97, s2[1] * 1.01), rationale: `A deeper pullback to the ${s2[0]} (${fmtPx(s2[1])}), which gives more margin of safety.` },
+    invalidation: `A sustained close below ${fmtPx(floor)} would break the recent price structure. Reassess the call if that happens.`,
+    method: "Zones are calculated automatically from live moving averages and recent lows, not by AI. They are suggestions, not guaranteed levels.",
+  };
+}
+
+function liveTechSummary(t) {
+  if (!t || t.close == null) return null;
+  const pos = (v, n) => (v == null ? "" : t.close >= v ? `above its ${n}` : `below its ${n}`);
+  const parts = [pos(t.sma50, "50-day average"), pos(t.sma200, "200-day average")].filter(Boolean).join(" and ");
+  const rsi = t.rsi14 == null ? "" : t.rsi14 >= 70 ? ` RSI ${t.rsi14} is overbought (above 70), so it may be stretched.` : t.rsi14 <= 30 ? ` RSI ${t.rsi14} is oversold (below 30), so selling may be overdone.` : ` RSI ${t.rsi14} is neutral.`;
+  const range = t.high52w && t.low52w ? ` It sits ${Math.round(((t.close - t.low52w) / (t.high52w - t.low52w || 1)) * 100)}% of the way up its 52-week range (${fmtPx(t.low52w)}–${fmtPx(t.high52w)}).` : "";
+  return `Price is ${parts || "trading with limited history"}.${rsi}${range}`;
+}
+
+function fromSeed(stock) {
+  const s = SEED[stock.symbol];
+  if (!s) return null;
+  return {
+    ...s, symbol: stock.symbol, name: stock.name, market: stock.market,
+    exchange: stock.exchange || "", currency: stock.currency || "USD",
+    generatedAt: SEED_DATE, model: SEED_AUTHOR, cycleId: "base-v2", base: true,
+    disclaimer: "This is an analysis opinion, not financial advice.",
+  };
+}
+
+async function bestRecord(env, stock) {
+  const kv = await env.BAGZ.get(`a:${stock.symbol}`, "json");
+  const seed = fromSeed(stock);
+  if (kv && (!seed || kv.generatedAt > SEED_DATE)) return kv; // newer AI refresh wins
+  return seed || kv || null;
+}
+
+async function enrich(rec, symbol) {
+  let t = null;
+  try { t = await techCached(symbol); } catch (e) { /* live data optional */ }
+  const out = { ...rec };
+  if (t && t.close != null) {
+    out.lastClose = t.close; out.closeDate = t.closeDate; out.trend = t.trend || out.trend; out.technicalData = t;
+    if (out.base || !out.entryPoints) out.entryPoints = liveEntryZones(t);
+    out.technicals = { ...(out.technicals || {}), summary: liveTechSummary(t) || out.technicals?.summary };
+    out.live = true;
+  } else {
+    out.trend = out.trend || null;
+    if (out.base) out.entryPoints = { method: "Live price levels are unavailable right now, so entry zones can't be calculated. Try again later." };
+    out.live = false;
+  }
+  return out;
+}
+
 async function withLock(env, symbol, fn) {
   const key = `lock:${symbol}`;
   if (await env.BAGZ.get(key)) throw Object.assign(new Error("generation already in progress"), { code: 409 });
@@ -121,11 +178,10 @@ async function withLock(env, symbol, fn) {
 }
 
 // ---------- scheduled cycle ----------
-// ignoreFails: the admin's manual runs retry stocks that hit the 3-failure cap.
-async function pendingFor(env, stocks, meta, ignoreFails = false) {
-  const recs = await Promise.all(stocks.map((s) => getRecord(env, s.symbol)));
+async function pendingFor(env, stocks, meta) {
+  const recs = await Promise.all(stocks.map((s) => env.BAGZ.get(`a:${s.symbol}`, "json")));
   const fails = meta.fails || {};
-  return stocks.filter((s, i) => (!recs[i] || recs[i].cycleId !== meta.cycleId) && (ignoreFails || (fails[s.symbol] || 0) < 3));
+  return stocks.filter((s, i) => (!recs[i] || recs[i].cycleId !== meta.cycleId) && (fails[s.symbol] || 0) < 3);
 }
 
 async function tick(env) {
@@ -196,31 +252,32 @@ async function handleApi(req, env, url) {
 
   if (p === "/api/stocks" && m === "GET") {
     const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
-    const [recs, live] = await Promise.all([
-      Promise.all(stocks.map((s) => getRecord(env, s.symbol))),
-      Promise.all(stocks.map((s) => quoteCached(s.symbol).catch(() => null))),
-    ]);
+    const recs = await Promise.all(stocks.map(async (s) => {
+      const r = await bestRecord(env, s);
+      if (!r) return null;
+      let t = null;
+      try { t = await techCached(s.symbol); } catch (e) {}
+      return { ...r, trend: t?.trend || r.trend || null, lastClose: t?.close ?? r.lastClose ?? null };
+    }));
     let lastUpdated = null;
     const list = stocks.map((s, i) => {
-      const a = recs[i], q = live[i];
+      const a = recs[i];
       if (a?.generatedAt && (!lastUpdated || a.generatedAt > lastUpdated)) lastUpdated = a.generatedAt;
       return {
         ...s,
         call: a?.call || null,
-        trend: q?.trend || a?.trend || null,
-        lastClose: q?.close ?? a?.lastClose ?? null,
-        closeDate: q?.closeDate || a?.closeDate || null,
-        chg1m: q?.chg1m ?? null,
+        trend: a?.trend || null,
+        lastClose: a?.lastClose ?? null,
         generatedAt: a?.generatedAt || null,
-        aiReady: !!a,
-        fresh: !!a && a.cycleId === meta.cycleId,
+        fresh: !!a && (a.base || a.cycleId === meta.cycleId),
       };
     });
     return json({
       version: env.APP_VERSION,
       stocks: list,
       maxStocks: Number(env.MAX_STOCKS || 30),
-      publicSearch: env.PUBLIC_SEARCH === "true",
+      publicSearch: env.PUBLIC_SEARCH === "true" && env.PAUSED !== "true",
+      aiEnabled: env.PAUSED !== "true",
       cycle: { id: meta.cycleId || null, startedAt: meta.cycleStartedAt || null, done: !!meta.done },
       lastUpdated,
     });
@@ -229,23 +286,26 @@ async function handleApi(req, env, url) {
   let mm;
   if ((mm = p.match(/^\/api\/stock\/([^/]+)$/)) && m === "GET") {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
-    const a = await getRecord(env, sym);
+    const stocks = await getStocks(env);
+    const stock = stocks.find((s) => s.symbol === sym) || { symbol: sym, name: sym, market: sym.endsWith(".SI") ? "SG" : "US", currency: sym.endsWith(".SI") ? "SGD" : "USD" };
+    const a = await bestRecord(env, stock);
     if (!a) return json({ status: "pending", symbol: sym }, 404);
-    // Research-session records ship without price history: attach the free live technicals.
-    if (!a.technicalData && SYMBOL_RE.test(sym)) {
-      try { a.technicalData = await quoteCached(sym); a.liveTechnicals = true; } catch { /* stay without */ }
-    }
-    return json(a);
+    return json(await enrich(a, sym));
   }
 
   if ((mm = p.match(/^\/api\/quote\/([^/]+)$/)) && m === "GET") {
     const sym = decodeURIComponent(mm[1]).toUpperCase();
     if (!SYMBOL_RE.test(sym)) return err("bad symbol");
+    const cache = caches.default;
+    const ck = new Request(`https://bagz-cache/quote/${sym}`);
+    const hit = await cache.match(ck);
+    if (hit) return hit;
     try {
-      const t = await quoteCached(sym);
-      return json({ symbol: sym, close: t.close, closeDate: t.closeDate, trend: t.trend, currency: t.currency, exchange: t.exchange,
-        spark: t.spark, high52w: t.high52w, low52w: t.low52w, chg1w: t.chg1w, chg1m: t.chg1m, chg3m: t.chg3m, chg1y: t.chg1y,
-        rsi14: t.rsi14, sma50: t.sma50, sma200: t.sma200 }, 200, { "cache-control": "public, max-age=1800" });
+      const t = await getTechnicals(sym);
+      const res = json({ symbol: sym, close: t.close, closeDate: t.closeDate, trend: t.trend, currency: t.currency, spark: t.spark,
+        high52w: t.high52w, low52w: t.low52w, chg1m: t.chg1m }, 200, { "cache-control": "public, max-age=1800" });
+      await cache.put(ck, res.clone());
+      return res;
     } catch (e) {
       return err("quote unavailable", 502);
     }
@@ -267,7 +327,7 @@ async function handleApi(req, env, url) {
     if (!SYMBOL_RE.test(sym)) return err("pick a valid ticker");
     const stocks = await getStocks(env);
     const inList = stocks.find((s) => s.symbol === sym);
-    const cached = await getRecord(env, sym);
+    const cached = await env.BAGZ.get(`a:${sym}`, "json");
     if (cached && (inList || Date.now() - Date.parse(cached.generatedAt) < SEARCH_CACHE_MS)) return json(cached);
 
     const admin = await isAdmin(req, env);
@@ -361,23 +421,10 @@ async function handleApi(req, env, url) {
 
     if (p === "/api/admin/status" && m === "GET") {
       const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
-      const pending = meta.cycleId ? await pendingFor(env, stocks, meta, true) : stocks;
+      const pending = meta.cycleId ? await pendingFor(env, stocks, meta) : stocks;
       const nxt = nextSlot(env);
       return json({ meta, pending: pending.map((s) => s.symbol), total: stocks.length, model: env.MODEL, hasKey: !!env.ANTHROPIC_API_KEY,
         paused: env.PAUSED === "true", nextRun: nxt ? new Date(nxt).toISOString() : null, everyDays: Number(env.SCHEDULE_EVERY_DAYS || 14) });
-    }
-
-    // Download every saved analysis as seed.json, to bundle into the next deploy.
-    if (p === "/api/admin/snapshot" && m === "GET") {
-      const stocks = await getStocks(env);
-      const recs = await Promise.all(stocks.map((s) => getRecord(env, s.symbol)));
-      const out = {};
-      recs.forEach((r, i) => {
-        if (!r) return;
-        const { usage, snapshot, ...rest } = r;
-        out[stocks[i].symbol] = rest;
-      });
-      return json(out, 200, { "content-disposition": 'attachment; filename="seed.json"' });
     }
 
     if (p === "/api/admin/new-cycle" && m === "POST") {
