@@ -4,6 +4,8 @@ import { DEFAULT_STOCKS } from "./stocks.js";
 import { getTechnicals, resolveSymbol } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
+import { applyUpdate } from "./updates.js";
+import { PRICE_SNAPSHOT } from "./prices.js";
 
 const SGT = 8 * 3600 * 1000;
 const CYCLE_HOUR_SGT = 7;
@@ -95,8 +97,16 @@ async function techCached(symbol) {
   const key = new Request(`https://bagz-cache/tech/${encodeURIComponent(symbol)}`);
   const hit = await cache.match(key);
   if (hit) return hit.json();
-  const t = await getTechnicals(symbol);
-  await cache.put(key, new Response(JSON.stringify(t), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } }));
+  let t, ttl = 1800;
+  try {
+    t = await getTechnicals(symbol);
+  } catch (e) {
+    // Live feed failed (rate limits etc.): fall back to the bundled snapshot and retry live in 10 min.
+    const snap = PRICE_SNAPSHOT[symbol];
+    if (!snap) throw e;
+    t = { ...snap, snapshot: true }; ttl = 600;
+  }
+  await cache.put(key, new Response(JSON.stringify(t), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } }));
   return t;
 }
 
@@ -118,7 +128,7 @@ export function liveEntryZones(t) {
     balanced: { zone: z(s1[1] * 0.98, s1[1] * 1.01), rationale: `Around the nearest support below price: the ${s1[0]} (${fmtPx(s1[1])}).` },
     conservative: { zone: z(s2[1] * 0.97, s2[1] * 1.01), rationale: `A deeper pullback to the ${s2[0]} (${fmtPx(s2[1])}), which gives more margin of safety.` },
     invalidation: `A sustained close below ${fmtPx(floor)} would break the recent price structure. Reassess the call if that happens.`,
-    method: "Zones are calculated automatically from live moving averages and recent lows, not by AI. They are suggestions, not guaranteed levels.",
+    method: `Zones are calculated automatically from moving averages and recent lows (close of ${t.closeDate}), not by AI. They are suggestions, not guaranteed levels.`,
   };
 }
 
@@ -132,12 +142,12 @@ function liveTechSummary(t) {
 }
 
 function fromSeed(stock) {
-  const s = SEED[stock.symbol];
+  const s = applyUpdate(SEED[stock.symbol], stock.symbol);
   if (!s) return null;
   return {
     ...s, symbol: stock.symbol, name: stock.name, market: stock.market,
     exchange: stock.exchange || "", currency: stock.currency || "USD",
-    generatedAt: SEED_DATE, model: SEED_AUTHOR, cycleId: "base-v2", base: true,
+    generatedAt: s.updatedAt || SEED_DATE, model: SEED_AUTHOR, cycleId: "base-v2", base: true,
     disclaimer: "This is an analysis opinion, not financial advice.",
   };
 }
@@ -145,7 +155,7 @@ function fromSeed(stock) {
 async function bestRecord(env, stock) {
   const kv = await env.BAGZ.get(`a:${stock.symbol}`, "json");
   const seed = fromSeed(stock);
-  if (kv && (!seed || kv.generatedAt > SEED_DATE)) return kv; // newer AI refresh wins
+  if (kv && (!seed || kv.generatedAt > seed.generatedAt)) return kv; // newer AI refresh wins
   return seed || kv || null;
 }
 
@@ -157,7 +167,8 @@ async function enrich(rec, symbol) {
     out.lastClose = t.close; out.closeDate = t.closeDate; out.trend = t.trend || out.trend; out.technicalData = t;
     if (out.base || !out.entryPoints) out.entryPoints = liveEntryZones(t);
     out.technicals = { ...(out.technicals || {}), summary: liveTechSummary(t) || out.technicals?.summary };
-    out.live = true;
+    out.live = !t.snapshot;
+    out.priceSource = t.snapshot ? "snapshot" : "live";
   } else {
     out.trend = out.trend || null;
     if (out.base) out.entryPoints = { method: "Live price levels are unavailable right now, so entry zones can't be calculated. Try again later." };
@@ -270,6 +281,7 @@ async function handleApi(req, env, url) {
         lastClose: a?.lastClose ?? null,
         generatedAt: a?.generatedAt || null,
         fresh: !!a && (a.base || a.cycleId === meta.cycleId),
+        updated: !!a?.updatedAt && Date.now() - Date.parse(a.updatedAt) < 10 * 86400000,
       };
     });
     return json({
