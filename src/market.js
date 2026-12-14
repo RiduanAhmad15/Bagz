@@ -122,3 +122,39 @@ export async function resolveSymbol(q) {
     currency: x.symbol.endsWith(".SI") ? "SGD" : "USD",
   }));
 }
+
+// Batch closes for the home grid: one Yahoo "spark" request per 20 symbols instead of one per stock,
+// which keeps the Worker well inside its per-request limits. Closes only (no highs/lows), enough for
+// last close, 1M change and the rules-based trend.
+export async function getGridQuotes(symbols) {
+  const out = {};
+  const chunks = [];
+  for (let i = 0; i < symbols.length; i += 20) chunks.push(symbols.slice(i, i + 20));
+  await Promise.all(chunks.map(async (chunk) => {
+    const url = `https://query1.finance.yahoo.com/v8/finance/spark?symbols=${chunk.map(encodeURIComponent).join(",")}&range=1y&interval=1d`;
+    const res = await fetch(url, { headers: UA });
+    if (!res.ok) throw new Error(`spark HTTP ${res.status}`);
+    const j = await res.json();
+    const now = Date.now() / 1000;
+    for (const sym of chunk) {
+      const d = j[sym];
+      if (!d || !Array.isArray(d.close) || !Array.isArray(d.timestamp)) continue;
+      const rows = [];
+      d.timestamp.forEach((t, i) => { if (d.close[i] != null) rows.push({ t, c: d.close[i] }); });
+      // Drop today's bar while the regular session (09:30–16:00 ET, ~6.5h after the bar's timestamp) is still open.
+      if (rows.length > 1 && now < rows[rows.length - 1].t + 6.5 * 3600 + 900) rows.pop();
+      if (rows.length < 5) continue;
+      const c = rows.map((x) => x.c);
+      const close = c[c.length - 1];
+      const t = {
+        close: r2(close),
+        closeDate: new Date(rows[rows.length - 1].t * 1000).toISOString().slice(0, 10),
+        sma50: r2(sma(c, 50)), sma50Prev: r2(sma(c.slice(0, -10), 50)), sma200: r2(sma(c, 200)),
+        chg1m: r2(pct(close, c.length > 21 ? c[c.length - 22] : null)),
+      };
+      t.trend = classifyTrend(t);
+      out[sym] = t;
+    }
+  }));
+  return out;
+}

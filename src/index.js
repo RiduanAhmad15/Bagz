@@ -1,7 +1,7 @@
 // Bagz v2.1.0 – Cloudflare Worker. Serves pre-generated base analyses (src/seed.js) enriched with
 // live price data (free Yahoo chart feed). AI generation is optional and OFF by default (PAUSED=true).
 import { DEFAULT_STOCKS } from "./stocks.js";
-import { getTechnicals, resolveSymbol } from "./market.js";
+import { getTechnicals, resolveSymbol, getGridQuotes } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
 import { applyUpdate } from "./updates.js";
@@ -108,6 +108,19 @@ async function techCached(symbol) {
   }
   await cache.put(key, new Response(JSON.stringify(t), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } }));
   return t;
+}
+
+// One cached batch of closes for the whole grid (30 min). Falls back to the bundled snapshot per symbol.
+async function gridQuotesCached(symbols) {
+  const cache = caches.default;
+  const key = new Request(`https://bagz-cache/grid/${encodeURIComponent(symbols.join(","))}`);
+  const hit = await cache.match(key);
+  if (hit) return hit.json();
+  let q = {}, ttl = 1800;
+  try { q = await getGridQuotes(symbols); } catch (e) { ttl = 300; }
+  if (Object.keys(q).length < symbols.length) ttl = Math.min(ttl, 600);
+  await cache.put(key, new Response(JSON.stringify(q), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ttl}` } }));
+  return q;
 }
 
 const fmtPx = (x) => (x == null ? "?" : x >= 100 ? x.toFixed(0) : x >= 10 ? x.toFixed(1) : x.toFixed(2));
@@ -263,12 +276,12 @@ async function handleApi(req, env, url) {
 
   if (p === "/api/stocks" && m === "GET") {
     const [stocks, meta] = await Promise.all([getStocks(env), getMeta(env)]);
+    const quotes = await gridQuotesCached(stocks.map((s) => s.symbol));
     const recs = await Promise.all(stocks.map(async (s) => {
       const r = await bestRecord(env, s);
       if (!r) return null;
-      let t = null;
-      try { t = await techCached(s.symbol); } catch (e) {}
-      return { ...r, trend: t?.trend || r.trend || null, lastClose: t?.close ?? r.lastClose ?? null };
+      const t = quotes[s.symbol] || PRICE_SNAPSHOT[s.symbol] || null;
+      return { ...r, trend: t?.trend || r.trend || null, lastClose: t?.close ?? r.lastClose ?? null, closeDate: t?.closeDate || null };
     }));
     let lastUpdated = null;
     const list = stocks.map((s, i) => {
