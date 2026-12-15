@@ -23,5 +23,6 @@ export const DEFAULT_STOCKS = [
   { symbol: "LAES", name: "SEALSQ", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "NVDA", name: "NVIDIA", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "AAPL", name: "Apple", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "QBTS", name: "D-Wave Quantum", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "TSLA", name: "Tesla", market: "US", exchange: "NASDAQ", currency: "USD" },
 ];

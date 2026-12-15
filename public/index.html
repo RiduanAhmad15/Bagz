@@ -190,6 +190,15 @@ input.in:focus,select.in:focus{border-color:var(--neon)}
 .msg.e{color:var(--sell)} .msg.ok{color:var(--buy)}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 .newtag{position:absolute;top:10px;right:10px;font:700 9px var(--mono);letter-spacing:1px;color:#fff;background:linear-gradient(135deg,#7fb6ff,#d9ecff);color:#14243a;padding:2px 6px;border-radius:5px;box-shadow:0 0 10px rgba(160,200,255,.6)}
+.vtag{font:700 9.5px var(--mono);letter-spacing:1px;padding:3px 8px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.vtag.Extreme{background:rgba(255,85,119,.16);color:var(--sell)} .vtag.High{background:rgba(255,138,61,.16);color:var(--neon2)} .vtag.Moderate{background:rgba(243,199,102,.14);color:var(--hold)} .vtag.Low{background:rgba(61,240,176,.12);color:var(--buy)}
+.xm{display:grid;grid-template-columns:repeat(2,1fr);gap:8px} @media(min-width:640px){.xm{grid-template-columns:repeat(3,1fr)}}
+.exit{border-color:rgba(255,45,111,.35)}
+.radar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:14px 16px;border-radius:16px;text-decoration:none;color:var(--text);background:linear-gradient(135deg,rgba(255,45,111,.16),rgba(255,138,61,.08));border:1px solid rgba(255,45,111,.35)}
+.radar b{font:700 16px var(--serif);color:var(--gold)} .radar span{font-size:13px;color:var(--muted)} .radar i{font-style:normal;font:700 20px var(--mono);color:var(--neon)}
+.vp{margin-top:12px} .vp .hdr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.vp .hdr .tk{font:700 24px var(--serif)} .vp .rk{font:700 12px var(--mono);color:var(--neon);margin-right:8px}
+.defs{display:grid;gap:10px} @media(min-width:640px){.defs{grid-template-columns:1fr 1fr}}
 /* snow (v2.2.0) */
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1}
@@ -207,7 +216,7 @@ input.in:focus,select.in:focus{border-color:var(--neon)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">2.2.0</span> · built by MohdR · base research 11 Dec 2026 · live prices<br/>
+    Bagz v<span id="ver">2.3.0</span> · built by MohdR · base research 11 Dec 2026 · live prices<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -253,7 +262,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "2.2.0";
+  $("#ver").textContent = state.data.version || "2.3.0";
   $("#updated").innerHTML = `<span class="live-dot"></span>Research updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
@@ -279,7 +288,8 @@ async function renderHome(){
   }
   const canSearch = d.publicSearch || !!store.get("bagz_tok");
   const intro = `<p class="intro"><b>${d.stocks.length} US names</b>, pre-researched from the latest quarterly results. Prices, trend and entry zones update live. Tap a card for the full briefing.</p>`;
-  app.innerHTML = (canSearch ? searchBox() : "") + intro + html;
+  const radar = `<a class="radar" href="#/vol"><div><b>Volatility radar</b><br/><span>5 volatile US stocks under $200 · HV, ATR, beta &amp; IV · plus exit plans for RBLX &amp; VKTX</span></div><i>→</i></a>`;
+  app.innerHTML = (canSearch ? searchBox() : "") + intro + radar + html;
   if (canSearch) bindSearch();
   app.querySelectorAll(".tile").forEach(b => b.onclick = () => location.hash = "#/s/" + encodeURIComponent(b.dataset.sym));
 }
@@ -329,6 +339,22 @@ function sparkSvg(pts){
 function stat(l,v){ return `<div class="stat"><div class="l">${esc(l)}</div><div class="v">${v}</div></div>`; }
 const pctFmt = v => v==null?"—":`<span class="${v>=0?"pos":"neg"}">${v>=0?"+":""}${Number(v).toFixed(1)}%</span>`;
 
+const pct1 = v => v==null ? "—" : `${Number(v).toFixed(0)}%`;
+function volBlock(a){
+  const v = a.volStats; if(!v) return "";
+  const lvl = v.hv60>=100?"Extreme":v.hv60>=60?"High":v.hv60>=35?"Moderate":"Low";
+  return `<div class="block"><h3><span class="n alt">〽</span>Volatility profile <span class="vtag ${lvl}">${lvl}</span></h3>
+    <div class="stats">${stat("HV 20d",pct1(v.hv20))}${stat("HV 60d",pct1(v.hv60))}${stat("ATR 14d",`${money(v.atr14)} · ${Number(v.atrPct).toFixed(1)}%`)}${stat("Beta",v.beta??"—")}</div>
+    <div class="note" style="margin-top:8px">Max drawdown over 1 year: ${v.maxDD1y}%. Calculated from daily closes to ${esc(v.asOf||"")}. <a href="#/vol">What do these mean? →</a></div></div>`;
+}
+function exitBlock(a){
+  const x = a.exitPlan; if(!x) return "";
+  return `<div class="block exit"><h3><span class="n">⇲</span>Exit strategy &amp; volatility</h3>
+    <div class="note" style="margin-bottom:10px">${esc(x.asOf)} · rules-based plan for holders, not a recommendation to sell</div>
+    <div class="xm">${arr(x.metrics).map(m=>`<div class="stat"><div class="l">${esc(m.label)}</div><div class="v">${esc(m.value)}</div><div class="note" style="font-size:11.5px;margin-top:2px">${esc(m.note||"")}</div></div>`).join("")}</div>
+    <table class="t" style="margin-top:12px"><thead><tr><th>Step</th><th>Level</th><th>Why</th></tr></thead><tbody>${arr(x.levels).map(l=>`<tr><td><b>${esc(l.action)}</b></td><td class="v">${esc(l.level)}</td><td class="note">${esc(l.why)}</td></tr>`).join("")}</tbody></table>
+    <ul class="kp">${arr(x.notes).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>`;
+}
 function renderCard(a){
   const t = a.technicalData || {};
   const cur = a.currency || "";
@@ -395,6 +421,9 @@ function renderCard(a){
     <div class="note" style="margin-top:10px">${esc(ep.method||"Zones are suggestions based on recent price levels, not guaranteed levels.")}</div>
   </div>
 
+  ${volBlock(a)}
+  ${exitBlock(a)}
+
   ${a.bottomLine?`<div class="block bottom"><h3><span class="n">✓</span>Bottom line</h3><p>${esc(a.bottomLine)}</p></div>`:""}
 
   ${arr(a.dataNotes).length?`<div class="block"><h3><span class="n alt">i</span>Data notes</h3><ul class="kp">${arr(a.dataNotes).map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
@@ -403,6 +432,24 @@ function renderCard(a){
   <div class="disc"><b>5 · Disclaimer</b><br/>This is an analysis opinion, not financial advice.${a.model?`<br/>Prepared by ${esc(a.model)}. Always do your own research.`:""}</div>`;
 }
 
+async function renderVol(){
+  app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty"><div class="spin"></div>Loading volatility radar…</div>`;
+  let d; try { d = await api("/api/volatility"); } catch(e){ app.innerHTML += `<div class="empty">Couldn't load the radar.</div>`; return; }
+  const row = (l,v) => stat(l,v);
+  app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button>
+  <section class="hero"><div class="upd">Screen as at close ${esc(d.asOf)}</div><h2 style="font-size:30px;margin-top:6px">Volatility radar</h2>
+    <p class="oneliner" style="margin-top:10px">Five of the most volatile US-listed stocks priced under $200, ranked by 60-day historical volatility. Rules: price $5–$200, average volume of at least 5M shares a day, and no more than two stocks from the same theme. High volatility means big moves in <i>both</i> directions. It's a measure of risk, not a buy signal.</p></section>
+  <div class="block"><h3><span class="n alt">?</span>How to read the numbers</h3><div class="defs">${arr(d.definitions).map(x=>`<div class="risk"><div class="h"><span>${esc(x.term)}</span></div><p class="s">${esc(x.text)}</p></div>`).join("")}</div></div>
+  ${arr(d.picks).map((p,i)=>`<div class="block vp"><div class="hdr"><div><span class="rk">#${i+1}</span><span class="tk">${esc(p.symbol)}</span> <span class="note">${esc(p.name)} · ${esc(p.exchange)}</span></div><div class="note">${esc(p.theme)}</div></div>
+    <div class="stats">${row("Close",money(p.close))}${row("HV 20d / 60d",`${pct1(p.hv20)} / ${pct1(p.hv60)}`)}${row("ATR 14d",`${money(p.atr14)} · ${p.atrPct}%`)}${row("Beta",p.beta)}${row("Implied vol",esc(p.iv))}${row("1M / 3M",`${pctFmt(p.chg1m)} / ${pctFmt(p.chg3m)}`)}${row("52W range",`${money(p.low52w)}–${money(p.high52w)}`)}${row("Avg volume",`${p.avgVolM}M/day`)}</div>
+    <p style="margin-top:10px">${esc(p.why)}</p><div class="note">IV: ${esc(p.ivNote)} · 1-year max drawdown ${p.maxDD}%</div></div>`).join("")}
+  <div class="block"><h3><span class="n alt">+</span>Also screened</h3><ul class="kp">${arr(d.runnersUp).map(x=>`<li><b>${esc(x.symbol)}</b>: ${esc(x.note)}</li>`).join("")}</ul></div>
+  <div class="block"><h3><span class="n alt">〽</span>Your watchlist by volatility</h3><table class="t"><thead><tr><th>Stock</th><th>HV 60d</th><th>ATR %</th><th>Beta</th></tr></thead><tbody>${arr(d.watchlist).map(w=>`<tr><td><a href="#/s/${encodeURIComponent(w.symbol)}" style="color:var(--text)"><b>${esc(w.symbol)}</b></a></td><td class="y">${pct1(w.hv60)}</td><td class="y">${Number(w.atrPct).toFixed(1)}%</td><td class="y">${w.beta??"—"}</td></tr>`).join("")}</tbody></table>
+    <div class="note">Exit plans: <a href="#/s/RBLX">RBLX</a> · <a href="#/s/VKTX">VKTX</a></div></div>
+  <div class="block src"><h3><span class="n alt">↗</span>IV sources</h3>${arr(d.sources).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join("")}</div>
+  <div class="disc">Volatility measures how much a price moves, not where it will go next. This is an analysis opinion, not financial advice.</div>`;
+  window.scrollTo(0,0);
+}
 async function renderStock(sym){
   app.innerHTML = `<button class="chip back" onclick="location.hash='#/'">← Back</button><div class="empty"><div class="spin"></div>Loading ${esc(sym)}…</div>`;
   try{
@@ -564,6 +611,7 @@ async function route(){
   if(!state.data) loadStocks().catch(()=>{});
   if(h.startsWith("#/s/")) return renderStock(decodeURIComponent(h.slice(4)).toUpperCase());
   if(h === "#/admin") return renderAdmin();
+  if(h === "#/vol") return renderVol();
   return renderHome();
 }
 window.addEventListener("hashchange", route);

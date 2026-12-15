@@ -5,7 +5,8 @@ import { getTechnicals, resolveSymbol, getGridQuotes } from "./market.js";
 import { buildUserPrompt, callClaude } from "./prompt.js";
 import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
 import { applyUpdate } from "./updates.js";
-import { PRICE_SNAPSHOT } from "./prices.js";
+import { PRICE_SNAPSHOT, PRICE_SNAPSHOT_DATE } from "./prices.js";
+import { VOL_AS_OF, VOL_DEFINITIONS, VOL_PICKS, VOL_RUNNERS_UP, VOL_SOURCES } from "./volatility.js";
 
 const SGT = 8 * 3600 * 1000;
 const CYCLE_HOUR_SGT = 7;
@@ -181,6 +182,7 @@ async function enrich(rec, symbol) {
     if (out.base || !out.entryPoints) out.entryPoints = liveEntryZones(t);
     out.technicals = { ...(out.technicals || {}), summary: liveTechSummary(t) || out.technicals?.summary };
     out.live = !t.snapshot;
+    if (PRICE_SNAPSHOT[symbol]?.vol) out.volStats = { ...PRICE_SNAPSHOT[symbol].vol, asOf: PRICE_SNAPSHOT_DATE };
     out.priceSource = t.snapshot ? "snapshot" : "live";
   } else {
     out.trend = out.trend || null;
@@ -334,6 +336,11 @@ async function handleApi(req, env, url) {
     } catch (e) {
       return err("quote unavailable", 502);
     }
+  }
+
+  if (p === "/api/volatility" && m === "GET") {
+    return json({ asOf: VOL_AS_OF, definitions: VOL_DEFINITIONS, picks: VOL_PICKS, runnersUp: VOL_RUNNERS_UP, sources: VOL_SOURCES,
+      watchlist: Object.values(PRICE_SNAPSHOT).filter((t) => t.vol).map((t) => ({ symbol: t.symbol, close: t.close, ...t.vol })).sort((a, b) => b.hv60 - a.hv60) });
   }
 
   if (p === "/api/resolve" && m === "GET") {

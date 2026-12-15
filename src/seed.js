@@ -1211,4 +1211,58 @@ export const SEED = {
       { title: "Technology.org – profit falls, unsupervised FSD to 2027", url: "https://www.technology.org/2026/10/22/tesla-q3-2026-earnings-profit-falls-unsupervised-fsd-2027/" }
     ]
   },
+
+  QBTS: {
+    company: "D-Wave Quantum Inc.", sector: "Information Technology · Quantum computing",
+    call: "HOLD", conviction: "Low",
+    oneLiner: "Builds annealing and gate-model quantum computers, sold as cloud access, systems and consulting services.",
+    headline: "Backlog is building fast, but revenue is still tiny and the stock is 70%+ off its high",
+    whyThisCall: [
+      "D-Wave is one of the few quantum companies with real commercial customers. More than 100 paid it in Q3 2026, about half of them businesses. Q3 revenue rose 21% to $4.5M, bookings for the first nine months jumped 611% to $37.4M, and remaining performance obligations (signed work not yet billed) climbed to $38.3M. The company also signed a definitive agreement for up to $100M of US CHIPS Act funding and expects most of a $20M Florida Atlantic University system sale to land as revenue in Q4.",
+      "The problem is scale and cost. Nine-month revenue actually fell 52% because 2025 included a large one-off system sale, and the Q3 net loss was $48.2M against $4.5M of revenue. Cash and investments are still large at $503M, but that's down from $836M after the all-cash Quantum Circuits purchase. A shareholder class action covering February–August 2026 adds noise. HOLD with low conviction: treat it as a small, speculative position, and expect very large swings."
+    ],
+    keyPoints: [
+      "Q3 revenue $4.5M (+21%); 9-month bookings $37.4M (+611%)",
+      "Remaining performance obligations $38.3M, about 59% due within 12 months",
+      "Cash and investments $503M; Q3 net loss $48.2M",
+      "Up to $100M CHIPS Act funding agreement signed",
+    ],
+    catalysts: [
+      { event: "Q4 2026 results (FAU system revenue)", timing: "Feb–Mar 2027 (est.)", impact: "Positive", detail: "Most of the $20M Florida Atlantic University sale is expected in Q4." },
+      { event: "Quantum sector sentiment", timing: "Ongoing", impact: "Mixed", detail: "The shares move with IonQ, Rigetti and others on sector headlines." },
+      { event: "Securities class action", timing: "2027", impact: "Negative", detail: "Covers buyers from 26 Feb to 25 Aug 2026; the lead-plaintiff deadline is 15 Dec 2026." },
+    ],
+    risks: [
+      { risk: "Revenue lumpiness", scenario: "Big system sales slip between quarters, so revenue and bookings swing sharply.", warningSign: "Q4 revenue well below the FAU-driven expectation.", severity: "High" },
+      { risk: "Cash burn & dilution", scenario: "Losses of about $40–50M a quarter plus acquisitions eat into the $503M of cash, leading to more share sales.", warningSign: "New at-the-market offering or convertible notes.", severity: "Medium" },
+      { risk: "Litigation", scenario: "The class action alleging the company overstated growth leads to costs or a settlement.", warningSign: "Court rulings or settlement talks.", severity: "Medium" },
+      { risk: "Technology race", scenario: "Gate-model rivals (IBM, Google, IonQ, Quantinuum) make annealing less relevant.", warningSign: "Customer wins shift to gate-model competitors.", severity: "Medium" },
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 10 Nov 2026",
+      summary: "Revenue grew and the backlog surged, but gross margin fell as lower-margin consulting work grew, and the company is still deeply loss-making.",
+      metrics: [
+        { label: "Revenue", value: "$4.5M", yoy: "+21%", note: "Beat ~$4.3M estimate" },
+        { label: "9-month revenue", value: "$10.4M", yoy: "−52%", note: "2025 had a large system sale" },
+        { label: "Q3 bookings", value: "$1.9M", yoy: "−19%", note: "9M bookings $37.4M (+611%)" },
+        { label: "Remaining performance obligations", value: "$38.3M", yoy: "+1,221%", note: "~59% due within 12 months" },
+        { label: "GAAP gross margin", value: "52.9%", yoy: "vs 71.4%", note: "More services in the mix" },
+        { label: "Net loss", value: "$48.2M", yoy: "vs $140.0M loss", note: "$(0.13) per share" },
+        { label: "Cash & investments", value: "$503.4M", yoy: "vs $836.2M", note: "After Quantum Circuits purchase" },
+      ],
+      guidance: "No numeric guidance. Management expects system sales, cloud access (QCaaS), services and partner sales to grow in 2027.",
+      balanceSheet: "$503.4M of cash and marketable securities at 30 Sep 2026; spent $252.8M net on Quantum Circuits in January 2026."
+    },
+    valuation: { summary: "Priced as an option on quantum adoption: a market value in the billions against single-digit millions of quarterly revenue. Zacks flags an elevated forward price-to-sales multiple.", metrics: [], peers: ["IonQ", "Rigetti", "Quantum Computing Inc.", "Pasqal"] },
+    analystView: "Mostly Buy-rated: Canaccord $31 (cut from $35), B. Riley $22 (cut from $27), Wedbush Outperform (MarketBeat, Nov–Dec 2026).",
+    dividend: "No dividend.",
+    bottomLine: "D-Wave has real customers and a growing backlog, but revenue is still tiny relative to its losses and valuation. HOLD with low conviction; size it small.",
+    dataNotes: ["Lists on NYSE in some sources and Nasdaq in others; the company's releases say NASDAQ: QBTS."],
+    sources: [
+      { title: "D-Wave Q3 2026 results (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/0001907982/000190798226000180/qbts-20261110xexx991.htm" },
+      { title: "Quantum Computing Report – D-Wave Q3 2026", url: "https://quantumcomputingreport.com/d-wave-reports-q3-2026-results-revenue-up-21-yoy-rpo-surges-1221-to-38-3m-and-finalizes-100m-chips-act-agreement/" },
+      { title: "Quartr – D-Wave Q3 2026 summary", url: "https://quartr.com/events/d-wave-quantum-inc-qbts-q3-2026_F9Huz6r4" },
+      { title: "Benzinga – D-Wave mixed Q3", url: "https://www.benzinga.com/node/63087056" },
+    ]
+  },
 };
