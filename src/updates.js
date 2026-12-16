@@ -1,5 +1,5 @@
-// Bagz v2.3.0 – research updates layered on top of the base analyses in seed.js.
-// Researched 15 Dec 2026 (news to the 14 Dec close and 15 Dec pre-market). Prices: close of Mon 14 Dec.
+// Bagz v2.4.0 – research updates layered on top of the base analyses in seed.js.
+// VKTX, RBLX, PSQL researched 16 Dec 2026 (to the 15 Dec close); the others 15 Dec 2026.
 // Fields here override the base entry; extraWhy / extraCatalysts / extraRisks / extraSources are added to it.
 // exitPlan (RBLX, VKTX) powers the "Exit strategy & volatility" block on the stock card.
 
@@ -7,35 +7,37 @@ export const UPDATE_DATE = "2026-12-15T15:00:00.000Z"; // 15 Dec 2026, 11:00 PM 
 
 export const UPDATES = {
   VKTX: {
-    headline: "Near its 52-week high on AbbVie takeover chatter; plan your exit before the rumour resolves",
+    updatedAt: "2026-12-16T17:00:00.000Z",
+    headline: "Holding just above $40 on AbbVie talk, but there's still no bid; keep the exit plan tight",
     news: [
-      { date: "9–10 Dec", text: "Shares jumped about 13% and then about 16% on unconfirmed reports that AbbVie jets had flown repeatedly to San Diego, where Viking is based. Neither company has commented." },
-      { date: "10 Dec", text: "Director Charles Rowland Jr. sold 32,000 shares at about $40.29 (~$1.29M)." },
-      { date: "13 Dec", text: "Up about 10.8% on the week. FlightTrace data cited three AbbVie jet landings in the San Diego area over 30 days." },
-      { date: "14 Dec", text: "Closed at $39.69 (+4%), about 67% above its 27 Oct low of $23.82 and just under the $43.10 52-week high." },
+      { date: "9–10 Dec", text: "Rose about 13% and then about 16% on reports that AbbVie jets had made repeated trips to San Diego, where Viking is based. Zacks noted the trips have other possible explanations: AbbVie already has San Diego R&D and a new deal with Halozyme there." },
+      { date: "Early Dec", text: "AbbVie's chief scientific officer told the Piper Sandler conference that AbbVie is looking outside the company for obesity drugs, including oral ones. That comment started the takeover talk." },
+      { date: "14 Dec", text: "Rose as much as 9.3% during the day and closed at $39.69, about 33% above where it was when the talk started on 9 Dec. Neither company has confirmed any talks or offer." },
+      { date: "15 Dec", text: "Closed at $40.13 (+1.1%), just below the 20-day high of $41.70 and the 52-week high of $43.10." },
     ],
     keyPoints: [
-      "Up ~44% in a month and ~67% from the Oct low, all on takeover talk",
-      "No confirmed bid: this is a binary event, and the price can gap either way",
-      "Implied volatility not found; realised 60-day volatility is ~106%",
-      "See Exit strategy below: trim near $41.7–43.1, trail a stop near $34",
+      "Closed at $40.13 on 15 Dec, about 68% above the October low of $23.82",
+      "No confirmed bid; earlier Pfizer takeover rumours came to nothing",
+      "Biotech takeover lesson: buying after a deal is announced has often earned only a few percent",
+      "Exit plan: trim at $41.7–43.1, trailing stop near $34, exit below the 20-day average",
     ],
-    extraWhy: "Update, 15 Dec: Viking has moved from a fundamentals story to an event story. The shares are pricing in a meaningful chance of an AbbVie bid, but nothing is confirmed. Over the past 12 months insiders sold about $18M of stock and bought about $0.1M (GuruFocus). If a deal is announced, the upside is set by the offer price. If the rumour fades, the shares could slip back toward the $30–35 area, where the September offering was priced at $35. We keep the BUY with low conviction on the long-term VK2735 case, but anyone holding from lower prices should follow the exit plan below and lock in part of the gain.",
+    extraWhy: "Update, 16 Dec: the takeover talk is still only talk. The idea started with AbbVie saying it wants outside obesity drugs, and it was amplified by flight-tracking posts. Zacks points out that AbbVie's San Diego R&D site and its Halozyme deal could explain the jet visits. The stock is holding around $40 and hasn't pulled back much, so the market still believes a deal is possible. Two other points: Pfizer rumours about Viking earlier came to nothing, and a Stocktwits review of 2026 biotech deals found that people who bought after a deal was announced usually made very little. We keep BUY with low conviction for the long-term VK2735 story, but holders should follow the exit plan below rather than bet everything on a bid.",
     extraRisks: [
-      { risk: "Rumour unwind", scenario: "No bid materialises and the takeover premium fades, taking the shares back toward pre-rumour levels around $30–35.", warningSign: "A close back below the 20-day average (~$31.8) on rising volume.", severity: "High" },
+      { risk: "Rumour unwind", scenario: "No bid materialises and the takeover premium fades, taking the shares back toward pre-rumour levels around $30–35.", warningSign: "A close back below the 20-day average (~$32) on rising volume.", severity: "High" },
     ],
-    analystView: "MarketBeat: 1 Strong Buy, 9 Buy and 2 Hold ratings; average 12-month target about $93. Motley Fool (13 Dec) notes the rebound followed a $35 public offering.",
+    analystView: "MarketBeat: 1 Strong Buy, 9 Buy and 2 Hold ratings; average 12-month target about $93. Motley Fool (13 Dec) still sees the main value in VK2735's Phase 3 programme, not the takeover talk.",
     extraSources: [
-      { title: "Benzinga – VKTX nears 52-week high (14 Dec)", url: "https://www.benzinga.com/trading-ideas/movers/26/12/64139436/viking-therapeutics-stock-nears-52-week-high-after-sharp-rebound-from-lows-whats-going-on" },
-      { title: "Yahoo Finance – VKTX gets lift from potential deal (13 Dec)", url: "https://finance.yahoo.com/markets/stocks/articles/viking-therapeutics-vktx-gets-powerful-025241502.html" },
+      { title: "Zacks – VKTX jumps 13% on AbbVie buyout rumors", url: "https://www.zacks.com/stock/news/3043710/vktx-stock-jumps-13-on-rumors-of-buyout-interest-from-abbvie" },
+      { title: "TokenPost – Viking up as much as 9.3% (14 Dec)", url: "https://www.tokenpost.com/news/business/74712" },
+      { title: "Stocktwits – 9 biotech takeover bets in 2026", url: "https://stocktwits.com/news-articles/markets/equity/vktx-stock-abbvie-buzz-9-biotech-takeover-bets-investors-careful/cN5ZoqFR9D1" },
       { title: "Motley Fool – Viking rebounded 41% (13 Dec)", url: "https://www.fool.com/investing/2026/12/13/viking-therapeutics-has-rebounded-41-in-recent-weeks-heres-my-honest-take-on-whether-the-stock-is-still-a-buy/" },
-      { title: "GuruFocus – VKTX jumps on AbbVie speculation", url: "https://www.gurufocus.com/news/9248519/viking-therapeutics-vktx-jumps-10-on-abbvie-takeover-speculation" },
+      { title: "BigGo – AbbVie jet sightings fuel takeover chatter", url: "https://finance.biggo.com/news/674362c2-c8f3-44a8-a80b-b09726144e3e" },
     ],
     exitPlan: {
-      asOf: "Close 14 Dec 2026 ($39.69)",
+      asOf: "Close 15 Dec 2026 ($40.13)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "101% / 106%", note: "Annualised. Twice its 1-year average of 71%" },
-        { label: "ATR (14-day)", value: "$2.58 (6.5%)", note: "Typical daily range" },
+        { label: "Historical vol (20d / 60d)", value: "~101% / ~106%", note: "Annualised, from the 14 Dec data. About 1.5× its 1-year average of 71%" },
+        { label: "ATR (14-day)", value: "~$2.6 (6.5%)", note: "Typical daily range" },
         { label: "Beta vs S&P 500", value: "1.09", note: "Most of its moves are company-specific, not market-driven" },
         { label: "Implied vol", value: "n/a", note: "No current reading found; last seen 56.8% (4 Nov, before the rally)" },
         { label: "Expected 1-month move", value: "±$12 (±31%)", note: "Estimated from 60-day HV, since IV is unavailable" },
@@ -45,7 +47,7 @@ export const UPDATES = {
         { action: "Trim 1/3", level: "$41.7–43.1", why: "The 20-day high and the 52-week high, where sellers stepped in before." },
         { action: "Hold 1/3 for the event", level: "—", why: "Keep exposure in case a bid is confirmed; a deal would set a new price." },
         { action: "Trailing stop on the rest", level: "~$34.0", why: "3× ATR below the 20-day high (chandelier stop), close to the $35 offering price." },
-        { action: "Exit trigger", level: "Close < $31.8", why: "Losing the 20-day average would signal the rumour premium is fading." },
+        { action: "Exit trigger", level: "Close < ~$32", why: "Losing the 20-day average would signal the rumour premium is fading." },
       ],
       notes: [
         "Gap risk: a stop order will NOT protect you from an overnight gap. If the rumour is denied, the shares could open well below the stop.",
@@ -56,38 +58,42 @@ export const UPDATES = {
   },
 
   RBLX: {
-    headline: "Upgrade wave continues and ads launch, but it's overbought after a 37% month",
+    updatedAt: "2026-12-16T17:00:00.000Z",
+    headline: "Video ads go live and the chart breaks out, but it's stretched after a 38% month",
     news: [
-      { date: "7–11 Dec", text: "BofA upgraded to Buy ($80); JPMorgan and Piper Sandler upgraded to Overweight ($80 / $86). The shares rallied ~21% in early December." },
-      { date: "8–11 Dec", text: "CEO David Baszucki sold about $40M of stock under a pre-set trading plan. Insiders sold $85.6M over the past 12 months." },
-      { date: "14 Dec", text: "Wedbush raised its target to $70 (Neutral) and Jefferies kept Sell ($45). Roblox said it will start pre-roll video ads on mobile from 15 Dec." },
-      { date: "15 Dec", text: "Roth Capital raised its target to $85 from $54 (Buy). The stock opened near $69–71 after closing at $70.50 on 14 Dec." },
+      { date: "11 Dec", text: "CEO David Baszucki sold 66,896 shares (~$4.86M), one of several sales made under his pre-set trading plan." },
+      { date: "14 Dec", text: "Wedbush kept Hold ($70) and Jefferies kept Sell ($45). Roblox told developers that pre-roll video ads would start on 15 Dec." },
+      { date: "15 Dec", text: "Roth raised its target to $85 from $54 (Buy). Skippable pre-roll ads began for a small share of mobile players in free games; Plus subscribers and paid games are excluded. Closed at $71.65 (+1.6%), trading between $67.69 and $72.81." },
+      { date: "15 Dec", text: "Some developers worry that ads they can't switch off could break licensing deals. Games that need technical changes won't show the ads until 15 Feb 2027." },
+      { date: "16 Dec", text: "Gave back some gains during the day, trading around $68–72." },
     ],
     keyPoints: [
-      "Pre-roll video ads start rolling out on mobile from 15 Dec",
-      "Targets range from $45 (Jefferies Sell) to $86 (Piper Buy)",
-      "RSI ~74 and price ~22% above its 20-day average: stretched",
-      "See Exit strategy below: trim at $74–80, trail a stop near $63.5",
+      "Pre-roll ads are now live for a small group of mobile players; creators keep 70% of the ad revenue",
+      "FXEmpire: chart broke out of a head-and-shoulders bottom, with targets of $79.95 and $95.62",
+      "Support at ~$66 and ~$59: shallow pullbacks are possible after this run",
+      "Exit plan: trim at $74–75 and $80–86, trailing stop near $63.5",
     ],
-    extraWhy: "Update, 15 Dec: the bull case now has two new legs: AI game-creation tools that refill the content pipeline, and a new advertising revenue stream from pre-roll video ads, rolling out on mobile from 15 Dec. Brokers have moved quickly (Roth raised to $85, Piper $86), but opinions are split, with Jefferies at Sell ($45) and TD Cowen at Hold ($40). The fundamentals haven't caught up yet: Q4 bookings are guided down 10–15%. We keep HOLD. For holders, the rally is a chance to take some profit and protect the rest with a trailing stop rather than add here.",
+    extraWhy: "Update, 16 Dec: the ads have started on schedule. Roblox will test them with a small group for a few weeks before widening the rollout, so meaningful revenue is a 2027 story. Some creators are unhappy because they can't switch the ads off. On the chart, FXEmpire sees a completed head-and-shoulders bottom with targets near $80 and $95, but also calls the stock extended, with support around $66 and then $59. Bookings are still guided down 10–15% for Q4 (results in February). We keep HOLD. For holders, the plan below still applies: take some profit into strength and trail a stop on the rest.",
     extraCatalysts: [
-      { event: "Video-ads rollout", timing: "From 15 Dec 2026", impact: "Positive", detail: "New revenue stream; early data will be watched in Q4 and Q1." },
+      { event: "Pre-roll ads widen", timing: "Late Dec 2026 – 15 Feb 2027", impact: "Positive", detail: "Wider rollout after a few weeks of testing; games that need technical changes get ads from 15 Feb 2027." },
+      { event: "Q4 2026 results", timing: "Feb 2027", impact: "Neutral", detail: "Bookings are guided down 10–15% year on year; early ad revenue and the AI Build tool are the things to watch." },
     ],
     extraRisks: [
-      { risk: "Momentum reversal", scenario: "A sharp rerating after a 37% one-month rally unwinds on soft holiday data or Q4 guidance.", warningSign: "A close below the 20-day average (~$57.7).", severity: "Medium" },
+      { risk: "Momentum reversal", scenario: "The stock unwinds part of a 38% one-month rally on soft holiday data or Q4 guidance.", warningSign: "A close below the 20-day average (~$59).", severity: "Medium" },
     ],
-    analystView: "MarketBeat: 2 Strong Buy, 13 Buy, 12 Hold, 2 Sell. December targets: Piper $86, Roth $85, JPMorgan $80, BofA $80, Wedbush $70, Stifel $50, Jefferies $45, TD Cowen $40.",
+    analystView: "Google Finance (15 Dec): Roth Buy $85, Piper Sandler Buy $86, JPMorgan Buy $80, Wedbush Hold $70, Stifel Hold $50, Jefferies Sell $45, TD Cowen Hold $40. Investing.com says the stock screens as overvalued against its fair-value model.",
     extraSources: [
-      { title: "GuruFocus – Roblox launches pre-roll video ads (14 Dec)", url: "https://www.gurufocus.com/news/9255482/roblox-rblx-launches-preroll-video-ads-for-mobile-freetoplay-games" },
-      { title: "Defense World – Wedbush raises target to $70", url: "https://www.defenseworld.net/2026/12/15/roblox-nyserblx-stock-price-target-raised-at-wedbush.html" },
-      { title: "Google Finance – RBLX analyst ratings table", url: "https://www.google.com/finance/quote/RBLX:NYSE" },
-      { title: "Massive – RBLX insider sales & key stats", url: "https://massive.com/quote/rblx" },
+      { title: "Roblox DevForum – Pre-roll ads announcement", url: "https://devforum.roblox.com/t/pre-roll-ads-a-new-way-to-earn-on-roblox/5032249" },
+      { title: "Particle – Roblox begins mandatory pre-roll ads", url: "https://particle.news/story/roblox-begins-mandatory-preroll-video-ads-in-free-mobile-games" },
+      { title: "FXEmpire – RBLX breakout targets $95 (15 Dec)", url: "https://www.fxempire.com/forecasts/article/roblox-rblx-price-forecast-breakout-targets-95-as-pullbacks-beckon-1652688" },
+      { title: "Investing.com – CEO sells $4.86M of stock", url: "https://ca.investing.com/news/stock-market-news/roblox-ceo-david-baszucki-sells-486-million-in-stock-93CH-5013486" },
+      { title: "Google Finance – RBLX analyst table", url: "https://www.google.com/finance/quote/RBLX:NYSE" },
     ],
     exitPlan: {
-      asOf: "Close 14 Dec 2026 ($70.50)",
+      asOf: "Close 15 Dec 2026 ($71.65)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "69% / 76%", note: "Annualised. In line with its 1-year average of 76%" },
-        { label: "ATR (14-day)", value: "$3.63 (5.2%)", note: "Typical daily range" },
+        { label: "Historical vol (20d / 60d)", value: "~69% / ~76%", note: "Annualised. In line with its 1-year average of 76%" },
+        { label: "ATR (14-day)", value: "~$3.6 (5.1%)", note: "Typical daily range; 15 Dec range was $5.1" },
         { label: "Beta vs S&P 500", value: "1.54", note: "Tends to move ~1.5× the market" },
         { label: "Implied vol", value: "69.2%", note: "Options expiring 18 Dec (Unusual Whales); IV rank 34" },
         { label: "Expected 1-month move", value: "±$14 (±20%)", note: "From implied vol: price × IV × √(21/252)" },
@@ -95,14 +101,14 @@ export const UPDATES = {
       ],
       levels: [
         { action: "Trim 1/3", level: "$74–75", why: "The 20-day high of $74.37 and the early-December resistance zone." },
-        { action: "Trim 1/3", level: "$80–86", why: "The cluster of new analyst targets (BofA/JPM $80, Roth $85, Piper $86)." },
-        { action: "Trailing stop on the rest", level: "~$63.5", why: "3× ATR below the 20-day high (chandelier stop); raise it as new highs print." },
-        { action: "Exit trigger", level: "Close < $57.7", why: "A break of the 20-day average would end the short-term uptrend." },
+        { action: "Trim 1/3", level: "$80–86", why: "The cluster of analyst targets (BofA/JPM $80, Roth $85, Piper $86) and FXEmpire's first chart target ($79.95)." },
+        { action: "Trailing stop on the rest", level: "~$63.5", why: "3× ATR below the 20-day high (chandelier stop), just under the $66 support; raise it as new highs print." },
+        { action: "Exit trigger", level: "Close < ~$59", why: "A break of the 20-day average and the second support level would end the short-term uptrend." },
       ],
       notes: [
-        "Overbought: RSI ~74 and the price is ~33% above its 50-day average. Pullbacks of 10–15% are common after runs like this.",
+        "Overbought: RSI in the 70s and the price ~35% above its 50-day average. Pullbacks of 10–15% are common after runs like this.",
         "Event risk: Q4 results (around Feb 2027) are the next big move; options usually price a large one-day swing.",
-        "Position sizing: at ~$7 risk per share to the stop, cap the position so a stop-out costs no more than 1–2% of your portfolio.",
+        "Position sizing: at ~$8 risk per share to the stop, cap the position so a stop-out costs no more than 1–2% of your portfolio.",
       ],
     },
   },
@@ -230,28 +236,32 @@ export const UPDATES = {
   },
 
   PSQL: {
-    headline: "Biggest one-day jump since listing (+30%) with no company news; treat it as a spike",
+    updatedAt: "2026-12-16T17:00:00.000Z",
+    headline: "Holding its 30% spike: up another 4.5% to $6.52 on 3–4× normal volume",
     news: [
-      { date: "3 Dec", text: "Jumped about 20% intraday as quantum stocks rallied after a post-quantum encryption warning." },
-      { date: "7 Dec", text: "Pasqal's neutral-atom computers became available through qBraid's cloud platform." },
-      { date: "14 Dec", text: "Rose about 30% to $6.24, its largest one-day gain since listing, on roughly 8× normal volume. No company news; it was on Israel's 12-company shortlist for its Project Nexus quantum tender." },
+      { date: "3 Dec", text: "Jumped about 17% to $5.32 as quantum stocks rallied after the NSA urged organisations to move to post-quantum encryption immediately." },
+      { date: "7 Dec", text: "Pasqal's processors and emulators became available on qBraid's cloud platform, which has more than 35,000 developers." },
+      { date: "14 Dec", text: "Rose ~30% to $6.24, its biggest one-day gain since listing. The only same-day item was being shortlisted with 11 others for Israel's 'Project Nexus' quantum tender; Tickeron called it too small to explain the jump." },
+      { date: "15 Dec", text: "Rose another 4.5% to $6.52, trading between $5.82 and $7.00, on about 3M shares versus ~0.9M normally (Morningstar). Market value ~$1.38B." },
     ],
     keyPoints: [
-      "Up ~54% in a month and ~110% off the $2.97 low",
-      "Market value ~$1.3B on ~212M shares",
-      "Analysts: consensus Buy, targets $12–20",
-      "60-day historical vol ~121%: big daily swings are normal",
+      "Up ~36% in two days ($4.81 → $6.52) with no company news",
+      "Valued at ~67× sales on Q3 revenue of €3.3M (down from €5.7M a year earlier)",
+      "€312.8M cash at 30 Sep: long runway, but heavy dilution potential from warrants and convertibles",
+      "Five Buy ratings (Cantor, StoneX, Needham, Canaccord, Roth); none Sell",
     ],
-    extraWhy: "Update, 15 Dec: Monday's 30% jump came without company news, in a strong day for tech and quantum stocks. Tickeron notes the stock averages daily swings of more than 5%. The fundamentals haven't changed: €313M of cash against tiny, falling revenue. After a move like this, a sharp pullback is common. HOLD with low conviction: if you own it, consider taking some profit into spikes. If you don't, avoid chasing.",
+    extraWhy: "Update, 16 Dec: the spike hasn't faded yet. Pasqal added another 4.5% on 15 Dec on about three times normal volume, though it swung widely during the day ($5.82–7.00). There is still no company news behind the move, and Morningstar puts the price at about 67× sales. The quantum group as a whole is rallying, which raises the risk of a sharp drop when sentiment turns. The balance sheet is solid (€312.8M cash), but warrants and convertible bonds could add a lot of new shares. HOLD with low conviction. If you own it, consider taking some profit into spikes like this. If you don't, avoid chasing: the stock averages daily swings of more than 5%.",
     extraRisks: [
-      { risk: "Spike reversal", scenario: "A news-less 30% jump on 8× volume fades as quickly as it came.", warningSign: "A close back below $5 (the 14 Dec opening gap).", severity: "High" },
+      { risk: "Spike reversal", scenario: "A two-day 36% jump without news fades as quickly as it came.", warningSign: "A close back below $5.80 (the 15 Dec low).", severity: "High" },
+      { risk: "Dilution", scenario: "Warrant exercises and conversion of the March 2026 convertible bonds add new shares on rallies.", warningSign: "New 424B3/6-K filings or large share-count increases.", severity: "Medium" },
     ],
-    analystView: "Consensus Buy with targets of $12–20 (Perplexity Finance summary); FactSet average about $12.37 across 5 ratings (Fox Business).",
+    analystView: "Quiver Quant: Buy ratings from Cantor Fitzgerald (Overweight), StoneX, Needham, Canaccord Genuity and Roth; no Sell ratings. FactSet average target about $12.37 (Fox Business).",
     extraSources: [
-      { title: "Kalkine – Pasqal leaps 29% (14 Dec)", url: "https://kalkine.com/news/technology/why-did-pasqal-leap-29-to-about-usd-620-as-quantum-stocks-led-mondays-market-movers-and-what-does-it-mean-for-pasqal-holding-nasdaqpsql" },
-      { title: "GuruFocus – PSQL soars 21.5% amid tech rally", url: "https://www.gurufocus.com/news/9254967/pasqal-psql-stock-soars-215-today-amid-broad-tech-rally" },
+      { title: "Morningstar – PSQL quote (15 Dec close)", url: "https://www.morningstar.com/stocks/xnas/psql/quote" },
       { title: "Tickeron – Why PSQL is up 22% (Project Nexus)", url: "https://tickeron.com/blogs/why-is-pasqal-holding-sa-psql-stock-up-22-45-today-63521/" },
-      { title: "Fox Business – PSQL quote & consensus", url: "https://www.foxbusiness.com/quote?stockTicker=PSQL" },
+      { title: "Kalkine – Pasqal leaps 29% (14 Dec)", url: "https://kalkine.com/news/technology/why-did-pasqal-leap-29-to-about-usd-620-as-quantum-stocks-led-mondays-market-movers-and-what-does-it-mean-for-pasqal-holding-nasdaqpsql" },
+      { title: "Finviz – Pasqal on qBraid's platform (7 Dec)", url: "https://finviz.com/news/430585/pasqal-expands-access-to-its-neutral-atom-quantum-computers-through-qbraids-platform" },
+      { title: "Quiver Quant – PSQL analyst ratings", url: "https://www.quiverquant.com/news/Pasqal+Launches+CoPaNA+European+Defence+Fund+Project+to+Advance+Fault-Tolerant+Quantum+Computing" },
     ],
   },
 };
@@ -267,6 +277,6 @@ export function applyUpdate(base, symbol) {
     catalysts: [...(extraCatalysts || []), ...(base.catalysts || [])],
     risks: [...(extraRisks || []), ...(base.risks || [])],
     sources: [...(extraSources || []), ...(base.sources || [])],
-    updatedAt: UPDATE_DATE,
+    updatedAt: u.updatedAt || UPDATE_DATE,
   };
 }

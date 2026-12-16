@@ -6,7 +6,10 @@
 // rankings, but they're hard to trade safely.
 // IV comes from published options data (Unusual Whales / OptionCharts), so its date is shown with each figure.
 
-export const VOL_AS_OF = "2026-12-14";
+import { RADAR_DATE, RADAR_PRICES } from "./radar-prices.js";
+
+// Screen date stays fixed; prices and stats below are refreshed by scripts/refresh-prices.mjs.
+export const VOL_AS_OF = RADAR_DATE;
 
 export const VOL_DEFINITIONS = [
   { term: "Historical volatility (HV)", text: "How much the price has actually moved in the past: the annualised standard deviation of daily returns. HV20 looks back about a month, HV60 about three months. 100% means daily moves of roughly ±6% are normal." },
@@ -15,7 +18,7 @@ export const VOL_DEFINITIONS = [
   { term: "Implied volatility (IV)", text: "The volatility that options prices imply traders expect over the life of the option. It's a market estimate, not a forecast, and it rises before big events like earnings." },
 ];
 
-export const VOL_PICKS = [
+const BASE_PICKS = [
   {
     symbol: "IREN", name: "IREN Ltd", theme: "Bitcoin miner → AI cloud", exchange: "Nasdaq",
     close: 11.54, hv20: 149.6, hv60: 123.3, hv1y: 112.1, atr14: 1.93, atrPct: 16.8, beta: 4.06,
@@ -52,6 +55,14 @@ export const VOL_PICKS = [
     why: "The most liquid quantum name. It swings with the whole quantum group (D-Wave, Rigetti, Pasqal, Horizon) on sector headlines, such as the 3 Dec post-quantum encryption rally.",
   },
 ];
+
+// Overlay the latest refreshed prices/volatility stats on the curated picks.
+export const VOL_PICKS = BASE_PICKS.map((p) => {
+  const r = RADAR_PRICES[p.symbol];
+  if (!r) return p;
+  const { maxDD1y, closeDate, days, ...rest } = r;
+  return { ...p, ...rest, maxDD: maxDD1y ?? p.maxDD };
+});
 
 export const VOL_RUNNERS_UP = [
   { symbol: "APLD", note: "Applied Digital, HV60 114%. Excluded: third AI data-centre/miner name." },
