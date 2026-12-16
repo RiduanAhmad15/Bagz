@@ -19,7 +19,7 @@ export const UPDATES = {
       "Closed at $40.13 on 15 Dec, about 68% above the October low of $23.82",
       "No confirmed bid; earlier Pfizer takeover rumours came to nothing",
       "Biotech takeover lesson: buying after a deal is announced has often earned only a few percent",
-      "Exit plan: trim at $41.7–43.1, trailing stop near $34, exit below the 20-day average",
+      "Exit plan: trim at $41.7–43.1, trailing stop near $34, exit on a close below $32.4",
     ],
     extraWhy: "Update, 16 Dec: the takeover talk is still only talk. The idea started with AbbVie saying it wants outside obesity drugs, and it was amplified by flight-tracking posts. Zacks points out that AbbVie's San Diego R&D site and its Halozyme deal could explain the jet visits. The stock is holding around $40 and hasn't pulled back much, so the market still believes a deal is possible. Two other points: Pfizer rumours about Viking earlier came to nothing, and a Stocktwits review of 2026 biotech deals found that people who bought after a deal was announced usually made very little. We keep BUY with low conviction for the long-term VK2735 story, but holders should follow the exit plan below rather than bet everything on a bid.",
     extraRisks: [
@@ -36,9 +36,9 @@ export const UPDATES = {
     exitPlan: {
       asOf: "Close 15 Dec 2026 ($40.13)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "~101% / ~106%", note: "Annualised, from the 14 Dec data. About 1.5× its 1-year average of 71%" },
-        { label: "ATR (14-day)", value: "~$2.6 (6.5%)", note: "Typical daily range" },
-        { label: "Beta vs S&P 500", value: "1.09", note: "Most of its moves are company-specific, not market-driven" },
+        { label: "Historical vol (20d / 60d)", value: "94% / 106%", note: "Annualised. Well above its 1-year average of ~71%" },
+        { label: "ATR (14-day)", value: "$2.54 (6.3%)", note: "Typical daily range" },
+        { label: "Beta vs S&P 500", value: "1.08", note: "Most of its moves are company-specific, not market-driven" },
         { label: "Implied vol", value: "n/a", note: "No current reading found; last seen 56.8% (4 Nov, before the rally)" },
         { label: "Expected 1-month move", value: "±$12 (±31%)", note: "Estimated from 60-day HV, since IV is unavailable" },
         { label: "Max drawdown (1y)", value: "−42.5%", note: "Peak-to-trough over the past year" },
@@ -47,7 +47,7 @@ export const UPDATES = {
         { action: "Trim 1/3", level: "$41.7–43.1", why: "The 20-day high and the 52-week high, where sellers stepped in before." },
         { action: "Hold 1/3 for the event", level: "—", why: "Keep exposure in case a bid is confirmed; a deal would set a new price." },
         { action: "Trailing stop on the rest", level: "~$34.0", why: "3× ATR below the 20-day high (chandelier stop), close to the $35 offering price." },
-        { action: "Exit trigger", level: "Close < ~$32", why: "Losing the 20-day average would signal the rumour premium is fading." },
+        { action: "Exit trigger", level: "Close < $32.4", why: "Losing the 20-day average would signal the rumour premium is fading." },
       ],
       notes: [
         "Gap risk: a stop order will NOT protect you from an overnight gap. If the rumour is denied, the shares could open well below the stop.",
@@ -71,7 +71,7 @@ export const UPDATES = {
       "Pre-roll ads are now live for a small group of mobile players; creators keep 70% of the ad revenue",
       "FXEmpire: chart broke out of a head-and-shoulders bottom, with targets of $79.95 and $95.62",
       "Support at ~$66 and ~$59: shallow pullbacks are possible after this run",
-      "Exit plan: trim at $74–75 and $80–86, trailing stop near $63.5",
+      "Exit plan: trim at $74–75 and $80–86, trailing stop near $63",
     ],
     extraWhy: "Update, 16 Dec: the ads have started on schedule. Roblox will test them with a small group for a few weeks before widening the rollout, so meaningful revenue is a 2027 story. Some creators are unhappy because they can't switch the ads off. On the chart, FXEmpire sees a completed head-and-shoulders bottom with targets near $80 and $95, but also calls the stock extended, with support around $66 and then $59. Bookings are still guided down 10–15% for Q4 (results in February). We keep HOLD. For holders, the plan below still applies: take some profit into strength and trail a stop on the rest.",
     extraCatalysts: [
@@ -92,9 +92,9 @@ export const UPDATES = {
     exitPlan: {
       asOf: "Close 15 Dec 2026 ($71.65)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "~69% / ~76%", note: "Annualised. In line with its 1-year average of 76%" },
-        { label: "ATR (14-day)", value: "~$3.6 (5.1%)", note: "Typical daily range; 15 Dec range was $5.1" },
-        { label: "Beta vs S&P 500", value: "1.54", note: "Tends to move ~1.5× the market" },
+        { label: "Historical vol (20d / 60d)", value: "59% / 75%", note: "Annualised. Calmer than its 1-year average of ~76%" },
+        { label: "ATR (14-day)", value: "$3.74 (5.2%)", note: "Typical daily range; 15 Dec range was $5.1" },
+        { label: "Beta vs S&P 500", value: "1.52", note: "Tends to move ~1.5× the market" },
         { label: "Implied vol", value: "69.2%", note: "Options expiring 18 Dec (Unusual Whales); IV rank 34" },
         { label: "Expected 1-month move", value: "±$14 (±20%)", note: "From implied vol: price × IV × √(21/252)" },
         { label: "Max drawdown (1y)", value: "−59.4%", note: "Peak-to-trough over the past year" },
@@ -102,7 +102,7 @@ export const UPDATES = {
       levels: [
         { action: "Trim 1/3", level: "$74–75", why: "The 20-day high of $74.37 and the early-December resistance zone." },
         { action: "Trim 1/3", level: "$80–86", why: "The cluster of analyst targets (BofA/JPM $80, Roth $85, Piper $86) and FXEmpire's first chart target ($79.95)." },
-        { action: "Trailing stop on the rest", level: "~$63.5", why: "3× ATR below the 20-day high (chandelier stop), just under the $66 support; raise it as new highs print." },
+        { action: "Trailing stop on the rest", level: "~$63", why: "3× ATR below the 20-day high (chandelier stop), just under the $66 support; raise it as new highs print." },
         { action: "Exit trigger", level: "Close < ~$59", why: "A break of the 20-day average and the second support level would end the short-term uptrend." },
       ],
       notes: [
