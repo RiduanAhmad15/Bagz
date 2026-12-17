@@ -266,17 +266,25 @@ export const UPDATES = {
   },
 };
 
-export function applyUpdate(base, symbol) {
-  const u = UPDATES[symbol];
-  if (!u || !base) return base;
-  const { extraWhy, extraCatalysts, extraRisks, extraSources, ...over } = u;
+import { LATEST, LATEST_DATE } from "./latest.js";
+
+function layer(base, u, date) {
+  if (!u) return base;
+  const { extraWhy, extraCatalysts, extraRisks, extraSources, addNews, updatedAt, ...over } = u;
   return {
     ...base,
     ...over,
+    news: addNews ? [...addNews, ...(base.news || [])].slice(0, 6) : (over.news || base.news),
     whyThisCall: extraWhy ? [extraWhy, ...(base.whyThisCall || [])] : base.whyThisCall,
     catalysts: [...(extraCatalysts || []), ...(base.catalysts || [])],
     risks: [...(extraRisks || []), ...(base.risks || [])],
     sources: [...(extraSources || []), ...(base.sources || [])],
-    updatedAt: u.updatedAt || UPDATE_DATE,
+    updatedAt: updatedAt || date,
   };
+}
+
+export function applyUpdate(base, symbol) {
+  if (!base) return base;
+  const first = layer(base, UPDATES[symbol], UPDATE_DATE);
+  return layer(first, LATEST[symbol], LATEST_DATE);
 }

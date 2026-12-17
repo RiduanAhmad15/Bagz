@@ -5,7 +5,8 @@ import { writeFileSync, mkdirSync } from "node:fs";
 import { DEFAULT_STOCKS } from "../src/stocks.js";
 import { classifyTrend } from "../src/market.js";
 
-const RADAR = ["NBIS", "CIFR", "IREN", "CRWV", "IONQ"];
+// Volatility radar picks + "Stocks to consider" picks (src/volatility.js, src/ideas.js).
+const RADAR = ["CIFR", "IREN", "CRWV", "IONQ", "RGTI", "HPE", "NU", "SOFI", "CMG", "CPNG"];
 // Wider universe for the "stocks to consider" and "volatile under $50" screens (data/screen.json).
 const SCREEN = ("SOFI NU GRAB RIVN LCID F PFE INTC SNAP PINS DKNG CCL AAL T VZ KVUE WBD RKLB ASTS JOBY ACHR SOUN BBAI HIMS OSCR CLSK MARA RIOT APLD WULF RGTI QUBT OKLO SMR NNE LUNR PLUG AFRM UPST OPEN NIO XPEV CPNG TOST DOCN U CIFR IREN IONQ CRWV NBIS HOOD PLTR CMCSA KHC BAC WFC CSCO CMG SBUX PYPL ON MRVL MU AMD SMCI DELL HPE NOK ERIC BTG KGC AG HL CDE B NEM GOLD UEC CCJ LAC MP USAR TMC QS EOSE SERV RXRX TEM CRSP BEAM NVAX MRNA BMY ABEV ITUB BBD VALE PBR STNE PAGS DLO MELI").split(" ");
 const HEADERS = { "User-Agent": "Mozilla/5.0 (compatible; Bagz-refresh/1.0)" };
@@ -91,7 +92,7 @@ for (const s of DEFAULT_STOCKS.map((x) => x.symbol)) {
 for (const s of RADAR) {
   try {
     const t = build(s, await chart(s), spyRet);
-    radar[s] = { close: t.close, closeDate: t.closeDate, high52w: t.high52w, low52w: t.low52w, chg1m: t.chg1m, chg3m: t.chg3m, avgVolM: r2(t.avgVol20d / 1e6), ...t.vol };
+    radar[s] = { close: t.close, closeDate: t.closeDate, high52w: t.high52w, low52w: t.low52w, chg1m: t.chg1m, chg3m: t.chg3m, chg1y: t.chg1y, rsi14: t.rsi14, sma50: t.sma50, sma200: t.sma200, trend: t.trend, avgVolM: r2(t.avgVol20d / 1e6), ...t.vol };
   } catch (e) { failed.push(s); console.error(e.message); }
   await sleep(400);
 }

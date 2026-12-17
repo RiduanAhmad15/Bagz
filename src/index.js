@@ -6,6 +6,7 @@ import { buildUserPrompt, callClaude } from "./prompt.js";
 import { SEED, SEED_DATE, SEED_AUTHOR } from "./seed.js";
 import { applyUpdate } from "./updates.js";
 import { PRICE_SNAPSHOT, PRICE_SNAPSHOT_DATE } from "./prices.js";
+import { IDEAS, IDEAS_AS_OF, IDEAS_METHOD } from "./ideas.js";
 import { VOL_AS_OF, VOL_DEFINITIONS, VOL_PICKS, VOL_RUNNERS_UP, VOL_SOURCES } from "./volatility.js";
 
 const SGT = 8 * 3600 * 1000;
@@ -336,6 +337,10 @@ async function handleApi(req, env, url) {
     } catch (e) {
       return err("quote unavailable", 502);
     }
+  }
+
+  if (p === "/api/ideas" && m === "GET") {
+    return json({ asOf: IDEAS_AS_OF, method: IDEAS_METHOD, ideas: IDEAS });
   }
 
   if (p === "/api/volatility" && m === "GET") {
