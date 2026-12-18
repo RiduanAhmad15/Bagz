@@ -1,4 +1,4 @@
-# Bagz v2.1.0
+# Bagz v2.5.0
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
@@ -12,6 +12,8 @@ To refresh the research, edit `src/seed.js` and push. Or set `PAUSED=false`, add
 Design: dark maroon with gold type, running neon-light borders and drifting fireflies in the background (all respect reduced-motion settings).
 
 **v2.1.0 adds 11 stocks:** Novo Nordisk (NVO), Li Auto (LI), GlobalFoundries (GFS), Horizon Quantum (HQ), Inovio (INO), Akamai (AKAM), Nexxen (NEXN), SEALSQ (LAES), NVIDIA (NVDA), Apple (AAPL) and Tesla (TSLA).
+
+**v2.5.0 adds BioCryst (BCRX):** full base analysis (Q3 2026 results, ORLADEYO vs Pharvaris, navenibart 2027 readout, BCX17725 data from 16 Dec). It also joins an admin-edited list automatically, once.
 
 > This is an analysis opinion, not financial advice.
 

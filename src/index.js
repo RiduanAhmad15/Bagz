@@ -45,8 +45,20 @@ function nextSlot(env, now = Date.now()) {
   return a + (Math.floor((now - a) / every) + 1) * every;
 }
 
+// Stocks added in a release join an admin-edited list once (later removals by the admin stick).
+const RELEASE_ADDS = [{ key: "mig:add-bcrx", symbol: "BCRX" }];
 async function getStocks(env) {
-  return (await env.BAGZ.get("cfg:stocks", "json")) || DEFAULT_STOCKS;
+  const list = await env.BAGZ.get("cfg:stocks", "json");
+  if (!list) return DEFAULT_STOCKS;
+  let changed = false;
+  for (const a of RELEASE_ADDS) {
+    if (await env.BAGZ.get(a.key)) continue;
+    const def = DEFAULT_STOCKS.find((s) => s.symbol === a.symbol);
+    if (def && !list.some((s) => s.symbol === a.symbol)) { list.push(def); changed = true; }
+    await env.BAGZ.put(a.key, "1");
+  }
+  if (changed) await env.BAGZ.put("cfg:stocks", JSON.stringify(list));
+  return list;
 }
 async function getMeta(env) {
   return (await env.BAGZ.get("meta", "json")) || {};

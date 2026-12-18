@@ -1,4 +1,5 @@
 // Bagz v2.1.0 – pre-generated base analyses (no API calls). 23 stocks: 12 original + 11 added in v2.1.0.
+// v2.5.0 adds BCRX (BioCryst), researched 18 Dec 2026 from the Q3 2026 results and the 16 Dec BCX17725 data.
 // Researched 11 Dec 2026 from company releases and financial press (latest quarter: Q3 CY2026).
 // Price, trend and entry zones are NOT stored here: the Worker computes them live from
 // free daily price data, so they stay current without any AI cost.
@@ -1263,6 +1264,69 @@ export const SEED = {
       { title: "Quantum Computing Report – D-Wave Q3 2026", url: "https://quantumcomputingreport.com/d-wave-reports-q3-2026-results-revenue-up-21-yoy-rpo-surges-1221-to-38-3m-and-finalizes-100m-chips-act-agreement/" },
       { title: "Quartr – D-Wave Q3 2026 summary", url: "https://quartr.com/events/d-wave-quantum-inc-qbts-q3-2026_F9Huz6r4" },
       { title: "Benzinga – D-Wave mixed Q3", url: "https://www.benzinga.com/node/63087056" },
+    ]
+  },
+  BCRX: {
+    company: "BioCryst Pharmaceuticals, Inc.", sector: "Healthcare · Biotech (rare disease, HAE)",
+    call: "BUY", conviction: "Low",
+    oneLiner: "Sells ORLADEYO, a daily pill that prevents hereditary angioedema (HAE) swelling attacks, and develops navenibart.",
+    headline: "Profitable and cheap at ~$7, but a strong oral rival is coming and navenibart is a 2027 story",
+    whyThisCall: [
+      "BioCryst is no longer a cash-burning biotech. Q3 2026 revenue rose 13% to $180.3M (+24% excluding the European business it sold in Oct 2025), ORLADEYO brought in $174.8M, and the company made a $53.3M GAAP operating profit ($86.5M non-GAAP) and $37.9M of net income ($0.14 per diluted share, versus a ~$0.10–0.12 consensus). Management raised 2026 total revenue guidance for the second quarter in a row to $715–730M and cut its expense guidance again. One caveat: part of Q3's ORLADEYO strength came from a one-time stock build at CareMed, its new sole specialty pharmacy, which is why the ORLADEYO guide stayed at $625–645M.",
+      "The stock has been de-rated, not the business. Shares fell more than 20% in five sessions in September after Pharvaris showed its once-daily pill deucrictibant cut HAE attacks by 83% in Phase 3 (filing planned H1 2027), a direct threat to ORLADEYO as the only oral preventive. RBC downgraded to Sector Perform ($11). At ~$7 the market value is roughly $1.8–1.9B, about 2.6× 2026 revenue. Upside comes from navenibart (acquired with Astria in Jan 2026; Phase 2 cut attacks ~90–92% with dosing every 3 or 6 months), whose pivotal ALPHA-ORBIT results are due Q3 2027. The 16 Dec BCX17725 Netherton syndrome data was positive but small (9 patients), and the stock slipped on it. BUY with low conviction: good value with real profits, but the next two years are a race between ORLADEYO's slowdown and navenibart's arrival."
+    ],
+    keyPoints: [
+      "Q3 revenue $180.3M (+13%; +24% ex-Europe); ORLADEYO $174.8M",
+      "GAAP operating profit $53.3M; net income $37.9M ($0.14/diluted share)",
+      "2026 guide raised to $715–730M total; ORLADEYO $625–645M unchanged",
+      "Navenibart pivotal readout Q3 2027; Pharvaris oral rival files H1 2027",
+      "Cash $375M vs ~$396M term loan + ~$422M royalty financing"
+    ],
+    catalysts: [
+      { event: "Q4 & full-year 2026 results + 2027 guidance", timing: "Late Feb 2027 (est.)", impact: "Mixed", detail: "The first 2027 ORLADEYO guide shows how much growth is left once the CareMed stock build unwinds." },
+      { event: "Pharvaris deucrictibant filing", timing: "H1 2027", impact: "Negative", detail: "A once-daily oral preventive with 83% attack reduction would compete head-on with ORLADEYO." },
+      { event: "Birmingham closure savings", timing: "2027", impact: "Positive", detail: "Shutting internal discovery saves an expected $30–35M a year for ~$10M of cash costs." },
+      { event: "ORLADEYO pellets (kids and ages 12+)", timing: "Ongoing", impact: "Positive", detail: "Pellets for ages 2–11 launched in August; 150 mg pellets for 12+ approved in October." },
+      { event: "Navenibart ALPHA-ORBIT top-line (6- and 12-month)", timing: "Q3 2027", impact: "Mixed", detail: "The key binary event: strong data could support a filing and a second HAE franchise." },
+      { event: "BCX17725 (Netherton syndrome) program update", timing: "H2 2027", impact: "Positive", detail: "Enrolment is being expanded to optimise the dose after positive but small early data." }
+    ],
+    risks: [
+      { risk: "Oral competition", scenario: "Deucrictibant launches in 2027–28 with stronger attack reduction and takes new patients and switches from ORLADEYO.", warningSign: "ORLADEYO new-patient starts or 2027 guidance pointing to flat or falling sales.", severity: "High" },
+      { risk: "Navenibart disappointment", scenario: "Phase 3 attack reduction or safety falls short of Phase 2 or of long-acting rivals such as Takhzyro and garadacimab.", warningSign: "Delays to the Q3 2027 readout or weaker-than-90% efficacy.", severity: "High" },
+      { risk: "Leverage", scenario: "A ~$396M term loan and ~$422M royalty obligation against $375M cash limit flexibility if profits shrink.", warningSign: "Falling operating profit or new financing on worse terms.", severity: "Medium" },
+      { risk: "Lower-quality beats", scenario: "Pharmacy inventory moves flatter one quarter and hurt the next.", warningSign: "A Q4 or Q1 ORLADEYO dip blamed on inventory drawdown.", severity: "Medium" },
+      { risk: "Pricing and payers", scenario: "US drug-pricing pressure or tougher payer terms squeeze ORLADEYO's net price.", warningSign: "Rising gross-to-net discounts in quarterly results.", severity: "Low" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 4 Nov 2026",
+      summary: "Solidly profitable on a recurring rare-disease product. Total revenue beat consensus by ~9% and net income more than tripled year on year. The nine-month GAAP result is still a loss because of a one-time $697.8M charge for navenibart's acquired R&D in Q1.",
+      metrics: [
+        { label: "Total revenue", value: "$180.3M", yoy: "+13%", note: "+24% excluding European revenue (business sold Oct 2025)" },
+        { label: "ORLADEYO revenue", value: "$174.8M", yoy: "+10% (+20% comparable)", note: "Includes a one-time CareMed inventory build" },
+        { label: "Operating profit", value: "$53.3M GAAP / $86.5M non-GAAP", yoy: "n/a", note: "" },
+        { label: "Net income", value: "$37.9M", yoy: "more than tripled", note: "$0.14 per diluted share; consensus ~$0.10–0.12" },
+        { label: "R&D (GAAP)", value: "$58.2M", yoy: "n/a", note: "Navenibart Phase 3 up; discovery programs cut" },
+        { label: "SG&A (GAAP)", value: "$67.2M", yoy: "n/a", note: "" },
+        { label: "Cash & investments", value: "$375.0M", yoy: "n/a", note: "At 30 Sep 2026" }
+      ],
+      guidance: "FY2026: total revenue $715–730M (raised from $690–715M), ORLADEYO revenue $625–645M (unchanged), non-GAAP operating expenses $415–425M (cut from $420–440M).",
+      balanceSheet: "$375.0M of cash and investments against a $395.6M secured term loan (taken on for the Astria deal) and a $421.7M royalty financing obligation (down from $465.7M). Stockholders' deficit of $397.4M."
+    },
+    valuation: { summary: "Around $1.8–1.9B market value (~$2.2–2.3B enterprise value) against $715–730M of 2026 revenue: roughly 3× EV/sales and single-digit multiples of annualised non-GAAP profit. Cheap for a profitable rare-disease company, which reflects the market's worry about oral competition.", metrics: [{ label: "Market cap", value: "~$1.85B", context: "At ~$7.1–7.5 (early–mid Dec 2026)" }, { label: "EV / 2026 sales", value: "~3×", context: "Using guidance midpoint" }, { label: "52-week range", value: "~$6.2–11.3", context: "Massive / Yahoo, Dec 2026" }], peers: ["Pharvaris", "KalVista", "Ionis", "Takeda (Takhzyro)", "CSL (garadacimab)"] },
+    analystView: "Mostly Buy. Median target ~$17 across 11 analysts (early Dec 2026). RBC is the main sceptic: Sector Perform, $11 (Sep 2026). Other targets range from Needham $16 and Evercore $17 to Wedbush $21 and H.C. Wainwright $32.",
+    dividend: "No dividend.",
+    bottomLine: "A rare profitable small-cap biotech trading at a low multiple because investors fear a better pill is coming. BUY with low conviction for patient holders: watch the 2027 ORLADEYO guide and the Q3 2027 navenibart readout, and keep the position small.",
+    dataNotes: [
+      "Year-on-year ORLADEYO growth is distorted by the October 2025 sale of the European business; the company's comparable figure excludes Europe.",
+      "Market value and price range are approximate from early to mid December 2026; live price data on the card is the up-to-date figure."
+    ],
+    sources: [
+      { title: "BioCryst Q3 2026 results (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/0000882796/000117184326007097/exh_991.htm" },
+      { title: "Earnings Whispers – BCRX beat and guidance raise", url: "https://www.earningswhispers.com/epsdetails/BCRX/202609" },
+      { title: "Earnings Whispers – one-time CareMed inventory build", url: "https://finviz.com/news/415646/biocryst-beats-on-orladeyo-strength-but-a-one-time-pharmacy-inventory-build-explains-why-product-guidance-stayed-put" },
+      { title: "BioCryst – BCX17725 early Netherton data (16 Dec)", url: "https://finviz.com/news/434077/biocryst-reports-positive-early-clinical-data-from-ongoing-study-of-bcx17725-in-people-living-with-netherton-syndrome" },
+      { title: "Stocktwits – RBC downgrade after Pharvaris Phase 3", url: "https://stocktwits.com/news-articles/markets/equity/bcrx-stock-heads-for-fifth-straight-day-in-the-red-rbc-capital-says-bio-cryst-faces-a-challenging-near-term-outlook/cZtaLEXRJ67" },
+      { title: "Clearank – BCRX analyst median target (Dec 2026)", url: "https://clearank.com/stock/biocryst-bcrx/" }
     ]
   },
 };

@@ -216,7 +216,7 @@ input.in:focus,select.in:focus{border-color:var(--neon)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">2.4.1</span> · built by MohdR · base research 11 Dec 2026 · live prices<br/>
+    Bagz v<span id="ver">2.5.0</span> · built by MohdR · base research 11 Dec 2026 · live prices<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -262,7 +262,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "2.4.1";
+  $("#ver").textContent = state.data.version || "2.5.0";
   $("#updated").innerHTML = `<span class="live-dot"></span>Research updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
