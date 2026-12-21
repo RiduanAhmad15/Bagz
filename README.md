@@ -1,4 +1,4 @@
-# Bagz v2.7.0
+# Bagz v2.8.0
 
 Gen Z-friendly stock research for **US** stocks (SG names can be added by admin). Bagz turns a curated watchlist into opinionated **draft** investment briefings, regenerated **only when the admin taps Refresh** (no automatic schedule).
 
@@ -18,6 +18,8 @@ Design: dark maroon with gold type, running neon-light borders and drifting fire
 **v2.6.0 (21 Dec 2026):** prices refreshed to the 18 Dec close, both top-5 lists re-checked (LUNR replaces CRWV on the radar), and new deep-dives with exit plans for RBLX, VKTX, NKE, BCRX, SE, HQ and LAES in `src/dec21.js`.
 
 **v2.7.0 adds Corning (GLW):** full base analysis with exit plan. It joins an admin-edited list automatically, once.
+
+**v2.8.0 adds Salesforce (CRM) and Palo Alto Networks (PANW)** and refreshes prices to the 21 Dec close.
 
 > This is an analysis opinion, not financial advice.
 

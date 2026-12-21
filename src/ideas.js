@@ -7,7 +7,7 @@ import { RADAR_DATE, RADAR_PRICES } from "./radar-prices.js";
 
 export const IDEAS_AS_OF = RADAR_DATE;
 
-export const IDEAS_METHOD = "Picked from ~100 liquid US stocks under $50. We looked for real revenue growth, profits (or a clear path to them), recent analyst support and a valuation that has come down. Then we kept one stock per theme so the five add something different to your 26. These are ideas to research, not buy signals.";
+export const IDEAS_METHOD = "Picked from ~100 liquid US stocks under $50. We looked for real revenue growth, profits (or a clear path to them), recent analyst support and a valuation that has come down. Then we kept one stock per theme so the five add something different to your 28. These are ideas to research, not buy signals.";
 
 const BASE_IDEAS = [
   {
@@ -75,7 +75,7 @@ const BASE_IDEAS = [
       "Up ~26% in a month as it rebounds from its 52-week low, now above its 50- and 200-day averages.",
       "Expanding in Taiwan, with new businesses beyond Korean e-commerce.",
     ],
-    risks: "Korean regulatory scrutiny, a past data breach and thin margins. RSI is ~68 after a fast run. Bernstein is negative, with an $11 target.",
+    risks: "Korean regulatory scrutiny, a past data breach and thin margins. RSI is above 70 after a fast run. Bernstein is negative, with an $11 target.",
     analyst: "Split after Q3: Barclays Overweight $32, BofA Buy $23, Mizuho Neutral $21, Bernstein Underperform $11.",
     sources: [
       { title: "StockAnalysis – CPNG target changes", url: "https://stockanalysis.com/stocks/cpng/" },

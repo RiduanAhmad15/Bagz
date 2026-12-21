@@ -216,7 +216,7 @@ input.in:focus,select.in:focus{border-color:var(--neon)}
   </header>
   <main id="app"></main>
   <footer>
-    Bagz v<span id="ver">2.7.0</span> · built by MohdR · research updated 21 Dec 2026 · live prices<br/>
+    Bagz v<span id="ver">2.8.0</span> · built by MohdR · research updated 21 Dec 2026 · live prices<br/>
     This is an analysis opinion, not financial advice. · <a href="#/admin">admin</a>
   </footer>
 </div>
@@ -262,7 +262,7 @@ async function api(path, opts = {}) {
 async function loadStocks(force){
   if (state.data && !force) return state.data;
   state.data = await api("/api/stocks");
-  $("#ver").textContent = state.data.version || "2.7.0";
+  $("#ver").textContent = state.data.version || "2.8.0";
   $("#updated").innerHTML = `<span class="live-dot"></span>Research updated<br/><b>${esc(fmtUpdated(state.data.lastUpdated))}</b>`;
   return state.data;
 }
@@ -462,7 +462,7 @@ async function renderVol(){
     <p style="margin-top:10px">${esc(p.why)}</p><div class="note">IV: ${esc(p.ivNote)} · 1-year max drawdown ${p.maxDD}%</div></div>`).join("")}
   <div class="block"><h3><span class="n alt">+</span>Also screened</h3><ul class="kp">${arr(d.runnersUp).map(x=>`<li><b>${esc(x.symbol)}</b>: ${esc(x.note)}</li>`).join("")}</ul></div>
   <div class="block"><h3><span class="n alt">〽</span>Your watchlist by volatility</h3><table class="t"><thead><tr><th>Stock</th><th>HV 60d</th><th>ATR %</th><th>Beta</th></tr></thead><tbody>${arr(d.watchlist).map(w=>`<tr><td><a href="#/s/${encodeURIComponent(w.symbol)}" style="color:var(--text)"><b>${esc(w.symbol)}</b></a></td><td class="y">${pct1(w.hv60)}</td><td class="y">${Number(w.atrPct).toFixed(1)}%</td><td class="y">${w.beta??"—"}</td></tr>`).join("")}</tbody></table>
-    <div class="note">Exit plans: <a href="#/s/RBLX">RBLX</a> · <a href="#/s/VKTX">VKTX</a> · <a href="#/s/NKE">NKE</a> · <a href="#/s/BCRX">BCRX</a> · <a href="#/s/SE">SE</a> · <a href="#/s/HQ">HQ</a> · <a href="#/s/LAES">LAES</a> · <a href="#/s/GLW">GLW</a></div></div>
+    <div class="note">Exit plans: <a href="#/s/RBLX">RBLX</a> · <a href="#/s/VKTX">VKTX</a> · <a href="#/s/NKE">NKE</a> · <a href="#/s/BCRX">BCRX</a> · <a href="#/s/SE">SE</a> · <a href="#/s/HQ">HQ</a> · <a href="#/s/LAES">LAES</a> · <a href="#/s/GLW">GLW</a> · <a href="#/s/CRM">CRM</a> · <a href="#/s/PANW">PANW</a></div></div>
   <div class="block src"><h3><span class="n alt">↗</span>IV sources</h3>${arr(d.sources).map(s=>`<a href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer">${esc(s.title)}</a>`).join("")}</div>
   <div class="disc">Volatility measures how much a price moves, not where it will go next. This is an analysis opinion, not financial advice.</div>`;
   window.scrollTo(0,0);

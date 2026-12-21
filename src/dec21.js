@@ -1,28 +1,27 @@
 // Bagz v2.6.0 – 21 Dec 2026 deep-dive for RBLX, VKTX, NKE, BCRX, SE, HQ and LAES.
-// Levels and volatility use the close of Fri 18 Dec 2026. Moves dated 21 Dec are INTRADAY (US market still open when written).
+// RBLX, VKTX, SE and LAES levels use the 21 Dec 2026 close; NKE, BCRX and HQ use the 18 Dec close.
 // Layered on top of seed.js + updates.js + latest.js by applyUpdate().
 
-export const DEC21_DATE = "2026-12-21T20:40:00.000Z"; // 21 Dec 2026, 9:40 PM CET
+export const DEC21_DATE = "2026-12-21T21:35:00.000Z"; // 21 Dec 2026, 10:35 PM CET
 
 const SIZING = "Position sizing: cap the position so that a stop-out costs no more than 1–2% of your portfolio.";
-const INTRADAY = "Moves dated 21 Dec are intraday, taken before the US close; the price on this card updates to the final close automatically.";
 const IV_NA = { label: "Implied vol", value: "n/a", note: "No current reading found; historical volatility used instead" };
 
 export const DEC21 = {
   RBLX: {
     headline: "Breaks out above $75 on a holiday user surge and an $84 target; first trim level reached",
     addNews: [
-      { date: "21 Dec", text: "Up about 7% to ~$77 during the day after Oppenheimer raised its target to $84 from $55 (Outperform). Reddit and Meta rose too." },
+      { date: "21 Dec", text: "Closed up 8.6% at $78.02 after Oppenheimer raised its target to $84 from $55 (Outperform). Reddit and Meta rose too." },
       { date: "21 Dec", text: "Average concurrent users in the week of 14 Dec ran 24% above the pre-Thanksgiving level. Two new games drove 44% of that increase; without them it was 13.5%." },
       { date: "18 Dec", text: "Closed at $71.85, up ~52% in a month." },
     ],
     keyPoints: [
-      "Through the $74.37 ceiling intraday on 21 Dec; it needs a close above it to confirm",
+      "Closed at $78.02 on 21 Dec, clearly above the old $74.37 ceiling",
       "Users are recovering, but Q4 bookings are still guided down 10–15%",
       "First trim level ($74–75) reached; next zone is $80–86",
-      "Raise the trailing stop to ~$67; exit on a close below ~$63",
+      "Raise the trailing stop to ~$68; exit on a close below ~$64",
     ],
-    extraWhy: "Update, 21 Dec: the user numbers are finally improving. Holiday concurrency is well ahead of the pre-Thanksgiving level, whereas the same week last year showed a small decline. That's the first real evidence against the 'engagement is fading' worry. But two new hits did much of the work, and more players doesn't automatically mean more spending: paying users fell 16% in Q3 and Q4 free cash flow is guided negative. The price has also run ahead of the evidence, with the stock up ~52% in the month to Friday and RSI already 72 before today's jump. We keep HOLD with medium conviction. Holders can take some profit here and let the rest run. New buyers should wait for a pullback or for the February results.",
+    extraWhy: "Update, 21 Dec: the user numbers are finally improving. Holiday concurrency is well ahead of the pre-Thanksgiving level, whereas the same week last year showed a small decline. That's the first real evidence against the 'engagement is fading' worry. But two new hits did much of the work, and more players doesn't automatically mean more spending: paying users fell 16% in Q3 and Q4 free cash flow is guided negative. The price has also run ahead of the evidence, with the stock up ~68% in a month and RSI at 78. We keep HOLD with medium conviction. Holders can take some profit here and let the rest run. New buyers should wait for a pullback or for the February results.",
     catalysts: [
       { event: "Pre-roll ads widen", timing: "Late Dec 2026 – 15 Feb 2027", impact: "Positive", detail: "Wider rollout after a few weeks of testing; games that need technical changes get ads from 15 Feb 2027." },
       { event: "Q4 2026 results", timing: "~4 Feb 2027 (est.)", impact: "Mixed", detail: "Shows whether the holiday user surge turned into bookings. Guide: $1.89–2.00B, down 10–15%." },
@@ -37,33 +36,33 @@ export const DEC21 = {
       { title: "MarketBeat – RBLX analyst actions (21 Dec)", url: "https://www.marketbeat.com/instant-alerts/price-roblox-nyse-rblx-shares-up-75-should-you-buy-2026-12-21/" },
     ],
     exitPlan: {
-      asOf: "Close 18 Dec 2026 ($71.85); ~$77 intraday 21 Dec",
+      asOf: "Close 21 Dec 2026 ($78.02)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "52% / 75%", note: "Annualised, to 18 Dec" },
-        { label: "ATR (14-day)", value: "$3.60 (5.0%)", note: "Typical daily range; 21 Dec moved about 1.5× that" },
-        { label: "Beta vs S&P 500", value: "1.49", note: "Tends to move ~1.5× the market" },
+        { label: "Historical vol (20d / 60d)", value: "56% / 75%", note: "Annualised" },
+        { label: "ATR (14-day)", value: "$3.90 (5.0%)", note: "Typical daily range; 21 Dec moved about 1.6× that" },
+        { label: "Beta vs S&P 500", value: "1.50", note: "Tends to move ~1.5× the market" },
         IV_NA,
-        { label: "Expected 1-month move", value: "±$16 (±22%)", note: "Estimated from 60-day HV" },
+        { label: "Expected 1-month move", value: "±$17 (±22%)", note: "Estimated from 60-day HV" },
         { label: "Max drawdown (1y)", value: "−59.3%", note: "Peak-to-trough over the past year" },
       ],
       levels: [
-        { action: "Trim 1/3 (reached)", level: "$74–75", why: "The old 20-day high of $74.37, cleared intraday on 21 Dec." },
+        { action: "Trim 1/3 (reached)", level: "$74–75", why: "The old 20-day high of $74.37, cleared on 21 Dec." },
         { action: "Trim 1/3", level: "$80–86", why: "The cluster of analyst targets (JPMorgan $80, Oppenheimer $84, Roth $85, Piper $86)." },
-        { action: "Trailing stop on the rest", level: "~$67", why: "3× ATR below the ~$77.8 intraday high; raised from ~$63." },
-        { action: "Exit trigger", level: "Close < ~$63", why: "The 20-day average ($62.68). Losing it would end the short-term uptrend." },
+        { action: "Trailing stop on the rest", level: "~$68", why: "3× ATR below the $79.62 high; raised from ~$63." },
+        { action: "Exit trigger", level: "Close < ~$64", why: "The 20-day average ($64.24). Losing it would end the short-term uptrend." },
       ],
       notes: [
-        "A fall back below ~$72 would mean the breakout failed. That's an early warning before the stop.",
+        "A fall back below ~$72–74 would mean the breakout failed. That's an early warning before the stop.",
         "Overbought: 10–15% pullbacks are normal after a run like this.",
-        SIZING, INTRADAY,
+        SIZING,
       ],
     },
   },
 
   VKTX: {
-    headline: "Takeover hopes collapse: down about 25% as AbbVie buys a rival obesity drug instead",
+    headline: "Takeover hopes collapse: down 28% as AbbVie buys a rival obesity drug instead",
     addNews: [
-      { date: "21 Dec", text: "Fell about 27% to ~$28.40 during the day after AbbVie licensed RAY1225, an obesity drug from China's Raynovent, for $150M upfront and up to about $2.05B in milestones." },
+      { date: "21 Dec", text: "Fell 27.7% to close at $28.03 after AbbVie licensed RAY1225, an obesity drug from China's Raynovent, for $150M upfront and up to about $2.05B in milestones." },
       { date: "21 Dec", text: "RAY1225 is a GLP-1/GIP injection taken every two weeks. In a Phase 3 trial in China, the top dose cut body weight by 22.2% at week 52 (placebo: 1.8%)." },
       { date: "18 Dec", text: "Closed at $38.78, down 2.7%, before the news." },
     ],
@@ -98,25 +97,25 @@ export const DEC21 = {
       { title: "MarketBeat – VKTX gaps down (21 Dec)", url: "https://www.marketbeat.com/instant-alerts/price-viking-therapeutics-nasdaq-vktx-shares-gap-down-should-you-sell-2026-12-21/" },
     ],
     exitPlan: {
-      asOf: "Close 18 Dec 2026 ($38.78); ~$28.40 intraday 21 Dec",
+      asOf: "Close 21 Dec 2026 ($28.03)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "94% / 81%", note: "To 18 Dec. The 21 Dec drop will push this higher" },
-        { label: "ATR (14-day)", value: "$2.37 (6.1%)", note: "To 18 Dec; the 21 Dec fall was over 4× that" },
-        { label: "Beta vs S&P 500", value: "1.01", note: "Most of its moves are company-specific" },
+        { label: "Historical vol (20d / 60d)", value: "154% / 105%", note: "Annualised; jumped after the 21 Dec fall" },
+        { label: "ATR (14-day)", value: "$2.98 (10.7%)", note: "Typical daily range, lifted by the 21 Dec fall" },
+        { label: "Beta vs S&P 500", value: "0.95", note: "Most of its moves are company-specific" },
         IV_NA,
-        { label: "Expected 1-month move", value: "±$7 (±24%)", note: "From 60-day HV on ~$28.40; probably too low after today" },
-        { label: "Max drawdown (1y)", value: "−42.5%", note: "To 18 Dec" },
+        { label: "Expected 1-month move", value: "±$8.5 (±30%)", note: "Estimated from 60-day HV" },
+        { label: "Max drawdown (1y)", value: "−42.5%", note: "Peak-to-trough over the past year" },
       ],
       levels: [
         { action: "Old stop (triggered)", level: "~$34", why: "The shares gapped from $38.78 to a $32.50 open, so a stop order would have filled well below $34." },
-        { action: "Trim on a rebound", level: "$32.4–34.4", why: "The 200-day ($32.44) and 20-day ($34.39) averages, where trapped buyers may sell." },
-        { action: "Support to watch", level: "$24–25", why: "The 20-day low of $24.67, close to the 52-week low." },
+        { action: "Trim on a rebound", level: "$32.4–34.6", why: "The 200-day ($32.42) and 20-day ($34.55) averages, where trapped buyers may sell." },
+        { action: "Support to watch", level: "$25.7", why: "The 20-day low of $25.66." },
         { action: "Exit trigger", level: "Close < $23.8", why: "A new 52-week low would mean the market is cutting the value of the drug itself, not just the bid." },
       ],
       notes: [
         "If you held for the takeover, the reason for the trade is gone. Decide afresh whether you want to own the drug story.",
         "This is the gap risk the earlier plan warned about: stops don't protect against overnight news.",
-        SIZING, INTRADAY,
+        SIZING,
       ],
     },
   },
@@ -247,14 +246,14 @@ export const DEC21 = {
   SE: {
     headline: "Climbs back to its 50-day average as an analyst upgrade and a Singapore data centre help",
     addNews: [
-      { date: "21 Dec", text: "Up about 2% to ~$76.30 during the day, just above its 50-day average." },
+      { date: "21 Dec", text: "Closed at $75.74 (+1.1%), just above its 50-day average ($75.33)." },
       { date: "18 Dec", text: "Rose 4.2% to $74.94, above its 11 Dec rebound close of $73.30." },
       { date: "14 Dec", text: "DBS was reported to have upgraded Sea to Buy with a $100 target, saying the risk-reward has improved." },
       { date: "10 Dec", text: "Singapore approved Sea's first self-built data centre: 40MW on Jurong Island, a commitment of more than $900M over ten years, opening in 2029." },
     ],
     keyPoints: [
-      "Testing the 50-day average (~$75.7); a hold above it would be the first repair to the downtrend",
-      "Still ~40% lower than a year ago and well below the 200-day (~$91.7)",
+      "Back above the 50-day average (~$75.3) by a little; holding it would be the first repair to the downtrend",
+      "Still ~40% lower than a year ago and well below the 200-day (~$91.6)",
       "2026 targets reaffirmed: ~25% Shopee GMV growth, ~$1B Shopee EBITDA",
       "New $1B buyback; possible Monee listing in 1–3 years",
     ],
@@ -269,29 +268,29 @@ export const DEC21 = {
       { title: "Perplexity Finance – SE: DBS upgrade, data centre", url: "https://www.perplexity.ai/finance/SE" },
     ],
     exitPlan: {
-      asOf: "Close 18 Dec 2026 ($74.94); ~$76.30 intraday 21 Dec",
+      asOf: "Close 21 Dec 2026 ($75.74)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "47% / 46%", note: "Annualised; just below its 1-year ~51%" },
-        { label: "ATR (14-day)", value: "$3.41 (4.6%)", note: "Typical daily range" },
+        { label: "Historical vol (20d / 60d)", value: "41% / 46%", note: "Annualised; just below its 1-year ~51%" },
+        { label: "ATR (14-day)", value: "$3.29 (4.4%)", note: "Typical daily range" },
         { label: "Beta vs S&P 500", value: "1.17", note: "Slightly more volatile than the market" },
         IV_NA,
         { label: "Expected 1-month move", value: "±$10 (±13%)", note: "Estimated from 60-day HV" },
         { label: "Max drawdown (1y)", value: "−56.2%", note: "Peak-to-trough over the past year" },
       ],
       levels: [
-        { action: "Trim 1/3", level: "$90–92", why: "The 200-day average ($91.69), where a recovery is likely to meet sellers." },
-        { action: "Trim 1/3", level: "$99–101", why: "The Goldman ($99) and DBS ($100) targets, plus the 60-day high ($100.72)." },
-        { action: "Trailing stop on the rest", level: "~$65", why: "3× ATR below the 20-day high of $75.61." },
+        { action: "Trim 1/3", level: "$90–92", why: "The 200-day average ($91.61), where a recovery is likely to meet sellers." },
+        { action: "Trim 1/3", level: "$99–101", why: "The Goldman ($99) and DBS ($100) targets, plus the 60-day high ($100.00)." },
+        { action: "Trailing stop on the rest", level: "~$67", why: "3× ATR below the 20-day high of $76.65." },
         { action: "Exit trigger", level: "Close < $62.4", why: "The 52-week low. A break would cancel the recovery." },
       ],
-      notes: ["Q4 results (around March 2027) are the next big scheduled event.", SIZING, INTRADAY],
+      notes: ["Q4 results (around March 2027) are the next big scheduled event.", SIZING],
     },
   },
 
   HQ: {
     headline: "Back to about $10 with the quantum rally, still with no revenue and thin trading",
     addNews: [
-      { date: "21 Dec", text: "Little changed at ~$10.10 in early trading, with no company news." },
+      { date: "21 Dec", text: "Slipped 3.4% to $9.76, with no company news." },
       { date: "18 Dec", text: "Rose 1.7% to $10.10. It lagged the group: IonQ gained 11% and Rigetti 17% that day." },
     ],
     keyPoints: [
@@ -328,9 +327,9 @@ export const DEC21 = {
   },
 
   LAES: {
-    headline: "A $150M share sale at $3 explains the crash: more cash, but many more shares",
+    headline: "Closes below its $3.00 share-sale price; the stop has been triggered",
     addNews: [
-      { date: "21 Dec", text: "Down about 5% to ~$3.08 during the day." },
+      { date: "21 Dec", text: "Fell 9.5% to $2.95, closing below the $3.00 share-sale price." },
       { date: "18 Dec", text: "Rebounded 12% to $3.26. The CEO's letter repeated the $45–55M revenue guide for 2027 and estimated cash at about $580M." },
       { date: "17 Dec", text: "Said it will move its US subsidiary to Dallas, Texas, to support a 'Made in USA' chip strategy." },
       { date: "16 Dec", text: "Announced a $150M sale of 50M shares (or equivalents) at $3.00, which sent the stock down 25%. It also agreed to cut the exercise price on 53.3M older warrants to $5.60 from $9.25." },
@@ -339,9 +338,9 @@ export const DEC21 = {
       "50M new shares is ~22% on top of the 223M outstanding at 30 June",
       "Company estimates ~$580M cash after the sale",
       "2027 revenue guide $45–55M; pipeline above $200M through 2029 (not firm orders)",
-      "$3.00, the share-sale price, is the line to watch",
+      "Closed at $2.95 on 21 Dec: below the $3.00 share-sale price, which was the stop level",
     ],
-    extraWhy: "Update, 21 Dec: our 17 December note first said there was no clear reason for the 25% fall. There was: SEALSQ announced a $150M share sale at $3.00 (that entry is now corrected). It raises cash to an estimated $580M, so running out of money isn't the worry. Dilution is. The sale adds up to 50M shares, and the cheaper $5.60 warrants could add 53M more if the price climbs that far, which may cap rallies. Cash works out at roughly $2 a share using June's count plus the new shares; the true figure may be lower if more were issued since. So at ~$3.10 you're paying about $1 a share for a business guiding to ~$50M of 2027 sales. That's not absurd, but the company keeps selling shares after rallies and says it wants the money for acquisitions. HOLD with low conviction.",
+    extraWhy: "Update, 21 Dec: our 17 December note first said there was no clear reason for the 25% fall. There was: SEALSQ announced a $150M share sale at $3.00 (that entry is now corrected). It raises cash to an estimated $580M, so running out of money isn't the worry. Dilution is. The sale adds up to 50M shares, and the cheaper $5.60 warrants could add 53M more if the price climbs that far, which may cap rallies. Cash works out at roughly $2 a share using June's count plus the new shares; the true figure may be lower if more were issued since. So at ~$2.95 you're paying about $1 a share for a business guiding to ~$50M of 2027 sales. That's not absurd, but the company keeps selling shares after rallies and says it wants the money for acquisitions. HOLD with low conviction.",
     risks: [
       { risk: "Repeated dilution", scenario: "SEALSQ sells more shares after each rally to fund acquisitions.", warningSign: "A new offering within months, or new shares issued for QuintessenceLabs.", severity: "High" },
       { risk: "Slow post-quantum adoption", scenario: "Customers delay switching to post-quantum chips.", warningSign: "Few design wins turning into volume orders.", severity: "High" },
@@ -358,22 +357,22 @@ export const DEC21 = {
       { title: "Defense World – LAES ratings (20 Dec)", url: "https://www.defenseworld.net/2026/12/20/sealsq-nasdaqlaes-shares-down-5-2-should-you-sell.html" },
     ],
     exitPlan: {
-      asOf: "Close 18 Dec 2026 ($3.26); ~$3.08 intraday 21 Dec",
+      asOf: "Close 21 Dec 2026 ($2.95)",
       metrics: [
-        { label: "Historical vol (20d / 60d)", value: "253% / 168%", note: "Annualised; the most volatile name in this update" },
-        { label: "ATR (14-day)", value: "$0.55 (16.9%)", note: "Typical daily range" },
-        { label: "Beta vs S&P 500", value: "2.58", note: "Company news matters more than the market" },
+        { label: "Historical vol (20d / 60d)", value: "248% / 169%", note: "Annualised; the most volatile name in this update" },
+        { label: "ATR (14-day)", value: "$0.55 (18.5%)", note: "Typical daily range" },
+        { label: "Beta vs S&P 500", value: "2.55", note: "Company news matters more than the market" },
         IV_NA,
-        { label: "Expected 1-month move", value: "±$1.6 (±48%)", note: "Estimated from 60-day HV" },
+        { label: "Expected 1-month move", value: "±$1.4 (±49%)", note: "Estimated from 60-day HV" },
         { label: "Max drawdown (1y)", value: "−81.4%", note: "Peak-to-trough over the past year" },
       ],
       levels: [
         { action: "Trim 1/3", level: "$4.0", why: "Roughly where the shares traded just before the share sale was announced." },
         { action: "Trim 1/3", level: "$4.65", why: "The 20-day high." },
-        { action: "Stop on the rest", level: "Close < $3.00", why: "The share-sale price, which is also 3× ATR below the 20-day high." },
-        { action: "Exit trigger", level: "Close < ~$2.6", why: "The 20-day average ($2.64)." },
+        { action: "Stop (triggered)", level: "Close < $3.00", why: "The share-sale price, also 3× ATR below the 20-day high. The 21 Dec close of $2.95 broke it." },
+        { action: "Exit trigger", level: "Close < ~$2.7", why: "The 20-day average ($2.74): the last support for the recent rally." },
       ],
-      notes: ["$3.00 is very close to today's price, so expect it to be tested.", "Daily moves of 10–25% are common, so size it as money you can afford to lose.", SIZING, INTRADAY],
+      notes: ["A quick close back above $3.00 would suggest a false break; staying below it means the share-sale buyers are losing money and may sell.", "Daily moves of 10–25% are common, so size it as money you can afford to lose.", SIZING],
     },
   },
 };

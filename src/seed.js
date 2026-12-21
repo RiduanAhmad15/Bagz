@@ -1389,10 +1389,10 @@ export const SEED = {
     bottomLine: "A profitable supplier at the centre of the AI build-out, at less than half its peak price. BUY with medium conviction, in stages, and expect big swings.",
     dataNotes: [
       "Core figures are Corning's own adjusted (non-GAAP) numbers.",
-      "Levels use the close of 18 Dec 2026. The shares were trading near $109 (about −2.4%) during the day on 21 Dec."
+      "Levels use the close of 18 Dec 2026. The shares closed at $110.74 on 21 Dec."
     ],
     news: [
-      { date: "21 Dec", text: "Down about 2.4% to ~$109 during the day." },
+      { date: "21 Dec", text: "Closed at $110.74, down 0.8%, after trading as low as ~$109." },
       { date: "18 Dec", text: "Closed at $111.62, up 9.6% on the week." },
       { date: "1 Dec", text: "Jumped about 9% after news of expanded US optical manufacturing with NVIDIA." },
       { date: "11 Nov", text: "Jefferies started coverage at Buy with a $134 target, pointing to a global fiber shortage." },
@@ -1427,6 +1427,181 @@ export const SEED = {
       { title: "StockAnalysis – GLW targets and ratings", url: "https://stockanalysis.com/stocks/glw/" },
       { title: "Yahoo Finance – Jefferies starts GLW at Buy", url: "https://finance.yahoo.com/markets/stocks/articles/glw-stock-could-ride-ai-121214949.html" },
       { title: "TradingKey – GLW up 9% on 1 Dec (NVIDIA)", url: "https://www.tradingkey.com/news/market-movers/262330227-market-movers-glw-20261201" }
+    ]
+  },
+  CRM: {
+    updatedAt: "2026-12-21T21:35:00.000Z",
+    company: "Salesforce, Inc.", sector: "Information Technology · Business software (CRM)",
+    call: "HOLD", conviction: "Medium",
+    oneLiner: "Sells the software companies use to manage sales, service and marketing, and now AI agents (Agentforce).",
+    headline: "Cheap and oversold at ~$155, but growth guidance is slowing and analysts are still cutting targets",
+    whyThisCall: [
+      "The latest quarter looked good. Fiscal Q3 2027 revenue rose 13% to $11.63B, adjusted EPS rose 27% to $4.14 and the full-year sales guide went up. The outlook is what hurt the shares. cRPO, the contracted sales due over the next 12 months, is guided to grow about 10% in Q4 after 15% in Q3, and the Q4 revenue guide of $12.14–12.29B fell short of the ~$12.34B expected. The CFO says 4 points of that slowdown come from the Informatica deal passing its first anniversary, plus the timing of renewals.",
+      "The stock looks very cheap: about 9× this year's adjusted EPS guide of $17.31–17.33. But that figure flatters it. Gains on investments added $3.47 in the first nine months. Without them the multiple is closer to 11×, which is still low for a company growing around 10%. The market's worry is that AI will shrink demand for traditional software, and KeyBanc downgraded the stock to Underweight for that reason.",
+      "There is also less financial cushion than before. Salesforce finished a $25B accelerated buyback that helped cut its share count by about 14%, and it now carries $39.3B of long-term debt against $7.3B of cash and securities. HOLD with medium conviction: the price is attractive, but the shares are still falling and targets are still being cut. We'd turn more positive if cRPO growth holds at 10% or better in the next results, or if the price starts closing above its 20-day average (~$177)."
+    ],
+    keyPoints: [
+      "Q3 revenue $11.63B (+13%); adjusted EPS $4.14 (+27%), including $0.47 of investment gains",
+      "Q4 cRPO growth guided to ~10%, down from 15%",
+      "~9× adjusted earnings, or ~11× without investment gains",
+      "RSI ~23: deeply oversold, but no base has formed yet",
+      "Down ~41% in a year; the 52-week low is $146.32"
+    ],
+    catalysts: [
+      { event: "Q4 FY27 results and FY28 outlook", timing: "Late Feb 2027 (est.)", impact: "Mixed", detail: "The key test: does cRPO hold at ~10%, and does management's promised FY28 acceleration show up in guidance?" },
+      { event: "Agentforce and AI upgrades", timing: "Ongoing", impact: "Positive", detail: "Data 360, Platform and Other revenue grew 26% in constant currency." },
+      { event: "Integrating acquisitions", timing: "2027", impact: "Mixed", detail: "Several deals are closing at once, including Fin, Contentful and Braze. They add growth but also complexity." },
+      { event: "FY2030 target", timing: "Long term", impact: "Positive", detail: "Management reaffirmed its $63B revenue goal." }
+    ],
+    risks: [
+      { risk: "AI disrupts software", scenario: "Customers need fewer seats, or build their own tools with AI.", warningSign: "Management stops describing seat numbers as stable, or cRPO growth drops below 9%.", severity: "High" },
+      { risk: "Growth keeps slowing", scenario: "Core growth settles in single digits once acquisitions are stripped out.", warningSign: "FY28 revenue guidance below ~9–10%.", severity: "High" },
+      { risk: "Debt and deal-making", scenario: "$39.3B of debt plus more acquisitions limit future buybacks.", warningSign: "New large deals or a cut to cash-flow guidance.", severity: "Medium" },
+      { risk: "Lower-quality earnings", scenario: "Investment gains fade and adjusted EPS falls short.", warningSign: "A larger share of EPS coming from investments.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 FY2027 (quarter ended 31 Oct 2026), reported 2 Dec 2026",
+      summary: "Record revenue and wide margins, but free cash flow fell by a third in the quarter and part of the EPS beat came from investment gains.",
+      metrics: [
+        { label: "Revenue", value: "$11.63B", yoy: "+13%", note: "Includes $454M from Informatica" },
+        { label: "Adjusted EPS", value: "$4.14", yoy: "+27%", note: "GAAP $2.47 (+13%)" },
+        { label: "Operating margin", value: "36.4% adjusted", yoy: "n/a", note: "GAAP 22.8%" },
+        { label: "cRPO", value: "$33.6B", yoy: "+14%", note: "+15% in constant currency" },
+        { label: "Total RPO", value: "$65.3B", yoy: "+10%", note: "" },
+        { label: "Free cash flow", value: "$1.47B", yoy: "−33%", note: "Full-year growth still guided at ~4–5%" }
+      ],
+      guidance: "Q4 FY27: revenue $12.14–12.29B (+8–10%), adjusted EPS $3.39–3.41, cRPO growth ~10% in constant currency. FY27: revenue $46.25–46.40B, adjusted EPS $17.31–17.33.",
+      balanceSheet: "$6.6B of cash plus $0.7B of securities, against $39.3B of long-term debt. $27.3B was spent on buybacks in the first nine months."
+    },
+    valuation: {
+      summary: "A low multiple for a large, profitable software company. It reflects doubt about long-term demand rather than current profits.",
+      metrics: [
+        { label: "P/E (FY27 guide)", value: "~9×", context: "$155.35 ÷ $17.32" },
+        { label: "P/E without investment gains", value: "~11×", context: "Removes $3.47 of nine-month gains" }
+      ],
+      peers: ["Microsoft", "ServiceNow", "HubSpot", "Adobe"]
+    },
+    analystView: "Average target is about $245 (Buy), but recent moves are much lower: Morgan Stanley Equal Weight $185, Wells Fargo Equal Weight $170, KeyBanc Underweight $145. Bulls include Needham at $250 and Truist at $240. The average probably still includes older targets.",
+    dividend: "Pays a quarterly dividend ($366M in total in Q3).",
+    bottomLine: "Strong profits at a low price, with real doubts about growth. HOLD with medium conviction and wait for the shares or the outlook to stabilise.",
+    dataNotes: ["Adjusted figures are Salesforce's own non-GAAP numbers.", "The ~11× multiple is our estimate and removes only the first nine months of investment gains."],
+    news: [
+      { date: "21 Dec", text: "Closed at $155.35, down about 1.5%." },
+      { date: "18 Dec", text: "Wells Fargo cut its target to $170 from $200 (Equal Weight)." },
+      { date: "17 Dec", text: "Morgan Stanley cut its target to $185 from $235 (Equal Weight)." },
+      { date: "Mid-Dec", text: "KeyBanc downgraded the stock to Underweight with a $145 target." },
+      { date: "2 Dec", text: "Beat on Q3 but guided to slower cRPO growth; the shares fell about 11% after hours from $192.37." }
+    ],
+    exitPlan: {
+      asOf: "Close 21 Dec 2026 ($155.35)",
+      metrics: [
+        { label: "Historical vol (20d / 60d)", value: "39% / 40%", note: "Annualised; below its 1-year ~48%" },
+        { label: "ATR (14-day)", value: "$7.50 (4.8%)", note: "Typical daily range" },
+        { label: "Beta vs S&P 500", value: "0.45", note: "Low because it has been falling on its own news, not because it's safe" },
+        { label: "Implied vol", value: "n/a", note: "Not looked up for this edition; historical volatility used instead" },
+        { label: "Expected 1-month move", value: "±$18 (±11%)", note: "Estimated from 60-day HV" },
+        { label: "Max drawdown (1y)", value: "−43.6%", note: "Peak-to-trough over the past year" }
+      ],
+      levels: [
+        { action: "Trim on a rebound", level: "$170–177", why: "Wells Fargo's target ($170) up to the 20-day average ($177.23)." },
+        { action: "Second trim", level: "$196–200", why: "The 200-day average ($196.40) and the 20-day high ($200.39)." },
+        { action: "Early warning", level: "Close < $153.5", why: "The 60-day low." },
+        { action: "Exit trigger", level: "Close < ~$146", why: "The 52-week low of $146.32." }
+      ],
+      notes: ["Oversold stocks can bounce sharply, but they can also stay oversold for weeks.", "Position sizing: cap the position so that a stop-out costs no more than 1–2% of your portfolio."]
+    },
+    sources: [
+      { title: "Salesforce – Q3 FY27 results (SEC 8-K)", url: "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm" },
+      { title: "Longbridge – Q3 call: cRPO slowdown explained", url: "https://longbridge.com/en/news/307550310" },
+      { title: "Yahoo Finance – KeyBanc downgrade", url: "https://finance.yahoo.com/markets/stocks/articles/1-analyst-sees-tough-2027-151758765.html" },
+      { title: "Defense World – Morgan Stanley target cut", url: "https://www.defenseworld.net/2026/12/19/salesforce-nysecrm-stock-price-target-cut-by-morgan-stanley.html" },
+      { title: "StockAnalysis – CRM consensus", url: "https://stockanalysis.com/stocks/crm/" }
+    ]
+  },
+  PANW: {
+    updatedAt: "2026-12-21T21:35:00.000Z",
+    company: "Palo Alto Networks, Inc.", sector: "Information Technology · Cybersecurity",
+    call: "HOLD", conviction: "Medium",
+    oneLiner: "One of the largest pure cybersecurity companies: firewalls, cloud, identity and AI-driven security operations.",
+    headline: "Superb growth and a near-record price: great company, but ~115× earnings leaves no room for error",
+    whyThisCall: [
+      "The business is accelerating. Fiscal Q1 2027 revenue rose 39% to $3.44B, recurring revenue from its newer products (NGS ARR) rose 66% to $9.73B and contracted future sales (RPO) rose 35% to $21.0B. It raised its full-year guide. Customers keep moving more of their security onto its platform: it added a record ~170 'platformized' customers, and AI is creating demand for new protection.",
+      "Part of that growth was bought. CyberArk (now Idira) and Chronosphere lift the headline numbers. On a like-for-like basis Idira grew 23% and Cortex 40%: still strong, but not 66%. As those deals pass their anniversaries, full-year NGS ARR growth is guided to slow to 26–27%. Another $4.5B all-share purchase, Applied Compute, is due to close in fiscal Q3 and may trim operating margins by up to 1 point this year and 2 points next year.",
+      "The problem is price. At $493 the shares trade at about 115× this year's adjusted EPS guide, after rising ~160% in a year and ~36% in a month. The average analyst target of about $420 is below the current price, although the newest ones run from $525 to $560. HOLD with medium conviction: holders can let it run with a trailing stop, while new buyers should wait for a pullback towards the 20-day average (~$430)."
+    ],
+    keyPoints: [
+      "Q1 revenue $3.44B (+39%); NGS ARR $9.73B (+66%, helped by acquisitions)",
+      "FY27 guide: revenue $14.52–14.57B, adjusted EPS $4.26–4.30",
+      "~115× this year's adjusted earnings",
+      "Just below its $503.50 record; RSI ~71 (overbought)",
+      "Average target ~$420 is below the price; BofA is highest of the recent ones at $560"
+    ],
+    catalysts: [
+      { event: "Q2 FY27 results", timing: "Feb 2027 (est.)", impact: "Mixed", detail: "Guide: NGS ARR $10.20–10.22B and revenue $3.53–3.55B. At this price, a simple beat may not be enough." },
+      { event: "Applied Compute deal closes", timing: "Fiscal Q3 2027 (Feb–Apr)", impact: "Mixed", detail: "$4.5B in shares. Adds an AI business but lowers margins for about two years." },
+      { event: "AI security demand", timing: "Ongoing", impact: "Positive", detail: "Prisma AIRS has reached nearly $170M of ARR with more than 1,000 customers." },
+      { event: "Post-quantum encryption upgrades", timing: "2027 onwards", impact: "Positive", detail: "The US NSA's December advisory urges a move to post-quantum encryption, which could support security spending." }
+    ],
+    risks: [
+      { risk: "Valuation shock", scenario: "Growth stays good but not perfect, and the multiple falls quickly.", warningSign: "A close below the 20-day average (~$430).", severity: "High" },
+      { risk: "Slower underlying growth", scenario: "Acquired growth fades and organic growth disappoints.", warningSign: "Like-for-like growth in Cortex or Idira slowing.", severity: "High" },
+      { risk: "Deal overload", scenario: "Absorbing CyberArk, Chronosphere and Applied Compute at once causes mistakes or margin pressure.", warningSign: "Adjusted operating margin guided well below 29%.", severity: "Medium" },
+      { risk: "Demand pulled forward", scenario: "Hardware orders were placed early and fall back later.", warningSign: "Product revenue dropping quarter on quarter.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q1 FY2027 (quarter ended 31 Oct 2026), reported 18 Nov 2026",
+      summary: "Record growth and very strong cash flow. GAAP operating profit is thin (about 3% of sales) because of acquisition and share-based pay costs.",
+      metrics: [
+        { label: "Revenue", value: "$3.44B", yoy: "+39%", note: "Includes acquired businesses" },
+        { label: "NGS ARR", value: "$9.73B", yoy: "+66%", note: "Includes acquired businesses" },
+        { label: "RPO", value: "$21.0B", yoy: "+35%", note: "" },
+        { label: "Adjusted EPS", value: "$1.05", yoy: "+13%", note: "GAAP $0.57" },
+        { label: "Operating income", value: "$1.06B adjusted", yoy: "+42%", note: "GAAP $96M, down from $309M" },
+        { label: "Adjusted free cash flow", value: "$1.94B", yoy: "up from $1.7B", note: "56% of revenue in a seasonally strong quarter" }
+      ],
+      guidance: "FY27: NGS ARR $11.475–11.525B (+26–27%), revenue $14.52–14.57B (+26–27%), adjusted EPS $4.26–4.30, adjusted free cash flow margin 38%. Excludes Applied Compute.",
+      balanceSheet: "About $3.1B of cash and short-term investments plus $6.1B of long-term investments, against $1.9B of convertible notes."
+    },
+    valuation: {
+      summary: "Priced for years of near-perfect delivery. Adjusted EPS grew 13% last quarter, far slower than sales, because of new shares and deal costs.",
+      metrics: [
+        { label: "P/E (FY27 guide)", value: "~115×", context: "$493.26 ÷ $4.28" },
+        { label: "Market value / FY27 sales", value: "~28×", context: "~$415B on ~840M shares; our estimate" }
+      ],
+      peers: ["CrowdStrike", "Fortinet", "Zscaler", "Cloudflare"]
+    },
+    analystView: "MarketBeat: 1 Strong Buy, 42 Buy, 8 Hold; average target about $418–421. Newest targets: BofA Buy $560, Wells Fargo Overweight $540, Citizens Outperform $525. Bernstein is more cautious at $368 (Market Perform).",
+    dividend: "No dividend.",
+    bottomLine: "Probably the strongest security platform, at a price that already says so. HOLD with medium conviction: keep a trailing stop, and wait for a pullback before buying.",
+    dataNotes: ["Growth rates include CyberArk and Chronosphere; the company didn't give one overall organic growth figure.", "Adjusted figures are the company's own non-GAAP numbers."],
+    news: [
+      { date: "21 Dec", text: "Closed at $493.26, close to its $503.50 record. Citizens raised its target to $525 from $415." },
+      { date: "18 Dec", text: "BofA resumed coverage at Buy with a $560 target; Wells Fargo raised its target to $540." },
+      { date: "18 Nov", text: "Beat every Q1 guidance measure, raised its full-year outlook and announced the $4.5B Applied Compute deal." }
+    ],
+    exitPlan: {
+      asOf: "Close 21 Dec 2026 ($493.26)",
+      metrics: [
+        { label: "Historical vol (20d / 60d)", value: "65% / 66%", note: "Annualised; above its 1-year ~55%" },
+        { label: "ATR (14-day)", value: "$25 (5.1%)", note: "Typical daily range" },
+        { label: "Beta vs S&P 500", value: "1.21", note: "Moves a little more than the market" },
+        { label: "Implied vol", value: "n/a", note: "Not looked up for this edition; historical volatility used instead" },
+        { label: "Expected 1-month move", value: "±$93 (±19%)", note: "Estimated from 60-day HV" },
+        { label: "Max drawdown (1y)", value: "−26.9%", note: "Peak-to-trough over the past year" }
+      ],
+      levels: [
+        { action: "Trim 1/3", level: "$525–540", why: "The Citizens and Wells Fargo targets." },
+        { action: "Trim 1/3", level: "~$560", why: "BofA's target, the highest of the recent ones." },
+        { action: "Trailing stop on the rest", level: "~$428", why: "3× ATR below the $503.50 high, next to the 20-day average ($429.84). Raise it as new highs print." },
+        { action: "Exit trigger", level: "Close < ~$383", why: "The 50-day average ($383.47). Losing it would end the uptrend." }
+      ],
+      notes: ["The stop is ~13% below the price, which is normal for a stock moving this fast.", "Position sizing: cap the position so that a stop-out costs no more than 1–2% of your portfolio."]
+    },
+    sources: [
+      { title: "Palo Alto Networks – Q1 FY27 results", url: "https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-reports-fiscal-first-quarter-2027-financial" },
+      { title: "StockAnalysis – Q1 FY27 call transcript", url: "https://stockanalysis.com/stocks/panw/transcripts/742340-q1-2027/" },
+      { title: "GuruFocus – Citizens raises target to $525", url: "https://www.gurufocus.com/news/9265962/panw-maintained-by-citizens-pt-raised-to-525" },
+      { title: "Defense World – BofA coverage, $560 target", url: "https://www.defenseworld.net/2026/12/20/palo-alto-networks-nasdaqpanw-stock-picked-up-by-analysts-at-bank-of-america.html" }
     ]
   },
 };

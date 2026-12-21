@@ -53,9 +53,10 @@ export const VOL_PICKS = BASE_PICKS.map((p) => {
 });
 
 export const VOL_RUNNERS_UP = [
+  { symbol: "ASTS", note: "AST SpaceMobile, HV60 ~109%: a ~17% jump on 21 Dec lifted it just above LUNR. It would take the fifth spot if the ranking holds at the next screen." },
   { symbol: "CRWV", note: "CoreWeave, HV60 ~124%: dropped from the top 5 because it closed at $55.51 on 18 Dec, above the $50 limit. Cantor raised its target to $104 on 21 Dec." },
   { symbol: "APLD / WULF", note: "Applied Digital (HV60 ~116%) and TeraWulf (~113%): excluded because two AI data-centre names are already in." },
-  { symbol: "CLSK / MARA", note: "CleanSpark (HV60 ~113%) and MARA (~103%): now just above $5, but the crypto-miner slots are taken." },
+  { symbol: "CLSK / MARA", note: "CleanSpark (HV60 ~113%) and MARA (~105%): around the $5 minimum, and the crypto-miner slots are taken." },
   { symbol: "NBIS", note: "Nebius, HV60 ~128%, but priced well above $50 (~$106)." },
 ];
 

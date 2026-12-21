@@ -46,7 +46,7 @@ function nextSlot(env, now = Date.now()) {
 }
 
 // Stocks added in a release join an admin-edited list once (later removals by the admin stick).
-const RELEASE_ADDS = [{ key: "mig:add-bcrx", symbol: "BCRX" }, { key: "mig:add-glw", symbol: "GLW" }];
+const RELEASE_ADDS = [{ key: "mig:add-bcrx", symbol: "BCRX" }, { key: "mig:add-glw", symbol: "GLW" }, { key: "mig:add-crm", symbol: "CRM" }, { key: "mig:add-panw", symbol: "PANW" }];
 async function getStocks(env) {
   const list = await env.BAGZ.get("cfg:stocks", "json");
   if (!list) return DEFAULT_STOCKS;

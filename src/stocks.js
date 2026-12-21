@@ -27,4 +27,6 @@ export const DEFAULT_STOCKS = [
   { symbol: "TSLA", name: "Tesla", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "BCRX", name: "BioCryst Pharmaceuticals", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "GLW", name: "Corning", market: "US", exchange: "NYSE", currency: "USD" },
+  { symbol: "CRM", name: "Salesforce", market: "US", exchange: "NYSE", currency: "USD" },
+  { symbol: "PANW", name: "Palo Alto Networks", market: "US", exchange: "NASDAQ", currency: "USD" },
 ];
