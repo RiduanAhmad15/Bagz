@@ -26,4 +26,5 @@ export const DEFAULT_STOCKS = [
   { symbol: "QBTS", name: "D-Wave Quantum", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "TSLA", name: "Tesla", market: "US", exchange: "NASDAQ", currency: "USD" },
   { symbol: "BCRX", name: "BioCryst Pharmaceuticals", market: "US", exchange: "NASDAQ", currency: "USD" },
+  { symbol: "GLW", name: "Corning", market: "US", exchange: "NYSE", currency: "USD" },
 ];

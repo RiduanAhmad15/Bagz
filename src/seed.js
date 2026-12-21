@@ -1329,4 +1329,104 @@ export const SEED = {
       { title: "Clearank – BCRX analyst median target (Dec 2026)", url: "https://clearank.com/stock/biocryst-bcrx/" }
     ]
   },
+  GLW: {
+    updatedAt: "2026-12-21T21:00:00.000Z",
+    company: "Corning Incorporated", sector: "Information Technology · Optical fiber & specialty glass",
+    call: "BUY", conviction: "Medium",
+    oneLiner: "Makes the optical fiber and cable that links AI data centres, plus specialty glass for phones, TVs and cars.",
+    headline: "AI fiber sales are booming, but the shares are ~59% below their peak; add in stages",
+    whyThisCall: [
+      "Corning's results are strong and getting stronger. Q3 2026 core sales rose 19% to $5.08B and core EPS rose 36% to $0.91, ahead of its own guidance. The engine is Optical Communications, the fiber and cable business: sales jumped 44% to $2.38B, profit rose 80% and sales for generative-AI networks roughly doubled. Management expects more of the same in Q4, with core EPS of $0.96–1.00 against the $0.93 analysts expected at the time.",
+      "The share price tells a different story. It nearly tripled to a record $255.69 on 29 June, then lost most of that gain as investors questioned how long AI spending can last. The biggest drops came with little change in the business: a 13% fall on 5 November followed fears of limits on data-centre construction, not company news. The valuation has reset from about 95× adjusted earnings to around 32×, or roughly 22–27× forward estimates.",
+      "The weak spot is dependence on one engine. Optical drove about 90% of Q3's sales growth, while profit in the other businesses fell overall. Long-term deals with Amazon, Meta, Verizon and AT&T help, and customers share some of the cost of new capacity, but they won't fully protect sales if data-centre plans are cut. BUY with medium conviction. The trend is still down, so spread purchases out rather than buying all at once."
+    ],
+    keyPoints: [
+      "Q3 core sales $5.08B (+19%); core EPS $0.91 (+36%)",
+      "Optical sales +44% to $2.38B; Gen AI products roughly doubled",
+      "Q4 guide: core sales $5.2–5.3B, core EPS $0.96–1.00",
+      "~59% below its $271.78 high and under its 50- and 200-day averages",
+      "Very sensitive to AI sentiment: beta ~3, 60-day volatility ~80%"
+    ],
+    catalysts: [
+      { event: "Q4 2026 results and 2027 outlook", timing: "Late Jan 2027 (est.)", impact: "Mixed", detail: "Needs optical growth to stay strong; 2027 estimates imply about a third more earnings." },
+      { event: "More long-term customer deals", timing: "Ongoing", impact: "Positive", detail: "Four multibillion-dollar agreements were signed in Q3, including Verizon and AT&T." },
+      { event: "Fiber built into data-centre hardware", timing: "2028 onwards", impact: "Positive", detail: "Jefferies expects the next step in optical growth to scale from 2028." },
+      { event: "Springboard plan", timing: "By end of 2030", impact: "Positive", detail: "Targets doubling the yearly sales run rate from $20B to $40B, including $3B+ from Solar." }
+    ],
+    risks: [
+      { risk: "AI spending slowdown", scenario: "A few very large customers cut or delay data-centre building.", warningSign: "Lower capital-spending plans from big cloud companies in January.", severity: "High" },
+      { risk: "Reliance on Optical", scenario: "Fiber growth cools while the glass and solar businesses stay weak.", warningSign: "Optical sales growth falling below 30%.", severity: "High" },
+      { risk: "Limits on data centres", scenario: "States or federal rules restrict new data-centre construction.", warningSign: "New moratoriums or tougher power rules.", severity: "Medium" },
+      { risk: "High expectations", scenario: "Growth is good but not good enough, as in July when a slightly slower forecast sent the shares down 12% in a day.", warningSign: "Guidance showing slower sales growth.", severity: "Medium" }
+    ],
+    financials: {
+      period: "Q3 2026 (quarter ended 30 Sep 2026), reported 27 Oct 2026",
+      summary: "Strong growth and wider margins, almost entirely thanks to Optical. Glass profit fell, and Solar and Life Sciences lost money.",
+      metrics: [
+        { label: "Core sales", value: "$5.08B", yoy: "+19%", note: "GAAP sales $4.86B (+18%)" },
+        { label: "Core EPS", value: "$0.91", yoy: "+36%", note: "GAAP EPS $0.78 (+56%)" },
+        { label: "Core operating margin", value: "22.7%", yoy: "+310 bp", note: "GAAP 18.8%" },
+        { label: "Optical Communications", value: "$2.38B", yoy: "+44%", note: "Net income $532M (+80%)" },
+        { label: "Glass Innovations", value: "$1.51B", yoy: "−3%", note: "Net income $328M (−10%)" },
+        { label: "Automotive", value: "$470M", yoy: "+4%", note: "" },
+        { label: "Solar", value: "$436M", yoy: "+37%", note: "Net loss $7M" },
+        { label: "Adjusted free cash flow", value: "$661M", yoy: "n/a", note: "$2.27B over nine months" }
+      ],
+      guidance: "Q4 2026: core sales $5.2–5.3B (about +19%) and core EPS $0.96–1.00 (about +36%).",
+      balanceSheet: "Operating cash flow was $1.06B in Q3. One customer also paid a $1B deposit in Q2 towards new capacity. Cash and debt figures were not compiled for this edition."
+    },
+    valuation: {
+      summary: "Much cheaper than in June, but not cheap. The price still assumes earnings keep growing quickly through 2027.",
+      metrics: [
+        { label: "Forward P/E", value: "~22–27×", context: "Varies by source and the year used" },
+        { label: "Trailing P/E (adjusted)", value: "~32×", context: "Down from ~95× at the June record" },
+        { label: "Market cap", value: "~$96B", context: "At $111.62 (18 Dec 2026)" }
+      ],
+      peers: ["Amphenol", "Coherent", "Lumentum", "Ciena"]
+    },
+    analystView: "Consensus Buy: 15 Buy, 4 Hold, no Sell, with an average target of $169.94. Individual views vary widely: UBS Buy $192, Jefferies Buy $134, Barclays Equal Weight $132, Bernstein Market Perform $120. Motley Fool (16 Dec) says not yet a buy.",
+    dividend: "Pays a quarterly dividend, yielding about 1.0%.",
+    bottomLine: "A profitable supplier at the centre of the AI build-out, at less than half its peak price. BUY with medium conviction, in stages, and expect big swings.",
+    dataNotes: [
+      "Core figures are Corning's own adjusted (non-GAAP) numbers.",
+      "Levels use the close of 18 Dec 2026. The shares were trading near $109 (about −2.4%) during the day on 21 Dec."
+    ],
+    news: [
+      { date: "21 Dec", text: "Down about 2.4% to ~$109 during the day." },
+      { date: "18 Dec", text: "Closed at $111.62, up 9.6% on the week." },
+      { date: "1 Dec", text: "Jumped about 9% after news of expanded US optical manufacturing with NVIDIA." },
+      { date: "11 Nov", text: "Jefferies started coverage at Buy with a $134 target, pointing to a global fiber shortage." },
+      { date: "5 Nov", text: "Fell 13% in a wider tech sell-off on worries about limits on data-centre construction." },
+      { date: "27 Oct", text: "Beat its Q3 guidance and forecast ~36% core EPS growth for Q4." }
+    ],
+    exitPlan: {
+      asOf: "Close 18 Dec 2026 ($111.62)",
+      metrics: [
+        { label: "Historical vol (20d / 60d)", value: "95% / 80%", note: "Annualised; high for a company this size" },
+        { label: "ATR (14-day)", value: "$6.69 (6.0%)", note: "Typical daily range" },
+        { label: "Beta vs S&P 500", value: "2.96", note: "Tends to move ~3× the market" },
+        { label: "Implied vol", value: "n/a", note: "Not looked up for this edition; historical volatility used instead" },
+        { label: "Expected 1-month move", value: "±$26 (±23%)", note: "Estimated from 60-day HV" },
+        { label: "Max drawdown (1y)", value: "−63.1%", note: "Peak-to-trough over the past year" }
+      ],
+      levels: [
+        { action: "Trim 1/3", level: "$132–134", why: "The Barclays ($132) and Jefferies ($134) targets." },
+        { action: "Trim 1/3", level: "~$153", why: "The 200-day average ($153.41)." },
+        { action: "Trailing stop on the rest", level: "~$102", why: "3× ATR below the 20-day high of $122.20." },
+        { action: "Exit trigger", level: "Close < $92.8", why: "The 60-day low. A break would mean the recovery has failed." }
+      ],
+      notes: [
+        "First hurdle: $117.5–122, where the 50-day average and the 20-day high sit. A close above it would improve the short-term picture.",
+        "It tends to fall with NVDA and other AI names, so count them together when judging how much AI you own.",
+        "Position sizing: cap the position so that a stop-out costs no more than 1–2% of your portfolio."
+      ]
+    },
+    sources: [
+      { title: "Corning – Q3 2026 results", url: "https://investor.corning.com/news-and-events/news/news-details/2026/Corning-Delivers-Outstanding-Third-Quarter-Results1/default.aspx" },
+      { title: "Motley Fool – Is Corning a buy? (16 Dec)", url: "https://www.fool.com/investing/2026/12/16/is-corning-stock-a-buy-after-giving-back-nearly-all-of-its-2026-rally/" },
+      { title: "StockAnalysis – GLW targets and ratings", url: "https://stockanalysis.com/stocks/glw/" },
+      { title: "Yahoo Finance – Jefferies starts GLW at Buy", url: "https://finance.yahoo.com/markets/stocks/articles/glw-stock-could-ride-ai-121214949.html" },
+      { title: "TradingKey – GLW up 9% on 1 Dec (NVIDIA)", url: "https://www.tradingkey.com/news/market-movers/262330227-market-movers-glw-20261201" }
+    ]
+  },
 };

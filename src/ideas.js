@@ -7,7 +7,7 @@ import { RADAR_DATE, RADAR_PRICES } from "./radar-prices.js";
 
 export const IDEAS_AS_OF = RADAR_DATE;
 
-export const IDEAS_METHOD = "Picked from ~100 liquid US stocks under $50. We looked for real revenue growth, profits (or a clear path to them), recent analyst support and a valuation that has come down. Then we kept one stock per theme so the five add something different to your 25. These are ideas to research, not buy signals.";
+export const IDEAS_METHOD = "Picked from ~100 liquid US stocks under $50. We looked for real revenue growth, profits (or a clear path to them), recent analyst support and a valuation that has come down. Then we kept one stock per theme so the five add something different to your 26. These are ideas to research, not buy signals.";
 
 const BASE_IDEAS = [
   {
