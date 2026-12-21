@@ -260,7 +260,7 @@ export const LATEST = {
     addNews: [
       { date: "9–10 Dec", text: "Signed long-term purchase, license and development deals with Texas Instruments. Guided FY2026 revenue to at least $28.5M and FY2027 to $45–55M." },
       { date: "11 Dec", text: "Said Q4 revenue would be about $12M, at the low end of its $11–20M range. A Fugazi Research short report raised funding and dilution concerns." },
-      { date: "16 Dec", text: "Fell 25% to $3.00, with no specific new announcement found. It's still up ~160% in a month." },
+      { date: "16 Dec", text: "Fell 25% to $3.00 after announcing a $150M share sale priced at $3.00. It's still up ~160% in a month." },
     ],
     keyPoints: [
       "2027 revenue guide of $45–55M (58–93% growth)",

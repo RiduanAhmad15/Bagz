@@ -79,7 +79,7 @@ export const UPDATES = {
       { event: "Q4 2026 results", timing: "Feb 2027", impact: "Neutral", detail: "Bookings are guided down 10–15% year on year; early ad revenue and the AI Build tool are the things to watch." },
     ],
     extraRisks: [
-      { risk: "Momentum reversal", scenario: "The stock unwinds part of a 38% one-month rally on soft holiday data or Q4 guidance.", warningSign: "A close below the 20-day average (~$59).", severity: "Medium" },
+      { risk: "Momentum reversal", scenario: "The stock unwinds part of a 38% one-month rally on soft holiday data or Q4 guidance.", warningSign: "A close below the 20-day average.", severity: "Medium" },
     ],
     analystView: "Google Finance (15 Dec): Roth Buy $85, Piper Sandler Buy $86, JPMorgan Buy $80, Wedbush Hold $70, Stifel Hold $50, Jefferies Sell $45, TD Cowen Hold $40. Investing.com says the stock screens as overvalued against its fair-value model.",
     extraSources: [
@@ -267,18 +267,19 @@ export const UPDATES = {
 };
 
 import { LATEST, LATEST_DATE } from "./latest.js";
+import { DEC21, DEC21_DATE } from "./dec21.js";
 
 function layer(base, u, date) {
   if (!u) return base;
   const { extraWhy, extraCatalysts, extraRisks, extraSources, addNews, updatedAt, ...over } = u;
+  const b = { ...base, ...over }; // a layer can replace whole lists (whyThisCall, catalysts, risks…) or add to them
   return {
-    ...base,
-    ...over,
-    news: addNews ? [...addNews, ...(base.news || [])].slice(0, 6) : (over.news || base.news),
-    whyThisCall: extraWhy ? [extraWhy, ...(base.whyThisCall || [])] : base.whyThisCall,
-    catalysts: [...(extraCatalysts || []), ...(base.catalysts || [])],
-    risks: [...(extraRisks || []), ...(base.risks || [])],
-    sources: [...(extraSources || []), ...(base.sources || [])],
+    ...b,
+    news: addNews ? [...addNews, ...(b.news || [])].slice(0, 6) : b.news,
+    whyThisCall: extraWhy ? [extraWhy, ...(b.whyThisCall || [])] : b.whyThisCall,
+    catalysts: [...(extraCatalysts || []), ...(b.catalysts || [])],
+    risks: [...(extraRisks || []), ...(b.risks || [])],
+    sources: [...(extraSources || []), ...(b.sources || [])],
     updatedAt: updatedAt || date,
   };
 }
@@ -286,5 +287,6 @@ function layer(base, u, date) {
 export function applyUpdate(base, symbol) {
   if (!base) return base;
   const first = layer(base, UPDATES[symbol], UPDATE_DATE);
-  return layer(first, LATEST[symbol], LATEST_DATE);
+  const second = layer(first, LATEST[symbol], LATEST_DATE);
+  return layer(second, DEC21[symbol], DEC21_DATE);
 }

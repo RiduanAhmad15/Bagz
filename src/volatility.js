@@ -1,5 +1,5 @@
-// Bagz v2.4.1 – "Volatility radar": 5 volatile US-listed stocks under $50.
-// Screen run 17 Dec 2026 on daily Yahoo data to the close of Wed 16 Dec 2026 (scripts/refresh-prices.mjs, data/screen.json).
+// Bagz v2.6.0 – "Volatility radar": 5 volatile US-listed stocks under $50.
+// Screen re-run 21 Dec 2026 on daily Yahoo data to the close of Fri 18 Dec 2026 (scripts/refresh-prices.mjs, data/screen.json).
 // Universe: ~100 liquid, high-beta US names (AI infrastructure, crypto miners, quantum, space, EV, fintech, biotech, miners).
 // Rules: price $5–$50, 20-day average volume ≥ 5M shares, ranked by 60-day historical volatility, at most two names per
 // theme. Sub-$5 and thinly traded names were excluded: they top raw volatility rankings, but they're hard to trade safely.
@@ -20,27 +20,27 @@ const BASE_PICKS = [
   {
     symbol: "CIFR", name: "Cipher Digital (Cipher Mining)", theme: "Bitcoin miner → AI hosting", exchange: "Nasdaq",
     iv: "~181% (dated)", ivNote: "Nearest expiry on 6 Nov; no December reading found (MarketChameleon)",
-    why: "The highest 60-day volatility among liquid stocks under $50 (~125%), with ~49M shares a day. It's 78% below its 52-week high and now trades on its AI data-centre leases rather than Bitcoin. It swings with every AI-financing headline.",
+    why: "Still the highest 60-day volatility among liquid stocks under $50 (~129%). It's about 74% below its 52-week high and now trades on its AI data-centre leases rather than Bitcoin. It rose last week after the Texas grid operator gave final classifications to two of its sites, though Wells Fargo cut its target to $10 from $15.",
   },
   {
     symbol: "IREN", name: "IREN Ltd", theme: "Bitcoin miner → AI cloud", exchange: "Nasdaq",
-    iv: "127.4%", ivNote: "Options expiring 11 Dec; IV rank 58.6 (Unusual Whales)",
-    why: "The biggest daily ranges here: ATR ~15% of the price, and beta ~4. It's down ~72% in three months as investors worry about a roughly $6B funding gap for its AI cloud build-out.",
-  },
-  {
-    symbol: "CRWV", name: "CoreWeave", theme: "AI cloud (neocloud)", exchange: "Nasdaq",
-    iv: "138.0%", ivNote: "Options expiring 4 Dec; IV rank 86 (Unusual Whales)",
-    why: "Back under $50 after a 41% three-month drop. Options are pricing very large moves (IV rank near the top of its range). Debt-funded GPU spending and customer concentration make it a pure bet on AI demand.",
-  },
-  {
-    symbol: "IONQ", name: "IonQ", theme: "Quantum computing", exchange: "NYSE",
-    iv: "93.1%", ivNote: "Options expiring 11 Dec; IV rank 33.4 (Unusual Whales)",
-    why: "The most liquid quantum stock. It jumped 20% on the NSA post-quantum advisory (3 Dec), won UK quantum contracts, and swings with every sector headline.",
+    iv: "127.4% (dated)", ivNote: "Options that expired 11 Dec; IV rank 58.6 (Unusual Whales)",
+    why: "The widest daily ranges here (ATR ~12.5% of the price) and beta near 4. It's down ~70% in three months on worries about funding its AI cloud build-out. Its first managed AI cloud capacity has now gone live in British Columbia, but Cantor cut its target on 21 Dec.",
   },
   {
     symbol: "RGTI", name: "Rigetti Computing", theme: "Quantum computing", exchange: "Nasdaq",
     iv: "n/a", ivNote: "No recent reading found; use HV as the guide",
-    why: "Second quantum pick (60-day HV ~102%, beta ~3.5). Up ~15% in a month after UK contract wins and the 3 Dec sector rally, but still down ~54% over a year.",
+    why: "Jumped 17% on 18 Dec and is up ~59% in a month, bouncing from a $6.87 low on 25 Nov. It's still down ~51% over a year. Sector mood drives it more than company news.",
+  },
+  {
+    symbol: "IONQ", name: "IonQ", theme: "Quantum computing", exchange: "NYSE",
+    iv: "93.1% (dated)", ivNote: "Options that expired 11 Dec; IV rank 33.4 (Unusual Whales)",
+    why: "The most liquid quantum stock. It gained 11% on 18 Dec and ~56% in a month, helped by the US NSA's warning about post-quantum encryption. Quarterly revenue reached $174M, but operating losses ($433M) and dilution are heavy.",
+  },
+  {
+    symbol: "LUNR", name: "Intuitive Machines", theme: "Space & lunar infrastructure", exchange: "Nasdaq",
+    iv: "n/a", ivNote: "No recent reading found; use HV as the guide",
+    why: "New in the top 5: CoreWeave closed above the $50 limit, and this is the next-highest name from a new theme (60-day HV ~107%). It has record revenue and a $1.87B backlog, but it's about 77% below its 52-week high because of share issuance and unresolved internal-control weaknesses.",
   },
 ];
 
@@ -53,16 +53,19 @@ export const VOL_PICKS = BASE_PICKS.map((p) => {
 });
 
 export const VOL_RUNNERS_UP = [
-  { symbol: "APLD / WULF", note: "Applied Digital (HV60 ~115%) and TeraWulf (~112%): excluded as a third and fourth AI data-centre name." },
-  { symbol: "LUNR", note: "Intuitive Machines, HV60 ~101%, ~$8.6: the most volatile space name under $50." },
-  { symbol: "NBIS", note: "Nebius, HV60 ~127%, but priced above $50 (~$93)." },
-  { symbol: "CLSK / MARA / EOSE", note: "Very high volatility, but priced under $5." },
+  { symbol: "CRWV", note: "CoreWeave, HV60 ~124%: dropped from the top 5 because it closed at $55.51 on 18 Dec, above the $50 limit. Cantor raised its target to $104 on 21 Dec." },
+  { symbol: "APLD / WULF", note: "Applied Digital (HV60 ~116%) and TeraWulf (~113%): excluded because two AI data-centre names are already in." },
+  { symbol: "CLSK / MARA", note: "CleanSpark (HV60 ~113%) and MARA (~103%): now just above $5, but the crypto-miner slots are taken." },
+  { symbol: "NBIS", note: "Nebius, HV60 ~128%, but priced well above $50 (~$106)." },
 ];
 
 export const VOL_SOURCES = [
   { title: "Unusual Whales – IREN volatility", url: "https://unusualwhales.com/stock/IREN/volatility" },
   { title: "MarketChameleon – CIFR option chain", url: "https://marketchameleon.com/Overview/CIFR/OptionChain/" },
-  { title: "Unusual Whales – CRWV volatility", url: "https://unusualwhales.com/stock/CRWV/volatility" },
+  { title: "Kalkine – AI cloud stocks rally; CIFR and IREN news (18 Dec)", url: "https://kalkine.com/news/artificial-intelligence/ai-cloud-stocks-roar-back-from-a-funding-scare-as-coreweave-nebius-and-iren-rally" },
+  { title: "FourWeekMBA – Cantor lifts CoreWeave, cuts peers (21 Dec)", url: "https://fourweekmba.com/ai-cantor-lifts-coreweave-to-104-cuts-nebius-and-12-peers/" },
+  { title: "Gotrade – IonQ up 11% (18 Dec)", url: "https://www.heygotrade.com/en/news/ionq-ionq-stock-news-december-21-2026/" },
+  { title: "24/7 Wall St. – Intuitive Machines after a 67% fall", url: "https://247wallst.com/investing/2026/12/16/intuitive-machines-cratered-by-67-over-6-months-this-respected-sell-side-firm-predicts-it-will-quadruple-and-then-some/" },
   { title: "Unusual Whales – IONQ volatility", url: "https://unusualwhales.com/stock/IONQ/volatility" },
   { title: "Finviz – Quantum names: UK contracts, NSA rally", url: "https://finviz.com/news/431343/quantum-names-form-bullish-cup-with-handles-stocks-to-watch" },
   { title: "Motley Fool – Why IREN stock is falling again", url: "https://fool.com/investing/2026/12/11/why-iren-stock-is-falling-again?.tsrc=rss" },
